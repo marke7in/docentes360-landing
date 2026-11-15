@@ -284,6 +284,19 @@
   .att-row .name { flex: 1; }
   .att-row .state-label { font-weight: 600; font-size: 0.78rem; }
 
+  /* Toque simulado de la animación automática */
+  .att-row.tocado { background: #EEF5E9; animation: tocar 0.6s ease; }
+  .att-row.tocado .dot { animation: latido 0.6s ease; }
+  @keyframes tocar { 0% { transform: scale(1); } 35% { transform: scale(0.97); } 100% { transform: scale(1); } }
+  @keyframes latido { 0% { transform: scale(1); } 40% { transform: scale(1.9); } 100% { transform: scale(1); } }
+  .card-stats .big.cambio { animation: subir 0.4s ease; }
+  @keyframes subir { 0% { opacity: 0.2; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .att-row.tocado, .att-row.tocado .dot, .card-stats .big.cambio { animation: none; }
+  }
+
+  .att-row[data-state="vacio"] .dot { background: #D6D3CB; }
+  .att-row[data-state="vacio"] .state-label { color: #9A968C; font-weight: 500; }
   .att-row[data-state="presente"] .dot { background: var(--chalk-mint); }
   .att-row[data-state="presente"] .state-label { color: #4C8A6D; }
   .att-row[data-state="tarde"] .dot { background: var(--chalk-yellow); }
@@ -965,17 +978,63 @@
   function updateSummary() {
     const total = rows.length;
     const presentes = Array.from(rows).filter(r => r.dataset.state === 'presente').length;
-    counter.textContent = presentes + ' / ' + total;
+    const texto = presentes + ' / ' + total;
+    if (counter.textContent !== texto) {
+      counter.textContent = texto;
+      counter.classList.remove('cambio'); void counter.offsetWidth; counter.classList.add('cambio');
+    }
   }
+
+  function avanzar(row, i) {
+    const current = states.findIndex(s => s.key === row.dataset.state);
+    const next = states[(current + 1) % states.length];
+    row.dataset.state = next.key;
+    row.querySelector('.state-label').textContent = next.label;
+    if (bars[i]) bars[i].style.height = next.bar + '%';
+    row.classList.remove('tocado'); void row.offsetWidth; row.classList.add('tocado');
+    setTimeout(() => row.classList.remove('tocado'), 650);
+    updateSummary();
+  }
+
+  // Animación automática: simula a un docente tomando asistencia. Cada
+  // ronda arranca con la lista sin marcar y va tocando un estudiante por vez.
+  // Se detiene en cuanto la persona toca la tarjeta.
+  const rondas = [
+    ['presente', 'presente', 'tarde', 'presente'],
+    ['presente', 'ausente', 'presente', 'presente'],
+    ['tarde', 'presente', 'presente', 'justificada']
+  ];
+  let autoTimer = null;
+  const sinMovimiento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function marcar(row, i, key) {
+    const st = states.find(s => s.key === key) || { key: 'vacio', label: 'Sin marcar', bar: 4 };
+    row.dataset.state = st.key;
+    row.querySelector('.state-label').textContent = st.label;
+    if (bars[i]) bars[i].style.height = st.bar + '%';
+    if (key !== 'vacio') {
+      row.classList.remove('tocado'); void row.offsetWidth; row.classList.add('tocado');
+      setTimeout(() => row.classList.remove('tocado'), 650);
+    }
+    updateSummary();
+  }
+  function detenerAuto() { if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; } }
+  function ronda(n) {
+    const plan = rondas[n % rondas.length];
+    rows.forEach((row, i) => marcar(row, i, 'vacio'));
+    let i = 0;
+    const siguiente = () => {
+      if (document.hidden) { autoTimer = setTimeout(siguiente, 1000); return; }
+      if (i < rows.length) { marcar(rows[i], i, plan[i]); i++; autoTimer = setTimeout(siguiente, 900); }
+      else { autoTimer = setTimeout(() => ronda(n + 1), 2600); }
+    };
+    autoTimer = setTimeout(siguiente, 700);
+  }
+  if (!sinMovimiento) ronda(0);
 
   rows.forEach((row, i) => {
     row.addEventListener('click', () => {
-      const current = states.findIndex(s => s.key === row.dataset.state);
-      const next = states[(current + 1) % states.length];
-      row.dataset.state = next.key;
-      row.querySelector('.state-label').textContent = next.label;
-      if (bars[i]) bars[i].style.height = next.bar + '%';
-      updateSummary();
+      detenerAuto();
+      avanzar(row, i);
     });
   });
 
