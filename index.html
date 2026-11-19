@@ -529,6 +529,28 @@
 
   /* ---------- CTA final ---------- */
 
+  /* ---------- Recursos gratis ---------- */
+  .recursos-home { padding: 56px 0 0; }
+  .recursos-caja {
+    display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+    background: var(--board); color: var(--paper); border-radius: 16px;
+    padding: 28px 30px; overflow: hidden;
+  }
+  .recursos-mini { flex-shrink: 0; width: 92px; aspect-ratio: 9/16; border-radius: 10px; overflow: hidden; transform: rotate(-4deg); box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+  .recursos-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .recursos-texto { flex: 1; min-width: 240px; }
+  .recursos-texto .etiqueta { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--chalk-yellow); margin-bottom: 6px; }
+  .recursos-texto h2 { font-size: 1.6rem; color: var(--paper); margin-bottom: 6px; max-width: none; }
+  .recursos-texto p { margin: 0; opacity: .85; max-width: 56ch; }
+  .btn-recursos { background: var(--chalk-yellow); color: var(--board-dark); font-weight: 700; }
+  .btn-recursos:hover { filter: brightness(1.05); }
+  @media (max-width: 600px) {
+    .recursos-caja { padding: 24px 20px; text-align: center; justify-content: center; }
+    .recursos-texto { min-width: 0; flex-basis: 100%; }
+    .recursos-texto p { margin: 0 auto; }
+    .btn-recursos { width: 100%; justify-content: center; text-align: center; }
+  }
+
   /* ---------- Canal de WhatsApp ---------- */
   .canal-wsp { padding: 56px 0; }
   .canal-caja {
@@ -580,6 +602,8 @@
   footer .foot-brand { opacity: 0.6; }
 
   /* ---------- Ingresar (inicio de sesión desde la página) ---------- */
+  .nav-recursos { background: rgba(127,184,154,0.38) !important; border-color: rgba(127,184,154,0.9) !important; color: #E6F5EC !important; }
+  .nav-recursos:hover { background: rgba(127,184,154,0.5) !important; }
   .nav-login { border-color: rgba(242,239,230,0.45) !important; }
   .hero-login { margin: 18px 0 0; font-size: 0.95rem; color: rgba(242,239,230,0.85); }
   .hero-login a { color: var(--chalk-yellow); font-weight: 700; }
@@ -639,6 +663,7 @@
       <li><a href="#funciones">Funciones</a></li>
       <li><a href="#capturas">Capturas</a></li>
       <li><a href="#planes">Planes</a></li>
+      <li><a href="recursos.html" class="nav-recursos">Recursos gratis</a></li>
       <li><a href="https://play.google.com/store/apps/details?id=app.vercel.docente_app_nine.twa" target="_blank" rel="noopener">Descargar app</a></li>
       <li><a href="#ingresar" class="nav-login" data-abrir-ingreso>Ingresar</a></li>
       <li><a href="https://app.docentes360.com.ar/" class="nav-cta">Probar gratis</a></li>
@@ -885,6 +910,20 @@
   </div>
 </section>
 
+<section class="section-paper recursos-home" id="recursos">
+  <div class="wrap">
+    <div class="recursos-caja">
+      <div class="recursos-mini"><img src="recursos/teorias-del-aprendizaje-mini.jpg" alt=""></div>
+      <div class="recursos-texto">
+        <span class="etiqueta">Nuevo</span>
+        <h2>Recursos gratis para docentes</h2>
+        <p>Imágenes para estudiar, repasar o compartir con colegas. Descargalas y usalas como quieras.</p>
+      </div>
+      <a href="recursos.html" class="btn btn-recursos">Ver recursos</a>
+    </div>
+  </div>
+</section>
+
 <section class="section-paper canal-wsp" id="canal">
   <div class="wrap">
     <div class="canal-caja">
@@ -913,6 +952,7 @@
   <div class="wrap">
     <span class="foot-brand">© 2026 Docentes360</span>
     <div>
+      <a href="recursos.html">Recursos gratis</a>
       <a href="privacidad.html">Privacidad</a>
       <a href="https://www.instagram.com/docentes360.ar" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/docentes360.ar" target="_blank" rel="noopener">Facebook</a>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursos gratis para docentes · Docentes360</title>
+<meta name="description" content="Imágenes y materiales gratis para docentes: teorías del aprendizaje, evaluación, planificación y más. Descargalos y compartilos.">
+<link rel="canonical" href="https://docentes360.com.ar/recursos">
+<meta property="og:title" content="Recursos gratis para docentes · Docentes360">
+<meta property="og:description" content="Imágenes y materiales gratis para docentes. Descargalos y compartilos.">
+<meta property="og:image" content="https://docentes360.com.ar/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231F332B'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23E8B94A'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --board: #2B4339; --board-dark: #1F332B; --paper: #F2EFE6; --ink: #1F2B26;
+    --chalk-yellow: #E8B94A; --chalk-coral: #D9695A; --chalk-mint: #7FB89A;
+    --line-paper: rgba(31,43,38,0.14); --max-w: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Public Sans', sans-serif; color: var(--ink); background: var(--paper); line-height: 1.5; }
+  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 600; margin: 0; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 16px; }
+
+  .top { background: var(--board-dark); color: var(--paper); padding: 18px 0 56px; }
+  .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.35rem; text-decoration: none; }
+  .brand span { color: var(--chalk-yellow); }
+  .top-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .top-links a { text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(242,239,230,0.3); }
+  .top-links a:hover { background: rgba(242,239,230,0.12); }
+  .top h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.05; margin-top: 40px; max-width: 720px; }
+  .top h1 em { font-style: normal; color: var(--chalk-yellow); }
+  .top p { margin: 14px 0 0; max-width: 620px; color: rgba(242,239,230,0.82); font-size: 1.08rem; }
+
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin: 28px 0 22px; }
+  .filtro { font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-paper); background: #fff; color: var(--ink); }
+  .filtro[aria-pressed="true"] { background: var(--board); color: var(--paper); border-color: var(--board); }
+
+  .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; padding-bottom: 40px; }
+  .rec { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-paper); display: flex; flex-direction: column; }
+  .rec button.ver { all: unset; cursor: pointer; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: #E9E4D8; }
+  .rec button.ver:focus-visible { outline: 3px solid var(--chalk-yellow); outline-offset: -3px; }
+  .rec img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.25s ease; }
+  .rec button.ver:hover img { transform: scale(1.03); }
+  .rec-info { padding: 12px 14px 14px; }
+  .rec-cat { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4C8A6D; }
+  .rec h3 { font-size: 1.1rem; margin-top: 2px; }
+  .vacio { color: #5A665F; padding: 30px 0 60px; }
+
+  .acciones { display: flex; gap: 8px; margin-top: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-weight: 700; font-size: 0.86rem; text-decoration: none; cursor: pointer; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line-paper); background: #fff; color: var(--ink); flex: 1; }
+  .btn:hover { background: #F7F5EF; }
+  .btn-wsp { background: #25D366; border-color: #25D366; color: #0E2A1A; }
+  .btn-wsp:hover { background: #20bd5a; }
+
+  .banda { background: var(--board); color: var(--paper); border-radius: 22px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 10px 0 50px; }
+  .banda h2 { font-size: 1.5rem; }
+  .banda p { margin: 8px 0 14px; color: rgba(242,239,230,0.85); }
+  .banda a.cta { display: inline-block; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 10px; background: var(--chalk-yellow); color: var(--board-dark); }
+  .play { display: inline-flex; flex-direction: column; gap: 3px; background: #fff; border-radius: 12px; padding: 9px 16px; text-decoration: none; }
+  .play small { font-size: 0.72rem; font-weight: 600; color: #5F6368; }
+  .play img { height: 28px; display: block; }
+  .banda-una { align-items: center; }
+  .banda-btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+  @media (max-width: 700px) { .banda { grid-template-columns: 1fr; } .banda-btns { justify-content: flex-start; } }
+
+  footer { text-align: center; font-size: 0.88rem; color: #5A665F; padding: 0 0 40px; }
+
+  .visor { position: fixed; inset: 0; background: rgba(15,22,19,0.92); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+  .visor.abierto { display: flex; }
+  .visor-caja { max-width: 520px; width: 100%; max-height: 100%; display: flex; flex-direction: column; gap: 12px; }
+  .visor img { width: 100%; max-height: calc(100vh - 140px); object-fit: contain; border-radius: 12px; background: #fff; }
+  .visor .acciones .btn { flex: 1; }
+  .cerrar { align-self: flex-end; font: inherit; font-size: 1rem; font-weight: 700; color: var(--paper); background: rgba(242,239,230,0.12); border: 1px solid rgba(242,239,230,0.3); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-nav">
+      <a href="/" class="brand">Docentes<span>360</span></a>
+      <div class="top-links">
+        <a href="/">Inicio</a>
+        <a href="https://app.docentes360.com.ar/">Probar la app</a>
+      </div>
+    </div>
+    <h1>Recursos <em>gratis</em> para docentes</h1>
+    <p>Imágenes para estudiar, repasar o compartir con colegas. Descargalas y usalas como quieras.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tema"></div>
+  <div class="grilla" id="grilla"></div>
+  <p class="vacio" id="vacio" hidden>Pronto vamos a sumar recursos en este tema.</p>
+
+  <section class="banda banda-una">
+    <div>
+      <h2>Organizá tu aula con Docentes360</h2>
+      <p>Asistencia, trabajos, informes y tu agenda en una sola app. Probala 15 días gratis.</p>
+    </div>
+    <div class="banda-btns">
+      <a class="play" href="https://play.google.com/store/apps/details?id=app.vercel.docente_app_nine.twa" target="_blank" rel="noopener"><small>Descargala en</small><img src="google-play.png" alt="Google Play"></a>
+      <a class="cta" href="https://app.docentes360.com.ar/">Usala desde la compu</a>
+    </div>
+  </section>
+</main>
+
+<footer>Docentes360 · docentes360.com.ar</footer>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Ver recurso">
+  <div class="visor-caja">
+    <button type="button" class="cerrar" id="cerrar">Cerrar ✕</button>
+    <img id="visorImg" alt="">
+    <div class="acciones">
+      <a class="btn" id="visorBajar" download>Descargar</a>
+      <a class="btn btn-wsp" id="visorWsp" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Para sumar un recurso: agregá una línea acá y subí la imagen (grande y
+  // miniatura) a la carpeta "recursos". El más nuevo va primero.
+  const RECURSOS = [
+    { titulo: 'Teorías del aprendizaje', categoria: 'Teorías y autores', imagen: 'recursos/teorias-del-aprendizaje.jpg', mini: 'recursos/teorias-del-aprendizaje-mini.jpg' }
+  ];
+  const CATEGORIAS = ['Todos', 'Teorías y autores', 'Evaluación', 'Planificación', 'Efemérides', 'Convivencia', 'Inclusión y ESI'];
+
+  const filtros = document.getElementById('filtros');
+  const grilla = document.getElementById('grilla');
+  const vacio = document.getElementById('vacio');
+  const visor = document.getElementById('visor');
+  const visorImg = document.getElementById('visorImg');
+  const visorBajar = document.getElementById('visorBajar');
+  const visorWsp = document.getElementById('visorWsp');
+  let elegida = 'Todos';
+
+  function linkWsp(r) {
+    const url = new URL(r.imagen, location.href).href;
+    return 'https://wa.me/?text=' + encodeURIComponent(r.titulo + ' · Recurso gratis de Docentes360: ' + url);
+  }
+
+  function pintar() {
+    filtros.innerHTML = '';
+    CATEGORIAS.filter(c => c === 'Todos' || RECURSOS.some(r => r.categoria === c)).forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'filtro'; b.textContent = c;
+      b.setAttribute('aria-pressed', c === elegida ? 'true' : 'false');
+      b.addEventListener('click', () => { elegida = c; pintar(); });
+      filtros.appendChild(b);
+    });
+    const lista = RECURSOS.filter(r => elegida === 'Todos' || r.categoria === elegida);
+    grilla.innerHTML = '';
+    vacio.hidden = lista.length > 0;
+    lista.forEach(r => {
+      const card = document.createElement('article');
+      card.className = 'rec';
+      card.innerHTML = `
+        <button type="button" class="ver" aria-label="Ver ${r.titulo} en grande"><img src="${r.mini}" alt="${r.titulo}" loading="lazy"></button>
+        <div class="rec-info">
+          <div class="rec-cat">${r.categoria}</div>
+          <h3>${r.titulo}</h3>
+          <div class="acciones">
+            <a class="btn" href="${r.imagen}" download>Descargar</a>
+            <a class="btn btn-wsp" href="${linkWsp(r)}" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>`;
+      card.querySelector('.ver').addEventListener('click', () => abrir(r));
+      grilla.appendChild(card);
+    });
+  }
+
+  function abrir(r) {
+    visorImg.src = r.imagen; visorImg.alt = r.titulo;
+    visorBajar.href = r.imagen; visorWsp.href = linkWsp(r);
+    visor.classList.add('abierto');
+    document.getElementById('cerrar').focus();
+  }
+  function cerrar() { visor.classList.remove('abierto'); }
+  document.getElementById('cerrar').addEventListener('click', cerrar);
+  visor.addEventListener('click', e => { if (e.target === visor) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+  pintar();
+</script>
+</body>
+</html>
