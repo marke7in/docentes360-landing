@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/descargar", "destination": "/descargar.html" }
+  ],
+  "redirects": [
+    { "source": "/canal", "destination": "https://whatsapp.com/channel/0029Vb8wajn9WtCCIjn32q3B", "permanent": false },
+    { "source": "/recursos", "destination": "/recursos.html", "permanent": false }
+  ]
+}
