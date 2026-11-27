@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Pagar en dólares — Docentes360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: Inter, sans-serif; color: #22314A;
+         background: linear-gradient(170deg, #F3F6EE 0%, #E6EEE0 55%, #D6E3CF 100%);
+         display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .caja { width: 100%; max-width: 440px; background: #fff; border-radius: 20px; padding: 32px 28px;
+          box-shadow: 0 20px 50px rgba(36, 64, 46, .15); text-align: center; }
+  .marca { font-family: Poppins; font-weight: 700; font-size: 22px; color: #24402E; margin-bottom: 18px; }
+  h1 { font-family: Poppins; font-weight: 700; font-size: 24px; color: #24402E; margin: 0 0 8px; }
+  .precio { font-size: 30px; font-weight: 700; color: #C1633F; margin: 14px 0 4px; }
+  .nota { font-size: 13px; color: #5B6B72; line-height: 1.5; }
+  .boton { display: block; width: 100%; margin-top: 22px; padding: 15px; border: none; border-radius: 12px;
+           background: #C1633F; color: #fff; font: 700 16px Inter, sans-serif; cursor: pointer;
+           box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+  .boton:disabled { opacity: .6; cursor: default; }
+  .volver { display: inline-block; margin-top: 16px; font-size: 13px; color: #5B6B72; }
+  .legal { margin-top: 22px; padding-top: 16px; border-top: 1px solid #E1E7E3; font-size: 12px; color: #5B6B72; line-height: 1.6; }
+  .legal a, .volver { color: #4E6B57; }
+  .ok { font-size: 46px; margin-bottom: 6px; }
+  .oculto { display: none; }
+  .prueba { display: inline-block; background: #FCE9C7; color: #8A5A12; font-size: 11px; font-weight: 700;
+            padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; letter-spacing: .05em; }
+</style>
+</head>
+<body>
+<div class="caja">
+  <div class="marca">Docentes360</div>
+  <div id="modoPrueba" class="prueba oculto">MODO DE PRUEBA · NO SE COBRA</div>
+
+  <div id="vistaPago">
+    <h1>Suscripción en dólares</h1>
+    <div class="nota" id="nombrePlan">Plan Normal</div>
+    <div class="precio" id="precio">US$3,99/mes</div>
+    <div class="nota">Impuestos incluidos. Se renueva solo y podés cancelar cuando quieras desde la app.</div>
+    <button class="boton" id="botonPagar" disabled>Cargando…</button>
+    <a class="volver" id="linkVolver" href="https://app.docentes360.com.ar">← Volver a la app sin pagar</a>
+  </div>
+
+  <div id="vistaOk" class="oculto">
+    <div class="ok">🎉</div>
+    <h1>¡Gracias por suscribirte!</h1>
+    <div class="nota">Estamos activando tu plan y te llevamos de vuelta a la app…</div>
+  </div>
+
+  <div id="vistaError" class="oculto">
+    <h1>Falta un dato</h1>
+    <div class="nota">Este link de pago no está completo. Volvé a la app y tocá "Pagá en dólares" de nuevo, desde Ajustes → Suscripción.</div>
+    <a class="volver" href="https://app.docentes360.com.ar">← Volver a la app</a>
+  </div>
+
+  <div class="legal">
+    El pago lo procesa Paddle.com, nuestro revendedor y comerciante registrado, que te envía el recibo por correo.<br />
+    <a href="terminos.html" target="_blank" rel="noopener">Términos</a> ·
+    <a href="reembolsos.html" target="_blank" rel="noopener">Reembolsos</a> ·
+    <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a> ·
+    <a href="mailto:marke7in@gmail.com">Contacto</a>
+  </div>
+</div>
+
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  // Datos públicos de Paddle (el token de cliente y los ID de precio se pueden
+  // mostrar; las claves secretas están solo en el servidor de la app).
+  var CONFIG = {
+    prueba: {
+      token: "test_716441d4093cb5e6ec26450c37c",
+      precios: { normal: "pri_01m8ayhrzfbwtcv6x5t16s76e0", anual: "pri_01m8ayr6gyeywhqg74z200axt2" },
+    },
+    real: {
+      token: "live_aa3fbfc19e025ab52b2e9a7a043",
+      precios: { normal: "pri_01m8dq4myepqkqp7etay4r1dn8", anual: "pri_01m8dq77jwp9agmbwjpqn9hz1g" },
+    },
+  };
+  // A dónde se puede volver después de pagar (solo nuestras apps).
+  var DESTINOS = ["https://app.docentes360.com.ar", "https://prueba.docentes360.com.ar"];
+
+  var q = new URLSearchParams(location.search);
+  var plan = q.get("plan") === "anual" ? "anual" : "normal";
+  var teacherId = q.get("t") || "";
+  var email = q.get("e") || "";
+  var modo = q.get("modo") === "prueba" ? "prueba" : "real";
+  var volver = DESTINOS.indexOf(q.get("volver")) >= 0 ? q.get("volver") : DESTINOS[0];
+  var cfg = CONFIG[modo];
+
+  function mostrar(id) {
+    ["vistaPago", "vistaOk", "vistaError"].forEach(function (v) {
+      document.getElementById(v).classList.toggle("oculto", v !== id);
+    });
+  }
+
+  document.getElementById("linkVolver").href = volver;
+  if (modo === "prueba") document.getElementById("modoPrueba").classList.remove("oculto");
+  if (plan === "anual") {
+    document.getElementById("nombrePlan").textContent = "Plan Anual";
+    document.getElementById("precio").textContent = "US$35,99/año";
+  }
+
+  if (!/^[0-9a-f-]{36}$/i.test(teacherId)) {
+    mostrar("vistaError");
+  } else {
+    try {
+      if (modo === "prueba") Paddle.Environment.set("sandbox");
+      Paddle.Initialize({
+        token: cfg.token,
+        eventCallback: function (ev) {
+          if (ev && ev.name === "checkout.completed") {
+            mostrar("vistaOk");
+            var tx = (ev.data && ev.data.transaction_id) || "";
+            setTimeout(function () {
+              location.href = volver + "/?pago_paddle=ok&tx=" + encodeURIComponent(tx);
+            }, 2500);
+          }
+        },
+      });
+      var abrir = function () {
+        Paddle.Checkout.open({
+          items: [{ priceId: cfg.precios[plan], quantity: 1 }],
+          customer: email ? { email: email } : undefined,
+          customData: { teacher_id: teacherId },
+          settings: { displayMode: "overlay", locale: "es", theme: "light", allowLogout: false },
+        });
+      };
+      var boton = document.getElementById("botonPagar");
+      boton.disabled = false;
+      boton.textContent = "Pagar con tarjeta";
+      boton.onclick = abrir;
+      abrir();
+    } catch (e) {
+      document.getElementById("botonPagar").textContent = "No se pudo cargar el pago. Recargá la página.";
+    }
+  }
+</script>
+</body>
+</html>
