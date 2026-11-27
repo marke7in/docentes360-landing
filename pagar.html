@@ -104,7 +104,26 @@
     document.getElementById("precio").textContent = "US$35,99/año";
   }
 
-  if (!/^[0-9a-f-]{36}$/i.test(teacherId)) {
+  // Links que arma Paddle (por ejemplo, el mail para actualizar la tarjeta
+  // cuando falla un cobro) traen "_ptxn": Paddle.js abre solo ese pago.
+  var ptxn = q.get("_ptxn");
+  if (ptxn) {
+    document.querySelector("#vistaPago h1").textContent = "Actualizá tu pago";
+    document.getElementById("nombrePlan").textContent = "Docentes360";
+    document.getElementById("precio").textContent = "";
+    document.getElementById("botonPagar").classList.add("oculto");
+    try {
+      Paddle.Initialize({
+        token: CONFIG.real.token,
+        eventCallback: function (ev) {
+          if (ev && ev.name === "checkout.completed") {
+            mostrar("vistaOk");
+            setTimeout(function () { location.href = DESTINOS[0]; }, 2500);
+          }
+        },
+      });
+    } catch (e) {}
+  } else if (!/^[0-9a-f-]{36}$/i.test(teacherId)) {
     mostrar("vistaError");
   } else {
     try {
