@@ -8,7 +8,7 @@
 <meta property="og:title" content="Bingo docente">
 <meta property="og:description" content="Marcá todo lo que te pasó y compartí cuántas tenés 😅">
 <meta property="og:image" content="https://docentes360.com.ar/bingo-docente.png">
-<meta property="og:url" content="https://docentes360.com.ar/bingo.html">
+<meta property="og:url" content="https://docentes360.com.ar/bingo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -184,7 +184,7 @@
     const n = marcadas.size;
     const linea = document.getElementById("bingo").classList.contains("ver") ? " ¡y hice BINGO! 🎉" : "";
     const texto = `En el Bingo docente marqué ${n} de ${TOTAL}${linea} 😅 ¿Y vos cuántas tenés?`;
-    const url = "https://docentes360.com.ar/bingo.html";
+    const url = "https://docentes360.com.ar/bingo";
     if (navigator.share) {
       try { await navigator.share({ title: "Bingo docente", text: texto, url }); return; } catch (e) { if (e.name === "AbortError") return; }
     }
