@@ -344,6 +344,17 @@
   section { padding: 84px 0; }
   .section-board { background: var(--board); color: var(--paper); }
   .section-paper { background: var(--paper); color: var(--ink); }
+  .nota-play { display: inline-flex; align-items: center; gap: 8px; margin: -24px 0 28px; font-size: 1rem; }
+  .nota-play b { font-family: 'Fraunces', serif; font-size: 1.6rem; }
+  .estrellas { color: #E8B94A; letter-spacing: 2px; }
+  .estrellas .off { color: rgba(31,43,38,0.18); }
+  .resenas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .resena { margin: 0; background: #FFFFFF; border: 1px solid rgba(31,43,38,0.10); border-radius: 14px; padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 18px rgba(31,43,38,0.06); }
+  .resena blockquote { margin: 0; font-size: 1.02rem; line-height: 1.55; flex: 1; }
+  .resena figcaption { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; opacity: 0.75; font-weight: 600; }
+  .resena .inicial { width: 28px; height: 28px; border-radius: 50%; background: var(--board); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; opacity: 1; }
+  .ver-mas { margin-top: 22px; }
+  .ver-mas a { color: var(--board); font-weight: 700; }
 
   .kicker-row { max-width: 640px; margin-bottom: 48px; }
   h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); max-width: 16ch; }
@@ -407,6 +418,7 @@
     color: var(--paper);
   }
   .feature-row p { margin: 0; opacity: 0.85; max-width: 60ch; }
+  .tag-nuevo { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 8px; border-radius: 10px; background: var(--chalk-coral); color: #fff; font-family: inherit; font-size: 0.62em; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 
   /* ---------- Capturas ---------- */
   .shot-grid {
@@ -674,13 +686,13 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="pill">✦ Nuevo · Ya disponible en Google Play</div>
+      <a class="pill" href="#funciones" style="text-decoration:none;color:inherit">✦ Nuevo · Cronograma y Seguimiento para el cierre de año</a>
       <h1>
         <span class="l1">Tu aula,</span>
         <span class="l2">ordenada</span>
         <span class="l3">en un solo lugar</span>
       </h1>
-      <p class="lead">Asistencia, calificaciones, horarios y planificación en una sola app, pensada para el ritmo real del aula argentina.</p>
+      <p class="lead">Asistencia, calificaciones, cronograma, licencias, reemplazos y seguimiento de cada estudiante en una sola app, pensada para el ritmo real del aula argentina.</p>
       <div class="hero-actions">
         <a href="https://app.docentes360.com.ar/" class="btn btn-primary">Probar 15 días gratis</a>
         <a href="https://play.google.com/store/apps/details?id=app.vercel.docente_app_nine.twa" class="btn btn-play" target="_blank" rel="noopener"><span class="play-txt">Descargala en</span><img src="google-play.png" alt="Google Play" width="132" height="32"></a>
@@ -738,6 +750,8 @@
           <li>Reemplazos y licencias anotados en cualquier lado</li>
           <li>Una libreta distinta por cada escuela en la que trabajás</li>
           <li>Trabajos prácticos y entregas anotados en hojas sueltas</li>
+          <li>El cronograma de cierre en una fotocopia que se pierde</li>
+          <li>Observaciones de cada estudiante en papelitos, a la hora del informe</li>
         </ul>
       </div>
       <div class="col-solucion">
@@ -750,6 +764,8 @@
           <li>Reemplazos y licencias cargados y ordenados por fecha</li>
           <li>Varias escuelas en una cuenta, cada una con sus propios estudiantes, cursos y proyectos</li>
           <li>Trabajos prácticos con quién entregó, cuándo y con qué nota</li>
+          <li>El cronograma de la escuela cargado, ordenado y visible en tu calendario</li>
+          <li>Seguimiento con fecha de cada estudiante, que se suma al informe con un toque</li>
         </ul>
       </div>
     </div>
@@ -763,6 +779,20 @@
       <p>Cada herramienta resuelve algo puntual del día a día docente, sin pasos de más.</p>
     </div>
     <div class="feature-grid">
+      <div class="feature-row">
+        <div class="feature-dot" style="background: var(--chalk-coral);"></div>
+        <div>
+          <h3>Cronograma de la escuela <span class="tag-nuevo">Nuevo</span></h3>
+          <p>Cargá el cronograma de cierre (o el que te pase la escuela): actos, reuniones, entregas de libretas y fechas administrativas, por sección. Aparece solo en tu calendario, con el color de cada escuela, y lo imprimís igual que la hoja de papel.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-dot" style="background: var(--chalk-yellow);"></div>
+        <div>
+          <h3>Seguimiento de cada estudiante <span class="tag-nuevo">Nuevo</span></h3>
+          <p>Notas con fecha y etiquetas (aprendizaje, conducta, logros, familia) para registrar cómo avanza cada estudiante. Las imprimís solas o se suman al informe del período con un resumen automático.</p>
+        </div>
+      </div>
       <div class="feature-row">
         <div class="feature-dot" style="background: var(--chalk-mint);"></div>
         <div>
@@ -816,14 +846,14 @@
         <div class="feature-dot" style="background: var(--chalk-coral); opacity: 0.7;"></div>
         <div>
           <h3>Ficha de cada estudiante</h3>
-          <p>Tocá su nombre en cualquier planilla: datos de contacto, certificado médico, asistencia con gráfico mes a mes, trabajos y un informe listo para imprimir.</p>
+          <p>Tocá su nombre en cualquier planilla: datos de contacto, certificado médico, asistencia con gráfico mes a mes, trabajos, seguimiento y un informe listo para imprimir o descargar en PDF.</p>
         </div>
       </div>
       <div class="feature-row">
         <div class="feature-dot" style="background: #7B8FD9; opacity: 0.7;"></div>
         <div>
           <h3>Calendario como agenda</h3>
-          <p>Todo lo que tenés por delante en un solo calendario: planificaciones, proyectos, eventos, reemplazos y licencias, de todas tus escuelas.</p>
+          <p>Todo lo que tenés por delante en un solo calendario: cronograma, planificaciones, proyectos, eventos, reemplazos y licencias, de todas tus escuelas. Y el mes completo en PDF, con todo lo anotado.</p>
         </div>
       </div>
       <div class="feature-row">
@@ -871,6 +901,49 @@
         <source src="demo.mp4" type="video/mp4">
       </video>
     </div>
+  </div>
+</section>
+
+<section class="section-paper" id="opiniones">
+  <div class="wrap">
+    <div class="kicker-row">
+      <h2>Lo que dicen los docentes</h2>
+      <p>Opiniones reales de docentes que ya la usan, publicadas en Google Play.</p>
+    </div>
+    <div class="nota-play"><b>4,4</b> <span class="estrellas">★★★★<span class="off">★</span></span> en Google Play</div>
+    <div class="resenas-grid">
+      <figure class="resena">
+        <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★<span class="off"></span></div>
+        <blockquote>“Es fabulosa. Todo bien organizado… al fin hicieron una agenda que te organiza. La recomiendo 100%.”</blockquote>
+        <figcaption><span class="inicial">A</span>Allen · Reseña en Google Play</figcaption>
+      </figure>
+      <figure class="resena">
+        <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★<span class="off"></span></div>
+        <blockquote>“Me suscribí porque me encantó…!! Te organiza y además tiene lo que necesita todo docente. Gracias, les dejo mis 5 estrellitas!!! Re recomendable.”</blockquote>
+        <figcaption><span class="inicial">E</span>Elisa · Reseña en Google Play</figcaption>
+      </figure>
+      <figure class="resena">
+        <div class="estrellas" aria-label="4 de 5 estrellas">★★★★<span class="off">★</span></div>
+        <blockquote>“Uso Docentes360 hace un mes, trabajo en escuela secundaria, lo que más uso es la asistencia. La tomo en un minuto y ya no ando con planillas de papel 💪. La recomiendo para cualquier docente, se adapta a todos.”</blockquote>
+        <figcaption><span class="inicial">C</span>Clark · Reseña en Google Play</figcaption>
+      </figure>
+      <figure class="resena">
+        <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★<span class="off"></span></div>
+        <blockquote>“Muy buena aplicación, fácil de usar, muy práctica y se puede guardar mucha información.”</blockquote>
+        <figcaption><span class="inicial">V</span>Verónica · Reseña en Google Play</figcaption>
+      </figure>
+      <figure class="resena">
+        <div class="estrellas" aria-label="4 de 5 estrellas">★★★★<span class="off">★</span></div>
+        <blockquote>“Seguramente una de las apps más completas para docentes que he instalado, todo súper organizado y realmente fácil de usar cuando te acostumbrás. Se aseguraron una suscriptora… ¡gracias!”</blockquote>
+        <figcaption><span class="inicial">B</span>Brenda · Reseña en Google Play</figcaption>
+      </figure>
+      <figure class="resena">
+        <div class="estrellas" aria-label="4 de 5 estrellas">★★★★<span class="off">★</span></div>
+        <blockquote>“Te facilita la vida.”</blockquote>
+        <figcaption><span class="inicial">F</span>Fernando · Reseña en Google Play</figcaption>
+      </figure>
+    </div>
+    <p class="ver-mas"><a href="https://play.google.com/store/apps/details?id=app.vercel.docente_app_nine.twa" target="_blank" rel="noopener">Ver todas las opiniones en Google Play →</a></p>
   </div>
 </section>
 

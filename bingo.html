@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo docente | Docentes360</title>
+<meta name="description" content="¿Cuántas te pasaron? Jugá al Bingo docente, marcá las tuyas y compartí tu resultado.">
+<meta property="og:title" content="Bingo docente">
+<meta property="og:description" content="Marcá todo lo que te pasó y compartí cuántas tenés 😅">
+<meta property="og:image" content="https://docentes360.com.ar/bingo-docente.png">
+<meta property="og:url" content="https://docentes360.com.ar/bingo.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #F2EFE6;
+    background: #2B4339;
+    background-image: radial-gradient(circle at 20% 5%, rgba(255,255,255,.07), transparent 45%), radial-gradient(circle at 95% 95%, rgba(217,105,90,.25), transparent 45%);
+    display: flex; justify-content: center; padding: 28px 14px 40px;
+  }
+  main { width: 100%; max-width: 560px; text-align: center; }
+  .k { display: inline-block; font-weight: 700; letter-spacing: .3em; font-size: 12px; color: #2B4339; background: #E8B94A; padding: 7px 16px; border-radius: 20px; }
+  h1 { font-family: Poppins, sans-serif; font-weight: 700; font-size: clamp(40px, 11vw, 60px); line-height: 1; margin-top: 4px; }
+  h1 span { color: #E8B94A; }
+  .sub { font-size: 16px; opacity: .85; margin-top: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
+  .c {
+    position: relative; aspect-ratio: 1 / 1; border: none; border-radius: 12px; cursor: pointer;
+    background: #F2EFE6; color: #1F2B26; font-family: Inter, sans-serif; font-weight: 700;
+    font-size: clamp(10.5px, 2.9vw, 16px); line-height: 1.2; padding: 6px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    box-shadow: 0 3px 0 rgba(0,0,0,.2); transition: transform .08s;
+    user-select: none; min-width: 0; overflow-wrap: break-word;
+  }
+  .c:nth-child(odd) { background: #EAE5D6; }
+  .c:active { transform: scale(.96); }
+  .c svg { position: absolute; inset: 8%; width: 84%; height: 84%; pointer-events: none; opacity: 0; transition: opacity .15s; }
+  .c.on svg { opacity: 1; }
+  .c.on { color: rgba(31,43,38,.55); }
+  .c path { fill: none; stroke: #C0392B; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 160; stroke-dashoffset: 160; }
+  .c.on path { animation: raya .25s ease-out forwards; }
+  @keyframes raya { to { stroke-dashoffset: 0; } }
+  .libre { background: #D9695A !important; color: #fff !important; flex-direction: column; gap: 2px; cursor: default; }
+  .libre .star { font-size: 1.8em; color: #F7D77E; line-height: 1; }
+  .libre b { font-family: Poppins, sans-serif; font-size: 1.25em; letter-spacing: .08em; }
+  .libre small { font-size: .7em; font-weight: 500; opacity: .9; }
+  .linea { animation: brillo .6s ease-in-out 2; }
+  @keyframes brillo { 50% { box-shadow: 0 0 0 4px #E8B94A, 0 3px 0 rgba(0,0,0,.2); } }
+  .marcador { margin-top: 18px; font-family: Poppins, sans-serif; font-size: 22px; }
+  .marcador b { color: #E8B94A; font-size: 30px; }
+  .frase { min-height: 24px; font-size: 16px; opacity: .9; margin-top: 4px; }
+  .bingo {
+    display: none; margin: 14px auto 0; font-family: Poppins, sans-serif; font-size: 34px; font-weight: 700;
+    color: #2B4339; background: #E8B94A; border-radius: 14px; padding: 8px 18px; width: fit-content;
+    animation: salto .5s ease-out;
+  }
+  .bingo.ver { display: block; }
+  @keyframes salto { 0% { transform: scale(.4); } 70% { transform: scale(1.1); } 100% { transform: scale(1); } }
+  .acciones { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+  .btn { border: none; border-radius: 30px; padding: 13px 22px; font-family: Inter, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none; }
+  .btn-share { background: #25D366; color: #fff; }
+  .btn-sec { background: transparent; color: #F2EFE6; border: 1.5px solid rgba(242,239,230,.45); }
+  .cta { margin-top: 30px; background: rgba(0,0,0,.18); border-radius: 16px; padding: 18px 16px; }
+  .cta p { font-size: 15px; line-height: 1.5; opacity: .92; }
+  .cta a { display: inline-block; margin-top: 12px; background: #D9695A; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 30px; }
+  .pie { margin-top: 18px; font-size: 13px; opacity: .65; }
+  .pie a { color: inherit; }
+  .confeti { position: fixed; top: -12px; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; z-index: 10; animation: caer linear forwards; }
+  @keyframes caer { to { transform: translateY(110vh) rotate(720deg); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bingo <span>docente</span></h1>
+  <p class="sub">Tocá todo lo que te pasó 🖍️</p>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="marcador">Marcaste <b id="cuenta">0</b> de 15</div>
+  <div class="frase" id="frase">¡Empezá a marcar!</div>
+  <div class="bingo" id="bingo">¡BINGO! 🎉</div>
+
+  <div class="acciones">
+    <button class="btn btn-share" id="compartir">Compartir mi resultado</button>
+    <button class="btn btn-sec" id="reiniciar">Empezar de nuevo</button>
+  </div>
+
+  <div class="cta">
+    <p>¿También vivís buscando planillas y papelitos? 😅<br>En <b>Docentes360</b> tenés asistencia, notas, cronograma e informes en un solo lugar.</p>
+    <a href="https://docentes360.com.ar/">Probala gratis 15 días</a>
+  </div>
+  <p class="pie">Hecho con cariño por un docente · <a href="https://docentes360.com.ar/">docentes360.com.ar</a></p>
+</main>
+
+<script>
+  const FRASES = [
+    "Me olvidé la planilla en casa", "Libretas a último momento", "Ensayo del acto caótico", "Grupo de WhatsApp con 200 mensajes",
+    "Informes hasta la madrugada", "LIBRE", "Corregí en el colectivo", "Trabajos que llegan la última semana",
+    "Calor y ventilador que no anda", "Compré materiales con mi plata", "El acto se pasó de hora", "Mate frío por tercera vez",
+    "Planificación 2027 “para ayer”", "Dormí 5 horas", "Cargué notas dos veces", "Me dijeron “ya casi terminamos”",
+  ];
+  const TOTAL = 15;
+  const LIBRE = FRASES.indexOf("LIBRE");
+  const CLAVE = "docentes360_bingo";
+  const RAYA = '<svg viewBox="0 0 100 100"><path d="M18 78 C 40 55, 60 40, 84 20"/></svg>';
+  const grid = document.getElementById("grid");
+  let marcadas = new Set();
+  try { marcadas = new Set(JSON.parse(localStorage.getItem(CLAVE) || "[]")); } catch (e) {}
+
+  FRASES.forEach((texto, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    if (i === LIBRE) {
+      b.className = "c libre";
+      b.innerHTML = '<span class="star">★</span><b>LIBRE</b><small>Docentes360</small>';
+      b.disabled = true;
+    } else {
+      b.className = "c" + (marcadas.has(i) ? " on" : "");
+      b.innerHTML = texto + RAYA;
+      b.addEventListener("click", () => alternar(i, b));
+    }
+    grid.appendChild(b);
+  });
+
+  // Líneas de 4: filas, columnas y diagonales. La casilla LIBRE cuenta como marcada.
+  const LINEAS = [];
+  for (let f = 0; f < 4; f++) LINEAS.push([0, 1, 2, 3].map((c) => f * 4 + c));
+  for (let c = 0; c < 4; c++) LINEAS.push([0, 1, 2, 3].map((f) => f * 4 + c));
+  LINEAS.push([0, 5, 10, 15], [3, 6, 9, 12]);
+  let lineasPrevias = new Set();
+
+  function alternar(i, b) {
+    if (marcadas.has(i)) marcadas.delete(i); else marcadas.add(i);
+    b.classList.toggle("on", marcadas.has(i));
+    try { localStorage.setItem(CLAVE, JSON.stringify([...marcadas])); } catch (e) {}
+    actualizar(true);
+  }
+
+  function frasePara(n) {
+    if (n === 0) return "¡Empezá a marcar!";
+    if (n <= 3) return "Vas tranqui… por ahora 😌";
+    if (n <= 7) return "Clásico docente 😅";
+    if (n <= 11) return "Necesitás vacaciones YA 🏖️";
+    if (n < TOTAL) return "Sobreviviente nivel experto 💪";
+    return "¡Cartón lleno! Sos leyenda docente 🏆";
+  }
+
+  function actualizar(animar) {
+    const n = marcadas.size;
+    document.getElementById("cuenta").textContent = n;
+    document.getElementById("frase").textContent = frasePara(n);
+    const llenas = LINEAS.filter((l) => l.every((i) => i === LIBRE || marcadas.has(i)));
+    const claves = new Set(llenas.map((l) => l.join("-")));
+    document.getElementById("bingo").classList.toggle("ver", llenas.length > 0);
+    if (animar) {
+      const nuevas = llenas.filter((l) => !lineasPrevias.has(l.join("-")));
+      if (nuevas.length) {
+        nuevas.flat().forEach((i) => {
+          const el = grid.children[i];
+          el.classList.remove("linea"); void el.offsetWidth; el.classList.add("linea");
+        });
+        confeti();
+      }
+    }
+    lineasPrevias = claves;
+  }
+
+  function confeti() {
+    const colores = ["#E8B94A", "#D9695A", "#7FB89A", "#F2EFE6"];
+    for (let k = 0; k < 60; k++) {
+      const p = document.createElement("div");
+      p.className = "confeti";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.background = colores[k % colores.length];
+      p.style.animationDuration = 1.6 + Math.random() * 1.6 + "s";
+      p.style.animationDelay = Math.random() * 0.3 + "s";
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 3800);
+    }
+  }
+
+  document.getElementById("compartir").addEventListener("click", async () => {
+    const n = marcadas.size;
+    const linea = document.getElementById("bingo").classList.contains("ver") ? " ¡y hice BINGO! 🎉" : "";
+    const texto = `En el Bingo docente marqué ${n} de ${TOTAL}${linea} 😅 ¿Y vos cuántas tenés?`;
+    const url = "https://docentes360.com.ar/bingo.html";
+    if (navigator.share) {
+      try { await navigator.share({ title: "Bingo docente", text: texto, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+    }
+    window.open("https://wa.me/?text=" + encodeURIComponent(texto + " " + url), "_blank");
+  });
+
+  document.getElementById("reiniciar").addEventListener("click", () => {
+    marcadas.clear();
+    try { localStorage.removeItem(CLAVE); } catch (e) {}
+    [...grid.children].forEach((el) => el.classList.remove("on"));
+    actualizar(false);
+  });
+
+  actualizar(false);
+</script>
+</body>
+</html>
