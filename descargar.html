@@ -1,36 +1,103 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Descargá Docentes360</title>
-<meta name="description" content="Asistencia, notas, trabajos y tu agenda en una sola app. Probala 15 días gratis.">
-<meta property="og:title" content="Docentes360 · La app para docentes">
-<meta property="og:description" content="Asistencia, notas, trabajos y tu agenda en una sola app. Probala 15 días gratis.">
+<title>Descargar Docentes360 · Tu agenda digital docente</title>
+<meta name="description" content="Descargá Docentes360, la agenda digital docente: asistencia, notas, cronograma e informes en tu celular.">
+<meta property="og:title" content="Descargá Docentes360">
+<meta property="og:description" content="Tu agenda digital docente. Probala gratis 15 días.">
 <meta property="og:image" content="https://docentes360.com.ar/og.jpg">
 <meta property="og:url" content="https://docentes360.com.ar/descargar">
 <meta name="robots" content="noindex">
 <script>
-  (function () {
-    var PLAY = "https://play.google.com/store/apps/details?id=app.vercel.docente_app_nine.twa";
-    var WEB = "https://app.docentes360.com.ar/";
-    var esAndroid = /android/i.test(navigator.userAgent || "");
-    location.replace(esAndroid ? PLAY : WEB);
-  })();
+  // En Android va directo a Google Play, sin pasos intermedios.
+  if (/Android/i.test(navigator.userAgent || "")) {
+    location.replace("https://play.google.com/store/apps/details?id=app.vercel.docente_app_nine.twa");
+  }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-         background: #1C3526; color: #F6F0E6; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; padding: 24px; }
-  b { color: #E8B94A; }
-  a { display: block; margin: 12px auto 0; max-width: 280px; padding: 14px 18px; border-radius: 12px; background: #F6F0E6; color: #1C3526; font-weight: 700; text-decoration: none; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;font-family:Inter,system-ui,sans-serif;background:#1E3A2A;color:#F6F1E4;display:flex;align-items:center;justify-content:center;padding:28px 18px;
+    background-image:radial-gradient(circle at 15% 10%,rgba(255,255,255,.09),transparent 45%),radial-gradient(circle at 95% 90%,rgba(232,96,62,.32),transparent 45%)}
+  main{width:100%;max-width:440px;text-align:center}
+  .logo{width:84px;height:84px;margin:0 auto 18px;border-radius:22px;background:#17233F;display:flex;align-items:center;justify-content:center}
+  .logo div{width:66px;height:66px;border-radius:50%;border:3px solid #D9AE4E;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#E6BC57;font-family:Poppins;font-weight:700;font-size:31px;line-height:.9}
+  .logo small{font-size:8px}
+  h1{font-family:Poppins;font-weight:800;font-size:30px;line-height:1.15}
+  h1 span{color:#F2C230}
+  .sub{margin-top:10px;color:#C9D3C6;font-size:16px;line-height:1.45}
+  .promo{display:inline-block;margin-top:18px;background:#F2C230;color:#1E3A2A;font-family:Poppins;font-weight:700;font-size:14px;padding:9px 16px;border-radius:12px}
+  .box{margin-top:22px;background:#FBF8EF;color:#22302A;border-radius:22px;padding:24px 20px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+  .box h2{font-family:Poppins;font-size:19px;margin-bottom:12px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:14px;font-family:Poppins;font-weight:700;font-size:17px;text-decoration:none;margin-top:10px}
+  .play{background:#1E3A2A;color:#fff}
+  .naranja{background:#E8603E;color:#fff;box-shadow:0 5px 0 #A8401F}
+  .claro{background:#EDE8DA;color:#22302A}
+  ol{padding-left:22px;line-height:1.6;font-size:15px}
+  ol b{font-weight:600}
+  .qr{display:block;margin:14px auto 4px;width:180px;height:180px;border-radius:12px;background:#fff;padding:8px}
+  .nota{font-size:13px;color:#6B776E;margin-top:10px;text-align:center}
+  .otros{margin-top:20px;font-size:14px;color:#C9D3C6}
+  .otros a{color:#F2C230;font-weight:600;text-decoration:none;margin:0 6px;cursor:pointer}
+  .oculto{display:none}
 </style>
 </head>
 <body>
-  <div>
-    <p style="font-size:22px;font-weight:800;margin:0 0 6px;">Docentes<b>360</b></p>
-    <p style="margin:0 0 18px;opacity:.85;">Abriendo la app…</p>
-    <a href="https://play.google.com/store/apps/details?id=app.vercel.docente_app_nine.twa">Descargar en Google Play</a>
-    <a href="https://app.docentes360.com.ar/">Usarla desde el navegador</a>
-  </div>
+<main>
+  <div class="logo"><div>D<small>360</small></div></div>
+  <h1>Tu agenda <span>digital docente</span></h1>
+  <p class="sub">Asistencia, notas, cronograma de cierre e informes en PDF, todo en tu celular.</p>
+  <div class="promo">🎁 Probala gratis 15 días</div>
+
+  <!-- Android -->
+  <section class="box oculto" id="android">
+    <h2>📱 Descargala en tu Android</h2>
+    <a class="btn play" href="https://play.google.com/store/apps/details?id=app.vercel.docente_app_nine.twa">▶ Descargar en Google Play</a>
+    <p class="nota">Es gratis descargarla. Después creás tu cuenta en un minuto.</p>
+  </section>
+
+  <!-- iPhone -->
+  <section class="box oculto" id="iphone">
+    <h2>🍎 En iPhone se usa desde Safari</h2>
+    <ol>
+      <li>Tocá el botón de abajo para abrir la app.</li>
+      <li>Tocá <b>Compartir</b> (el cuadrado con la flecha ↑).</li>
+      <li>Elegí <b>“Agregar a pantalla de inicio”</b>.</li>
+    </ol>
+    <a class="btn naranja" href="https://app.docentes360.com.ar">Abrir Docentes360</a>
+    <p class="nota">Queda como una app más en tu celular, con su ícono.</p>
+  </section>
+
+  <!-- Computadora -->
+  <section class="box oculto" id="compu">
+    <h2>💻 Estás en una computadora</h2>
+    <a class="btn naranja" href="https://app.docentes360.com.ar">Usar la versión web</a>
+    <p class="nota" style="margin-top:16px">¿La querés en el celular? Escaneá este código:</p>
+    <img class="qr" alt="Código QR para descargar Docentes360" src="/qr-descargar.png">
+  </section>
+
+  <p class="otros">¿Otro dispositivo?
+    <a data-ver="android">Android</a>·<a data-ver="iphone">iPhone</a>·<a data-ver="compu">Compu</a>
+  </p>
+</main>
+<script>
+  (function () {
+    var ua = navigator.userAgent || "";
+    var esIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var tipo = /Android/i.test(ua) ? "android" : esIOS ? "iphone" : "compu";
+    function mostrar(t) {
+      ["android", "iphone", "compu"].forEach(function (id) {
+        document.getElementById(id).classList.toggle("oculto", id !== t);
+      });
+    }
+    mostrar(tipo);
+    document.querySelectorAll("[data-ver]").forEach(function (a) {
+      a.addEventListener("click", function () { mostrar(a.getAttribute("data-ver")); });
+    });
+  })();
+</script>
 </body>
 </html>

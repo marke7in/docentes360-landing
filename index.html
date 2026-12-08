@@ -188,7 +188,7 @@
     letter-spacing: -0.01em;
   }
   .hero h1 span { display: block; }
-  .hero h1 .l1 { color: var(--board-dark); }
+  .hero h1 .l1 { color: #F6F1E4; }
   .hero h1 .l2 { color: #E8DFC7; }
   .hero h1 .l3 { color: var(--chalk-yellow); }
 
@@ -339,6 +339,113 @@
     .card-grid { width: 240px; left: 0; }
     .card-stats { width: 210px; }
   }
+
+
+  /* ---------- Hero: foco en la descarga ---------- */
+  .visual-descarga { width: 100%; height: 560px; display: flex; align-items: center; justify-content: center; }
+  .visual-descarga .tel { position: relative; width: 270px; height: 540px; background: #0F1C14; border-radius: 42px; padding: 11px; box-shadow: 0 30px 70px rgba(0,0,0,.45); transform: rotate(4deg); }
+  .visual-descarga .tel img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 32px; display: block; }
+  .chip-flot { position: absolute; background: #FBF8EF; color: #22302A; border-radius: 16px; padding: 12px 16px; box-shadow: 0 14px 30px rgba(0,0,0,.3); display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.95rem; }
+  .chip-rating { top: 40px; left: 0; flex-direction: column; align-items: flex-start; gap: 2px; transform: rotate(-4deg); }
+  .chip-rating b { font-size: 1.6rem; color: #E0A800; line-height: 1; }
+  .chip-rating span { font-size: 0.8rem; color: #5F6368; }
+  .chip-gratis { bottom: 70px; left: -10px; background: var(--chalk-yellow); color: #1E3A2A; font-weight: 700; transform: rotate(3deg); }
+  .qr-card { position: absolute; right: -10px; bottom: 40px; background: #fff; color: #22302A; border-radius: 18px; padding: 12px; width: 150px; text-align: center; text-decoration: none; box-shadow: 0 14px 30px rgba(0,0,0,.3); transform: rotate(-3deg); }
+  .qr-card img { width: 120px; height: 120px; display: block; margin: 0 auto 8px; }
+  .qr-card span { font-size: 0.78rem; line-height: 1.3; display: block; color: #5F6368; }
+  .qr-card b { display: block; color: #22302A; font-size: 0.82rem; }
+  @media (max-width: 800px) {
+    .visual-descarga { height: 470px; margin-top: 18px; }
+    .visual-descarga .tel { width: 220px; height: 440px; border-radius: 36px; padding: 9px; }
+    .visual-descarga .tel img { border-radius: 28px; }
+    .qr-card { display: none; }
+    .chip-rating { top: 20px; left: 4%; }
+    .chip-gratis { bottom: 40px; left: auto; right: 4%; }
+  }
+
+
+  /* ---------- Mini app interactiva dentro del celular ---------- */
+  .mini { width: 100%; height: 100%; background: #F4EFE3; border-radius: 32px; overflow: hidden; color: #2B3A30; font-family: Inter, system-ui, sans-serif; padding: 22px 12px 12px; display: flex; flex-direction: column; text-align: left; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .mini button { font: inherit; border: 0; cursor: pointer; background: none; color: inherit; }
+  .mini-fecha { font-size: 9px; letter-spacing: .12em; color: #C0573A; font-weight: 600; }
+  .mini-hola { font-family: Georgia, serif; font-size: 24px; color: #4E6B55; margin: 2px 0 8px; }
+  .mini-esc { font-size: 11px; background: #E9E1CF; border-radius: 10px; padding: 6px 9px; margin-bottom: 8px; }
+  .mini-tabs { display: flex; gap: 5px; margin-bottom: 8px; }
+  .mini-tabs button { font-size: 10.5px; padding: 6px 9px; border-radius: 20px; border: 1px solid #D9D0BC; background: #FBF8EF; }
+  .mini-tabs button.on { background: #6E9A73; border-color: #6E9A73; color: #fff; font-weight: 600; }
+  .mini-body { flex: 1; position: relative; overflow: hidden; }
+  .mini-vista { position: absolute; inset: 0; opacity: 0; transform: translateX(16px); transition: opacity .25s, transform .25s; pointer-events: none; display: flex; flex-direction: column; }
+  .mini-vista.on { opacity: 1; transform: none; pointer-events: auto; }
+  .mini-ley { font-size: 9.5px; color: #6B776E; display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+  .mini-ley i { font-style: normal; color: #fff; font-weight: 700; font-size: 8.5px; width: 14px; height: 14px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; }
+  .mini i.p, .mini-est.p { background: #5FA37A; } .mini i.t, .mini-est.t { background: #E0A43A; } .mini i.a, .mini-est.a { background: #D2553F; }
+  .mini-fila { display: flex; align-items: center; gap: 6px; background: #FBF8EF; border-radius: 10px; padding: 7px 8px; margin-bottom: 5px; transition: transform .15s; }
+  .mini-fila.tocada { transform: scale(.97); }
+  .mini-nom { flex: 1; font-size: 12px; font-weight: 600; text-align: left; padding: 0; }
+  .mini-nom small { display: block; font-weight: 400; font-size: 9px; color: #8A938C; }
+  .mini-pct { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 8px; background: #DCEFE0; color: #3E7E54; }
+  .mini-pct.med { background: #F8EAC8; color: #9A6B12; }
+  .mini-est { width: 30px; height: 30px; border-radius: 8px; color: #fff; font-weight: 800; font-size: 13px; background: #D6CFBF; transition: transform .2s; }
+  .mini-est.pop { transform: scale(1.18); }
+  .mini-pie { margin-top: auto; font-size: 10.5px; text-align: center; color: #4E6B55; font-weight: 600; background: #E9E1CF; border-radius: 10px; padding: 7px; }
+  .mini-sub { font-size: 11px; font-weight: 700; color: #4E6B55; margin: 2px 0 6px; }
+  .mini-nota { font-size: 13px; font-weight: 800; min-width: 34px; height: 28px; border-radius: 8px; }
+  .mini-nota.alta { background: #DCEFE0; color: #2F7A4A; } .mini-nota.media { background: #F8EAC8; color: #9A6B12; } .mini-nota.baja { background: #F6D5CD; color: #B23F2B; }
+  .mini-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; font-size: 9.5px; text-align: center; margin-bottom: 8px; }
+  .mini-cal span { padding: 4px 0 6px; border-radius: 6px; position: relative; background: #FBF8EF; }
+  .mini-cal span.h { background: none; color: #8A938C; font-weight: 700; }
+  .mini-cal span.hoy { background: #6E9A73; color: #fff; font-weight: 700; }
+  .mini-cal span.c::after, .mini-cal span.e::after { content: ""; position: absolute; left: 50%; bottom: 1px; transform: translateX(-50%); width: 5px; height: 5px; }
+  .mini-cal span.c::after { background: #5D4037; } .mini-cal span.e::after { background: #E07B39; border-radius: 50%; }
+  .mini-ev { font-size: 10.5px; background: #FBF8EF; border-radius: 9px; padding: 7px 8px; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+  .mini-ev .sq { width: 8px; height: 8px; background: #5D4037; } .mini-ev .dt { width: 8px; height: 8px; background: #E07B39; border-radius: 50%; }
+  .mini-volver { font-size: 11px; color: #4E6B55; font-weight: 700; align-self: flex-start; padding: 2px 0 8px; }
+  .mini-fi-top { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+  .mini-fi-top b { font-size: 14px; display: block; } .mini-fi-top span { font-size: 10px; color: #8A938C; }
+  .mini-av { width: 36px; height: 36px; border-radius: 50%; background: #6E9A73; color: #fff !important; font-weight: 800; font-size: 15px !important; display: flex; align-items: center; justify-content: center; }
+  .mini-fi-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 9px; }
+  .mini-fi-datos div { background: #FBF8EF; border-radius: 10px; padding: 8px; text-align: center; }
+  .mini-fi-datos b { display: block; font-size: 17px; color: #2F7A4A; } .mini-fi-datos span { font-size: 9.5px; color: #8A938C; }
+  .mini-seg div { font-size: 10.5px; background: #FBF8EF; border-left: 3px solid #E0A43A; border-radius: 6px; padding: 6px 8px; margin-bottom: 5px; line-height: 1.35; }
+  .mini-seg small { display: block; color: #8A938C; font-size: 9px; }
+  .mini-pista { position: absolute; top: -6px; left: 50%; transform: translateX(-50%) rotate(-2deg); background: #E8603E; color: #fff; font-weight: 700; font-size: .85rem; padding: 8px 14px; border-radius: 20px; white-space: nowrap; box-shadow: 0 8px 18px rgba(0,0,0,.25); z-index: 3; animation: pistaLatido 1.6s ease-in-out infinite; transition: opacity .4s; }
+  .mini-pista.chau { opacity: 0; pointer-events: none; }
+  @keyframes pistaLatido { 0%,100% { transform: translateX(-50%) rotate(-2deg) scale(1); } 50% { transform: translateX(-50%) rotate(-2deg) scale(1.06); } }
+  .visual-descarga .tel { transform: rotate(0deg); }
+  @media (max-width: 800px) {
+    .visual-descarga { height: 560px; }
+    .visual-descarga .tel { width: 262px; height: 524px; }
+    .mini { border-radius: 28px; }
+  }
+
+
+  /* Ajuste: chips al costado, sin tapar el celular */
+  .visual-descarga { gap: 28px; }
+  .visual-descarga .lado { display: flex; flex-direction: column; gap: 22px; align-items: center; }
+  .visual-descarga .tel-wrap { position: relative; padding-top: 20px; }
+  .visual-descarga .chip-flot, .visual-descarga .qr-card { position: static; }
+  .visual-descarga .chip-rating { transform: rotate(-3deg); }
+  .visual-descarga .qr-card { transform: rotate(2deg); }
+  .mini-fila { padding: 5px 7px; margin-bottom: 4px; }
+  .mini-nom { font-size: 11.5px; line-height: 1.2; }
+  .mini-nom small { font-size: 8.5px; }
+  .mini-est { width: 27px; height: 27px; font-size: 12px; }
+  .mini-pct { font-size: 9.5px; padding: 2px 5px; }
+  @media (max-width: 800px) {
+    .visual-descarga { flex-direction: column; height: auto; gap: 14px; padding: 10px 0 20px; }
+    .visual-descarga .qr-card { display: none; }
+    .visual-descarga .lado { flex-direction: row; }
+  }
+
+
+  .lado-btns { display: flex; flex-direction: column; gap: 12px; align-items: stretch; width: 190px; }
+  .lado-btns .btn-play { align-items: center; }
+  .btn-otros { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; background: var(--chalk-yellow); color: #1E3A2A; border-radius: 12px; padding: 11px 14px; font-weight: 700; font-size: .95rem; text-decoration: none; box-shadow: 0 4px 0 rgba(0,0,0,.18); transition: transform .15s; }
+  .btn-otros:hover { transform: translateY(-1px); }
+  .btn-otros small { font-weight: 600; font-size: .75rem; color: #3D5446; }
+  /* En compu, el botón de Google Play queda solo al lado del celular */
+  @media (min-width: 801px) { .hero .hero-actions .btn-play { display: none; } }
+  @media (max-width: 800px) { .lado-btns { display: none; } }
 
   /* ---------- Section shell ---------- */
   section { padding: 84px 0; }
@@ -700,35 +807,58 @@
       <p class="hero-login">¿Ya tenés cuenta? <a href="#ingresar" data-abrir-ingreso>Ingresá acá</a></p>
     </div>
 
-    <div class="visual">
-      <div class="card-grid">
-        <div class="card-head">
-          <span>Hoy · 4°B</span>
-          <span class="card-hint">tocá un nombre ↓</span>
-        </div>
-        <button type="button" class="att-row" data-state="presente">
-          <span class="dot"></span><span class="name">Sofía Rivas</span><span class="state-label">Presente</span>
-        </button>
-        <button type="button" class="att-row" data-state="tarde">
-          <span class="dot"></span><span class="name">Bruno Toledo</span><span class="state-label">Tarde</span>
-        </button>
-        <button type="button" class="att-row" data-state="ausente">
-          <span class="dot"></span><span class="name">Mora Fernández</span><span class="state-label">Ausente</span>
-        </button>
-        <button type="button" class="att-row" data-state="presente">
-          <span class="dot"></span><span class="name">Nahuel Sosa</span><span class="state-label">Presente</span>
-        </button>
-      </div>
-      <div class="card-stats">
-        <div class="label">Presentes marcados hoy</div>
-        <div class="big" id="presentCount">2 / 4</div>
-        <div class="bars" id="bars">
-          <div style="height:50%"></div>
-          <div style="height:25%"></div>
-          <div style="height:10%"></div>
-          <div style="height:50%"></div>
+    <div class="visual visual-descarga">
+      <div class="lado">
+        <div class="chip-flot chip-rating"><b>4,4 ★</b><span>en Google Play</span></div>
+        <div class="lado-btns">
+          <a href="https://play.google.com/store/apps/details?id=app.vercel.docente_app_nine.twa" class="btn btn-play" target="_blank" rel="noopener"><span class="play-txt">Descargala en</span><img src="google-play.png" alt="Google Play" width="132" height="32"></a>
+          <a href="/descargar" class="btn-otros">Otros dispositivos<small>iPhone · Compu</small></a>
         </div>
       </div>
+      <div class="tel-wrap">
+      <div class="tel">
+        <div class="mini" id="mini" aria-label="Demo interactiva de Docentes360">
+          <div class="mini-fecha">MARTES, 10 DE NOVIEMBRE</div>
+          <div class="mini-hola">Hola, Seño</div>
+          <div class="mini-esc">🏫 Esc. Domo · <b>5°B</b></div>
+          <div class="mini-tabs" id="miniTabs">
+            <button type="button" data-tab="asis" class="on">Asistencia</button>
+            <button type="button" data-tab="notas">Notas</button>
+            <button type="button" data-tab="cal">Calendario</button>
+          </div>
+          <div class="mini-body">
+            <div class="mini-vista on" data-vista="asis">
+              <div class="mini-ley"><i class="p">P</i>Presente <i class="t">T</i>Tarde <i class="a">A</i>Ausente</div>
+              <div id="miniLista"></div>
+              <div class="mini-pie" id="miniPie">Presentes hoy: 0 / 5</div>
+            </div>
+            <div class="mini-vista" data-vista="notas">
+              <div class="mini-sub">Trabajo práctico N° 3</div>
+              <div id="miniNotas"></div>
+              <div class="mini-pie">Tocá una nota para cambiarla</div>
+            </div>
+            <div class="mini-vista" data-vista="cal">
+              <div class="mini-sub">Diciembre</div>
+              <div class="mini-cal" id="miniCal"></div>
+              <div class="mini-ev"><span class="sq"></span><b>11/12</b> Cierre de notas</div>
+              <div class="mini-ev"><span class="dt"></span><b>18/12</b> Acto de fin de año</div>
+            </div>
+            <div class="mini-vista" data-vista="ficha">
+              <button type="button" class="mini-volver" id="miniVolver">← Volver</button>
+              <div class="mini-fi-top"><span class="mini-av" id="fiAv">A</span><div><b id="fiNom">Abril Gil</b><span>5°B · Esc. Domo</span></div></div>
+              <div class="mini-fi-datos">
+                <div><b id="fiAsis">100%</b><span>Asistencia</span></div>
+                <div><b id="fiProm">8</b><span>Promedio</span></div>
+              </div>
+              <div class="mini-sub">Seguimiento</div>
+              <div class="mini-seg" id="fiSeg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mini-pista" id="miniPista">👆 ¡Probala! Tocá un estudiante</div>
+      </div>
+
     </div>
   </div>
 </header>
@@ -1092,6 +1222,7 @@
   const counter = document.getElementById('presentCount');
 
   function updateSummary() {
+    if (!counter) return;
     const total = rows.length;
     const presentes = Array.from(rows).filter(r => r.dataset.state === 'presente').length;
     const texto = presentes + ' / ' + total;
@@ -1256,5 +1387,137 @@
   });
 </script>
 
+<script>
+  // Los botones se adaptan al dispositivo:
+  // Android -> "Probar gratis" lleva directo a Google Play.
+  // iPhone  -> los botones de Google Play llevan a /descargar (cómo usarla en iPhone).
+  (function () {
+    var PLAY = "https://play.google.com/store/apps/details?id=app.vercel.docente_app_nine.twa";
+    var ua = navigator.userAgent || "";
+    var esAndroid = /Android/i.test(ua);
+    var esIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (esAndroid) {
+      document.querySelectorAll('a[href="https://app.docentes360.com.ar/"]').forEach(function (a) {
+        if (/contraseña/i.test(a.textContent)) return;
+        a.href = PLAY;
+        a.target = "_blank";
+        a.rel = "noopener";
+        if (/Probar 15 días gratis/.test(a.textContent)) a.textContent = "Descargar gratis";
+      });
+    }
+    if (esIOS) {
+      document.querySelectorAll('a[href="' + PLAY + '"]').forEach(function (a) {
+        if (a.closest(".ver-mas")) return;
+        a.href = "/descargar";
+        a.removeAttribute("target");
+        if (a.classList.contains("btn-play")) {
+          a.innerHTML = '<span class="play-txt">Usala en tu</span><span style="font-size:1.15rem;font-weight:700;color:#202124;">iPhone</span>';
+        } else {
+          a.textContent = "Usala en iPhone";
+        }
+      });
+    }
+  })();
+</script>
+<script>
+  // Mini app interactiva del celular de la portada
+  (function () {
+    var mini = document.getElementById("mini");
+    if (!mini) return;
+    var alumnos = [
+      { n: "Abril Gil", pct: 100, nota: 9, seg: ["Participa mucho en clase.", "Entregó todos los trabajos."] },
+      { n: "Bruno Paz", pct: 96, nota: 7, seg: ["Mejoró la lectura en voz alta."] },
+      { n: "Camila Fernández", pct: 74, nota: 5, seg: ["Faltó varias veces en octubre.", "Hablar con la familia."] },
+      { n: "Dana Ruiz", pct: 91, nota: 8, seg: ["Muy buena con el trabajo en grupo."] },
+      { n: "Emma Ríos", pct: 67, nota: 4, seg: ["Ingresó el 15/10.", "Acompañar con tareas extra."] }
+    ];
+    var estados = ["", "p", "t", "a"], letras = { "": "", p: "P", t: "T", a: "A" };
+    var marcas = alumnos.map(function () { return ""; });
+    var lista = document.getElementById("miniLista"), pie = document.getElementById("miniPie");
+    var pista = document.getElementById("miniPista");
+    var tocado = false, timer = null;
+
+    function vista(nombre) {
+      mini.querySelectorAll(".mini-vista").forEach(function (v) { v.classList.toggle("on", v.dataset.vista === nombre); });
+      mini.querySelectorAll("#miniTabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === nombre); });
+    }
+    function contar() {
+      pie.textContent = "Presentes hoy: " + marcas.filter(function (m) { return m === "p"; }).length + " / " + alumnos.length;
+    }
+    function pintar(i, pop) {
+      var b = lista.querySelectorAll(".mini-est")[i];
+      b.className = "mini-est " + marcas[i];
+      b.textContent = letras[marcas[i]];
+      if (pop) { b.classList.add("pop"); setTimeout(function () { b.classList.remove("pop"); }, 200); }
+      contar();
+    }
+    alumnos.forEach(function (a, i) {
+      var f = document.createElement("div");
+      f.className = "mini-fila";
+      f.innerHTML = '<button type="button" class="mini-nom">' + a.n + '<small>Ver ficha ›</small></button>' +
+        '<span class="mini-pct' + (a.pct < 80 ? " med" : "") + '">' + a.pct + '%</span>' +
+        '<button type="button" class="mini-est" aria-label="Marcar asistencia"></button>';
+      lista.appendChild(f);
+      f.querySelector(".mini-est").addEventListener("click", function () {
+        usuarioToco();
+        marcas[i] = estados[(estados.indexOf(marcas[i]) + 1) % estados.length] || "p";
+        f.classList.add("tocada"); setTimeout(function () { f.classList.remove("tocada"); }, 150);
+        pintar(i, true);
+      });
+      f.querySelector(".mini-nom").addEventListener("click", function () { usuarioToco(); abrirFicha(i); });
+    });
+
+    var notasBox = document.getElementById("miniNotas");
+    alumnos.forEach(function (a) {
+      var f = document.createElement("div");
+      f.className = "mini-fila";
+      f.innerHTML = '<span class="mini-nom">' + a.n + '</span><button type="button" class="mini-nota"></button>';
+      var b = f.querySelector(".mini-nota");
+      function pintarNota() { b.textContent = a.nota; b.className = "mini-nota " + (a.nota >= 7 ? "alta" : a.nota >= 4 ? "media" : "baja"); }
+      b.addEventListener("click", function () { usuarioToco(); a.nota = a.nota >= 10 ? 1 : a.nota + 1; pintarNota(); });
+      pintarNota();
+      notasBox.appendChild(f);
+    });
+
+    var cal = document.getElementById("miniCal"), html = "";
+    ["L", "M", "M", "J", "V", "S", "D"].forEach(function (d) { html += '<span class="h">' + d + "</span>"; });
+    html += "<span></span>";
+    for (var d = 1; d <= 27; d++) {
+      var cls = d === 10 ? "hoy" : d === 11 ? "c" : d === 18 ? "e" : d === 4 ? "c" : "";
+      html += '<span class="' + cls + '">' + d + "</span>";
+    }
+    cal.innerHTML = html;
+
+    function abrirFicha(i) {
+      var a = alumnos[i];
+      document.getElementById("fiAv").textContent = a.n.charAt(0);
+      document.getElementById("fiNom").textContent = a.n;
+      document.getElementById("fiAsis").textContent = a.pct + "%";
+      document.getElementById("fiProm").textContent = a.nota;
+      document.getElementById("fiSeg").innerHTML = a.seg.map(function (t, k) { return "<div><small>" + (k ? "02/11" : "28/10") + "</small>" + t + "</div>"; }).join("");
+      vista("ficha");
+    }
+    document.getElementById("miniVolver").addEventListener("click", function () { usuarioToco(); vista("asis"); });
+    mini.querySelectorAll("#miniTabs button").forEach(function (b) {
+      b.addEventListener("click", function () { usuarioToco(); vista(b.dataset.tab); });
+    });
+
+    function usuarioToco() {
+      if (tocado) return;
+      tocado = true;
+      if (timer) clearTimeout(timer);
+      if (pista) pista.classList.add("chau");
+    }
+    // Demo automática hasta que la persona toque algo
+    var plan = ["p", "p", "t", "p", "a"], paso = 0;
+    function demo() {
+      if (tocado) return;
+      if (paso < alumnos.length) { marcas[paso] = plan[paso]; pintar(paso, true); paso++; timer = setTimeout(demo, 900); }
+      else { timer = setTimeout(function () { if (tocado) return; marcas = marcas.map(function () { return ""; }); alumnos.forEach(function (_, i) { pintar(i); }); paso = 0; timer = setTimeout(demo, 700); }, 2600); }
+    }
+    contar();
+    if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) timer = setTimeout(demo, 900);
+  })();
+</script>
 </body>
 </html>
