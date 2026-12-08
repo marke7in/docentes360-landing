@@ -1445,8 +1445,20 @@
     function contar() {
       pie.textContent = "Presentes hoy: " + marcas.filter(function (m) { return m === "p"; }).length + " / " + alumnos.length;
     }
+    // % de asistencia: días anteriores + lo que se marque hoy (P y T cuentan como presente)
+    var DIAS_PREVIOS = 20;
+    alumnos.forEach(function (a) { a.base = Math.round(a.pct * DIAS_PREVIOS / 100); });
+    function pctActual(i) {
+      var a = alumnos[i], m = marcas[i];
+      if (!m) return Math.round(a.base * 100 / DIAS_PREVIOS);
+      return Math.round((a.base + (m === "a" ? 0 : 1)) * 100 / (DIAS_PREVIOS + 1));
+    }
     function pintar(i, pop) {
       var b = lista.querySelectorAll(".mini-est")[i];
+      var pc = lista.querySelectorAll(".mini-pct")[i];
+      var v = pctActual(i);
+      pc.textContent = v + "%";
+      pc.className = "mini-pct" + (v < 80 ? " med" : "");
       b.className = "mini-est " + marcas[i];
       b.textContent = letras[marcas[i]];
       if (pop) { b.classList.add("pop"); setTimeout(function () { b.classList.remove("pop"); }, 200); }
@@ -1493,7 +1505,7 @@
       var a = alumnos[i];
       document.getElementById("fiAv").textContent = a.n.charAt(0);
       document.getElementById("fiNom").textContent = a.n;
-      document.getElementById("fiAsis").textContent = a.pct + "%";
+      document.getElementById("fiAsis").textContent = pctActual(i) + "%";
       document.getElementById("fiProm").textContent = a.nota;
       document.getElementById("fiSeg").innerHTML = a.seg.map(function (t, k) { return "<div><small>" + (k ? "02/11" : "28/10") + "</small>" + t + "</div>"; }).join("");
       vista("ficha");
