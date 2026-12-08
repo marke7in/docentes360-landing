@@ -91,7 +91,7 @@
       </div>
     </div>
     <h1>Recursos <em>gratis</em> para docentes</h1>
-    <p>Imágenes para estudiar, repasar o compartir con colegas. Descargalas y usalas como quieras.</p>
+    <p>Juegos e imágenes para estudiar, repasar o compartir con colegas. Gratis, para usar como quieras.</p>
   </div>
 </header>
 
@@ -128,10 +128,12 @@
 <script>
   // Para sumar un recurso: agregá una línea acá y subí la imagen (grande y
   // miniatura) a la carpeta "recursos". El más nuevo va primero.
+  // Si un recurso es una página para usar online (como el bingo), va con "enlace" en lugar de "imagen".
   const RECURSOS = [
+    { titulo: 'Bingo docente', categoria: 'Juegos', enlace: '/bingo', mini: 'recursos/bingo-docente-mini.jpg' },
     { titulo: 'Teorías del aprendizaje', categoria: 'Teorías y autores', imagen: 'recursos/teorias-del-aprendizaje.jpg', mini: 'recursos/teorias-del-aprendizaje-mini.jpg' }
   ];
-  const CATEGORIAS = ['Todos', 'Teorías y autores', 'Evaluación', 'Planificación', 'Efemérides', 'Convivencia', 'Inclusión y ESI'];
+  const CATEGORIAS = ['Todos', 'Juegos', 'Teorías y autores', 'Evaluación', 'Planificación', 'Efemérides', 'Convivencia', 'Inclusión y ESI'];
 
   const filtros = document.getElementById('filtros');
   const grilla = document.getElementById('grilla');
@@ -143,7 +145,7 @@
   let elegida = 'Todos';
 
   function linkWsp(r) {
-    const url = new URL(r.imagen, location.href).href;
+    const url = new URL(r.enlace || r.imagen, location.href).href;
     return 'https://wa.me/?text=' + encodeURIComponent(r.titulo + ' · Recurso gratis de Docentes360: ' + url);
   }
 
@@ -168,11 +170,11 @@
           <div class="rec-cat">${r.categoria}</div>
           <h3>${r.titulo}</h3>
           <div class="acciones">
-            <a class="btn" href="${r.imagen}" download>Descargar</a>
+            ${r.enlace ? `<a class="btn" href="${r.enlace}">Jugar</a>` : `<a class="btn" href="${r.imagen}" download>Descargar</a>`}
             <a class="btn btn-wsp" href="${linkWsp(r)}" target="_blank" rel="noopener">WhatsApp</a>
           </div>
         </div>`;
-      card.querySelector('.ver').addEventListener('click', () => abrir(r));
+      card.querySelector('.ver').addEventListener('click', () => { if (r.enlace) location.href = r.enlace; else abrir(r); });
       grilla.appendChild(card);
     });
   }
