@@ -449,9 +449,13 @@
     .visual-descarga .lado { display: contents; }
     .visual-descarga .chip-rating { order: 0; }
     .visual-descarga .tel-wrap { order: 1; padding-top: 34px; }
-    .lado-btns { order: 2; display: flex; width: 100%; max-width: 300px; margin: 6px auto 0; }
-    .lado-btns .btn-play { justify-content: center; }
+    .lado-btns { display: none; }
+    .hero .hero-actions .btn-primary { display: none; }
+    .hero .hero-actions { flex-direction: column; align-items: stretch; max-width: 320px; }
+    .hero .hero-actions .btn-play { justify-content: center; }
   }
+  .solo-celu { display: none !important; }
+  @media (max-width: 800px) { .hero .hero-actions .solo-celu { display: flex !important; } }
 
   /* ---------- Section shell ---------- */
   section { padding: 84px 0; }
@@ -809,6 +813,7 @@
       <div class="hero-actions">
         <a href="https://app.docentes360.com.ar/" class="btn btn-primary">Probar 15 días gratis</a>
         <a href="https://play.google.com/store/apps/details?id=app.vercel.docente_app_nine.twa" class="btn btn-play" target="_blank" rel="noopener"><span class="play-txt">Descargala en</span><img src="google-play.png" alt="Google Play" width="132" height="32"></a>
+        <a href="https://app.docentes360.com.ar/?registro" class="btn-otros solo-celu">Otros dispositivos<small>Creá tu cuenta gratis</small></a>
       </div>
       <p class="hero-login">¿Ya tenés cuenta? <a href="#ingresar" data-abrir-ingreso>Ingresá acá</a></p>
     </div>
