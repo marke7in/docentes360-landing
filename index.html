@@ -445,7 +445,13 @@
   .btn-otros small { font-weight: 600; font-size: .75rem; color: #3D5446; }
   /* En compu, el botón de Google Play queda solo al lado del celular */
   @media (min-width: 801px) { .hero .hero-actions .btn-play { display: none; } }
-  @media (max-width: 800px) { .lado-btns { display: none; } }
+  @media (max-width: 800px) {
+    .visual-descarga .lado { display: contents; }
+    .visual-descarga .chip-rating { order: 0; }
+    .visual-descarga .tel-wrap { order: 1; padding-top: 34px; }
+    .lado-btns { order: 2; display: flex; width: 100%; max-width: 300px; margin: 6px auto 0; }
+    .lado-btns .btn-play { justify-content: center; }
+  }
 
   /* ---------- Section shell ---------- */
   section { padding: 84px 0; }
@@ -1412,7 +1418,7 @@
         a.href = "/descargar";
         a.removeAttribute("target");
         if (a.classList.contains("btn-play")) {
-          a.innerHTML = '<span class="play-txt">Usala en tu</span><span style="font-size:1.15rem;font-weight:700;color:#202124;">iPhone</span>';
+          a.innerHTML = '<span class="play-txt">Agregala a tu</span><span style="display:flex;align-items:center;gap:8px;font-size:1.35rem;font-weight:700;color:#202124;letter-spacing:-.01em;"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><rect x="3" y="1" width="20" height="28" rx="4" fill="none" stroke="#202124" stroke-width="2.2"/><rect x="9" y="4" width="8" height="1.8" rx=".9" fill="#202124"/><circle cx="13" cy="16" r="5.5" fill="#E8603E"/><path d="M13 13v6M10 16h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>iPhone</span>';
         } else {
           a.textContent = "Usala en iPhone";
         }
