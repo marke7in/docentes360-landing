@@ -86,6 +86,15 @@ h1 span{display:block;font:400 .42em/1.3 'Public Sans',sans-serif;color:var(--so
 @keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
 @keyframes flip{to{transform:rotateY(1440deg)}}
 .coin{display:inline-block;font-size:72px;animation:flip 1.2s cubic-bezier(.2,.7,.3,1)}
+.elegir{display:flex;gap:12px;justify-content:center;margin-top:6px}
+.elegir button{min-width:120px;min-height:52px;border-radius:14px;background:var(--o);color:var(--deep);font-weight:800;font-size:18px}
+.escena{position:relative;height:230px;width:100%;display:flex;align-items:flex-end;justify-content:center;perspective:700px}
+.sombra{position:absolute;bottom:2px;left:50%;width:100px;height:16px;margin-left:-50px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(3px)}
+.salto{position:relative;margin-bottom:10px;transform-style:preserve-3d}
+.moneda{width:112px;height:112px;position:relative;transform-style:preserve-3d}
+.moneda div{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(circle at 35% 30%,#FFF1B8,#E8B94A 45%,#B8862A);border:5px solid #C9952F;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.25);color:#6B4A0E;font:800 17px 'Public Sans',sans-serif;letter-spacing:.06em}
+.moneda div b{font:700 40px/1 Fraunces,Georgia,serif}
+.moneda .cruz{transform:rotateX(180deg)}
 .big:disabled{opacity:.5}
 @keyframes grow{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 .msg{text-align:center;min-height:24px;color:var(--soft);font-size:16px}
@@ -217,7 +226,7 @@ h1 span{display:block;font:400 .42em/1.3 'Public Sans',sans-serif;color:var(--so
 <p id="onote">Uno crea la sala y le pasa el código al otro, que lo escribe y toca «Unirme». Cada uno juega desde su celu, sin crear cuenta.</p>
 </div>
 
-<p class="how"><b>Cómo se juega:</b> pongan fichas por turno hasta llenar el tablero. Cada <b>3 en línea</b> (horizontal, vertical o diagonal) suma un punto y queda marcado con una raya de un color distinto. Con la <b>regla 📏</b>, un ta te ti nuevo puede reusar <b>solo una</b> ficha que ya esté en otro (4 seguidas valen 1 y 5 seguidas valen 2). Con la <b>regla libre 🔓</b>, cada línea se cuenta por separado y una ficha puede servir para varias. Gana la partida quien sume más. <b>Se juega al mejor de 3</b>: pasa de nivel quien gane más partidas (por ejemplo, ganar una y empatar dos). Si la serie queda pareja, <b>se tira la moneda</b>. Al pasar, el tablero crece una fila, después una columna, y así hasta 13×13. <b>Con las flechas ◀ ▶ podés elegir el nivel que quieras</b>.</p>
+<p class="how"><b>Cómo se juega:</b> pongan fichas por turno hasta llenar el tablero. Cada <b>3 en línea</b> (horizontal, vertical o diagonal) suma un punto y queda marcado con una raya de un color distinto. Con la <b>regla 📏</b>, un ta te ti nuevo puede reusar <b>solo una</b> ficha que ya esté en otro (4 seguidas valen 1 y 5 seguidas valen 2). Con la <b>regla libre 🔓</b>, cada línea se cuenta por separado y una ficha puede servir para varias. Gana la partida quien sume más. <b>Se juega al mejor de 3</b>: pasa de nivel quien gane más partidas (por ejemplo, ganar una y empatar dos). Si la serie queda pareja, <b>se tira la moneda</b>: se elige cara o cruz y se ve cómo cae. Al pasar, el tablero crece una fila, después una columna, y así hasta 13×13. <b>Con las flechas ◀ ▶ podés elegir el nivel que quieras</b>.</p>
 <style>
 .d360{background:var(--paper);color:var(--tinta);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .d360 b{font:700 22px/1.15 Fraunces,Georgia,serif}
@@ -330,7 +339,7 @@ if(vsAI&&turn==2)aiTurn();
 
 function showOver(){if($('ob').dataset.a!=='next')$('opromo').hidden=true;const ob=$('ob');if(online&&me!=1){ob.disabled=true;ob.textContent='Esperando a tu rival…'}else ob.disabled=false;$('over').classList.add('show')}
 function seriesEnd(w,coin){
-const ob=$('ob'),dr=series.g-series[1]-series[2],how=coin?`Empataron la serie y la moneda salió <b>${w==1?'cara':'ceca'}</b>.`:`Ganó ${series[w]} a ${series[3-w]}${dr?` (con ${dr} empate${dr>1?'s':''})`:''}.`;
+const ob=$('ob'),dr=series.g-series[1]-series[2],how=coin?(coinInfo&&coinInfo.quien?`Empataron la serie. ${coinInfo.quien==='Vos'?'Elegiste':esc(coinInfo.quien)+' eligió'} ${coinInfo.eleccion} y la moneda cayó <b>${coinInfo.lado}</b>.`:`Empataron la serie y la moneda cayó <b>${coinInfo?coinInfo.lado:(w==1?'cara':'cruz')}</b>.`):`Ganó ${series[w]} a ${series[3-w]}${dr?` (con ${dr} empate${dr>1?'s':''})`:''}.`;
 if(!vsAI||w==1){(online&&w!=me?sLose:sLevel)();
 if(!online&&lvl==unlocked){unlocked++;store.set('tti-unlocked',unlocked)}
 const nd=dims(lvl+1),grewRow=nd.R>R;
@@ -340,12 +349,38 @@ if(lvl>=MAXLVL){$('op').innerHTML=`${how} ¡Llegaste al tablero más grande! Sos
 ob.textContent=`Jugar nivel ${lvl+2} →`;ob.dataset.a='next';$('opromo').hidden=false}
 else{sLose();$('oh').textContent='La compu ganó la serie';$('op').innerHTML=`${how} ¡Probá de nuevo este nivel!`;ob.textContent='Reintentar nivel';ob.dataset.a='retry'}
 showOver()}
+/* Moneda: quien elige toca Cara o Cruz y la moneda salta, gira y cae */
+let coinInfo=null;
+function caerMoneda(lado,fin){
+const op=$('op');
+op.innerHTML='<div class="escena"><div class="sombra" id="msom"></div><div class="salto" id="msalto"><div class="moneda" id="mon"><div class="cara"><b>☺</b>CARA</div><div class="cruz"><b>✚</b>CRUZ</div></div></div></div>';
+const quieto=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D=quieto?300:1900,vueltas=6+(Math.random()*3|0),final=vueltas*360+(lado=='cruz'?180:0);
+const sal=$('msalto'),mon=$('mon'),som=$('msom');
+try{
+sal.animate([{transform:'translateY(0)'},{transform:'translateY(-175px)',offset:.42,easing:'cubic-bezier(.2,.7,.4,1)'},{transform:'translateY(0)',offset:.8,easing:'cubic-bezier(.6,0,.9,.5)'},{transform:'translateY(-22px)',offset:.9},{transform:'translateY(0)'}],{duration:D,easing:'ease-in',fill:'forwards'});
+mon.animate([{transform:'rotateX(0deg)'},{transform:`rotateX(${final-90}deg)`,offset:.8},{transform:`rotateX(${final+12}deg)`,offset:.9},{transform:`rotateX(${final}deg)`}],{duration:D,fill:'forwards',easing:'ease-out'});
+som.animate([{transform:'scale(1)',opacity:.9},{transform:'scale(.45)',opacity:.35,offset:.42},{transform:'scale(1)',opacity:.9,offset:.8},{transform:'scale(1)',opacity:.9}],{duration:D,fill:'forwards'});
+}catch(e){mon.style.transform=`rotateX(${lado=='cruz'?180:0}deg)`}
+if(!quieto){[0,1,2,3,4,5,6,7].forEach(i=>tone(880+i*55,.04,'square',.05,i*.12));tone(1500,.18,'triangle',.18,D*.8/1000);tone(1250,.12,'triangle',.12,D*.9/1000+.05)}
+setTimeout(fin,D+350)}
+function moneda(elige,cb){
+const ob=$('ob');ob.style.display='none';$('opromo').hidden=true;
+$('oh').textContent=`${elige}, elegí:`;
+$('op').innerHTML='<div class="elegir"><button type="button" data-l="cara">☺ Cara</button><button type="button" data-l="cruz">✚ Cruz</button></div>';
+$('over').classList.add('show');
+$('op').querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{
+const eleccion=b.dataset.l,lado=Math.random()<.5?'cara':'cruz';
+$('oh').textContent=`${elige} eligió ${eleccion}…`;
+caerMoneda(lado,()=>{ob.style.display='';cb(lado,eleccion)})},{once:true}))}
 function flipCoin(w){
 if(coinShown)return;coinShown=true;
+if(!online&&!w){
+const quien=nameOf(1);
+moneda(quien,(lado,eleccion)=>{const gana=lado==eleccion?1:2;coinInfo={quien,eleccion,lado};seriesEnd(gana,true)});return}
 if(!w){w=Math.random()<.5?1:2;coinVal=w;send()}
-const ob=$('ob');ob.disabled=true;$('oh').innerHTML='<span class="coin">🪙</span>';$('op').textContent='Girando…';
-[0,1,2,3,4,5].forEach(i=>tone(900+i*60,.05,'square',.06,i*.15));
-setTimeout(()=>seriesEnd(w,true),1200)}
+const ob=$('ob');ob.disabled=true;$('oh').textContent='Tirando la moneda…';coinInfo={lado:w==1?'cara':'cruz'};
+caerMoneda(coinInfo.lado,()=>{ob.disabled=false;seriesEnd(w,true)})}
 function finish(p,a,b){
 if(T&&T.fase=='partido'){finPartido(p,a,b);return}
 starter=3-starter;
@@ -355,7 +390,7 @@ const ser=`Serie: ${name(1)} ${series[1]} – ${series[2]} ${name(2)}`;
 const ob=$('ob');
 if(series[1]==2||series[2]==2||series.g>=3){
 const w=series[1]>series[2]?1:series[2]>series[1]?2:0;
-if(!w){tone(440,.15);$('oh').textContent='Serie empatada';$('op').innerHTML=`${ser}.<br>Se define con la moneda: <b>cara = ${name(1)}</b> · <b>ceca = ${name(2)}</b>`;ob.textContent='🪙 Tirar la moneda';ob.dataset.a='coin';showOver()}
+if(!w){tone(440,.15);$('oh').textContent='Serie empatada';$('op').innerHTML=online?`${ser}.<br>Se define con la moneda: <b>cara = ${name(1)}</b> · <b>cruz = ${name(2)}</b>`:`${ser}.<br>Se define con la moneda: <b>${name(1)==='Vos'?'elegís vos':esc(name(1))+' elige'}</b> cara o cruz.`;ob.textContent='🪙 Tirar la moneda';ob.dataset.a='coin';showOver()}
 else seriesEnd(w)
 }else{
 const lost=(vsAI&&p==2)||(online&&p&&p!=me);
@@ -546,11 +581,9 @@ mode='local';vsAI=false;online=false;lvl=T.lvl;newLevel();starter=1;vistaTorneo(
 $('tVerLlaves').addEventListener('click',()=>{T.fase='llaves';guardarT();vistaTorneo()});
 function finPartido(p,a,b){
 const ob=$('ob');
-if(!p){tone(440,.15);$('oh').textContent='¡Empate!';$('op').innerHTML=`${a} a ${b} ta te ti. Se define con la moneda:<br><b>cara = ${esc(T.cur.a)}</b> · <b>ceca = ${esc(T.cur.b)}</b>`;ob.textContent='🪙 Tirar la moneda';ob.dataset.a='torcoin';$('opromo').hidden=true;ob.disabled=false;$('over').classList.add('show');return}
+if(!p){tone(440,.15);$('oh').textContent='¡Empate!';$('op').innerHTML=`${a} a ${b} ta te ti. Se define con la moneda:<br><b>${esc(T.cur.a)}</b> elige cara o cruz.`;ob.textContent='🪙 Tirar la moneda';ob.dataset.a='torcoin';$('opromo').hidden=true;ob.disabled=false;$('over').classList.add('show');return}
 ganador(p==1?T.cur.a:T.cur.b,`${Math.max(a,b)} a ${Math.min(a,b)} ta te ti.`)}
-function monedaTorneo(){const w=Math.random()<.5?1:2,ob=$('ob');ob.disabled=true;$('oh').innerHTML='<span class="coin">🪙</span>';$('op').textContent='Girando…';
-[0,1,2,3,4,5].forEach(i=>tone(900+i*60,.05,'square',.06,i*.15));
-setTimeout(()=>{ob.disabled=false;ganador(w==1?T.cur.a:T.cur.b,`La moneda salió <b>${w==1?'cara':'ceca'}</b>.`)},1200)}
+function monedaTorneo(){moneda(T.cur.a,(lado,eleccion)=>{const gana=lado==eleccion;ganador(gana?T.cur.a:T.cur.b,`${esc(T.cur.a)} eligió ${eleccion} y la moneda cayó <b>${lado}</b>.`)})}
 function ganador(nombre,detalle){
 const m=T.rondas[T.ri][T.mi];m.g=nombre;propagar();guardarT();sWin();
 const final=T.ri==T.rondas.length-1;
