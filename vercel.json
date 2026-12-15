@@ -7,6 +7,14 @@
     {
       "source": "/bingo",
       "destination": "/bingo.html"
+    },
+    {
+      "source": "/tateti",
+      "destination": "/tateti.html"
+    },
+    {
+      "source": "/encuesta",
+      "destination": "/encuesta.html"
     }
   ],
   "redirects": [

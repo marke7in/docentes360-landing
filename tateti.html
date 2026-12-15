@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ta Te Ti Infinit: el tablero crece en cada nivel. Jugá contra la compu, de a dos en el mismo celu o a distancia con un código de sala. Gratis, de Docentes360.">
+<meta property="og:title" content="Ta Te Ti Infinit · Docentes360">
+<meta property="og:description" content="El tablero crece en cada nivel. Contra la compu, de a dos o a distancia con un código. ¡Gratis!">
+<meta property="og:image" content="https://docentes360.com.ar/recursos/tateti-og.png">
+<meta property="og:url" content="https://docentes360.com.ar/tateti">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317233F'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23E8B94A'%3ED%3C/text%3E%3C/svg%3E">
+<title>Ta Te Ti Infinit · Juegos Docentes360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2B4339;--deep:#1F332B;--panel:#365447;--ink:#F2EFE6;--soft:#BFCFC5;--x:#F07A63;--o:#E8B94A;--ok:#7FB89A;--paper:#F2EFE6;--tinta:#1F2B26}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 15% 0%,rgba(255,255,255,.08),transparent 55%),radial-gradient(90% 60% at 100% 100%,rgba(217,105,90,.28),transparent 60%),var(--bg) fixed;color:var(--ink);font:16px/1.45 'Public Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topbar{background:var(--deep);border-bottom:1px solid rgba(242,239,230,.08)}
+.topbar div{max-width:560px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.marca{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 20px/1 Fraunces,Georgia,serif}
+.marca i{width:36px;height:36px;border-radius:10px;background:#17233F;display:grid;place-items:center;font:700 20px/1 Fraunces,Georgia,serif;color:#E8B94A;font-style:normal}
+.topbar a.volver{color:var(--soft);text-decoration:none;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+.topbar a.volver:hover{color:var(--ink)}
+</style>
+<nav class="topbar"><div><a class="marca" href="/"><i>D</i>Docentes360</a><a class="volver" href="/#juegos">← Más juegos</a></div></nav>
+<style>
+main{max-width:560px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font:700 clamp(28px,8vw,40px)/1.05 Fraunces,Georgia,serif}
+h1 span{display:block;font:400 .42em/1.3 'Public Sans',sans-serif;color:var(--soft);margin-top:4px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--panel);font-size:20px;display:grid;place-items:center;flex:none}
+.lvbar{display:flex;align-items:center;gap:8px;background:var(--deep);border-radius:14px;padding:5px}
+.lvbar button{width:44px;height:44px;border-radius:10px;background:var(--panel);font-size:18px;flex:none}
+.lvbar button:disabled{opacity:.3;cursor:not-allowed}
+.lvbar div{flex:1;text-align:center;line-height:1.15}
+.lvbar b{font-size:19px}.lvbar small{display:block;color:var(--soft);font-size:13px}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl{background:var(--panel);border-radius:16px;padding:10px 12px;border:3px solid transparent;transition:border-color .2s,transform .2s}
+.pl.turn{transform:translateY(-2px)}
+.pl.x.turn{border-color:var(--x)}.pl.o.turn{border-color:var(--o)}
+.pl b{display:block;font-size:16px}
+.pts{font:700 30px/1.1 Fraunces,Georgia,serif}.pts small{font-size:13px;font-weight:400;color:var(--soft)}
+.x .pts{color:var(--x)}.o .pts{color:var(--o)}
+.ser{display:flex;gap:5px;align-items:center;font-size:13px;color:var(--soft)}
+.ser i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.15)}
+.x .ser i.f{background:var(--x)}.o .ser i.f{background:var(--o)}
+</style>
+<main>
+<header>
+<h1>Ta Te Ti Infinit<span>Llená el tablero · cada 3 en línea suma</span></h1>
+<button class="ico" id="snd" aria-label="Sonido">🔊</button>
+</header>
+
+<div class="lvbar"><button id="prev" aria-label="Nivel anterior">◀</button><div><b id="lvt">Nivel 1</b><small id="lvs">Tablero 3x3</small></div><button id="next" aria-label="Nivel siguiente">▶</button></div>
+
+<div class="players">
+<div class="pl x" id="px"><b id="nx">Vos (X)</b><div class="pts"><span id="tx">0</span> <small>ta te ti</small></div><div class="ser" id="sx"></div></div>
+<div class="pl o" id="po"><b id="no">Compu (O)</b><div class="pts"><span id="to">0</span> <small>ta te ti</small></div><div class="ser" id="so"></div></div>
+</div>
+
+<style>
+.wrap{position:relative;background:linear-gradient(160deg,#3B5C4E,#243D33);border-radius:24px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12)}
+.board{display:grid;gap:6px;margin:0 auto}
+.c{position:relative;aspect-ratio:1;border-radius:12px;background:rgba(0,0,0,.25);box-shadow:inset 0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center;padding:0}
+.c:not(.x):not(.o):hover{background:rgba(255,255,255,.08)}
+.c svg{width:66%;height:66%;overflow:visible}
+.c.x svg{stroke:var(--x)}.c.o svg{stroke:var(--o)}
+.c svg *{fill:none;stroke-width:14;stroke-linecap:round}
+.c.new svg{animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
+.c.fresh{animation:grow .5s ease-out}
+.trazos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.trazos line{stroke-linecap:round;opacity:.92;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.trazos line.nuevo{animation:trazo .45s ease-out}
+@keyframes trazo{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:0}}
+.c.sx{box-shadow:0 0 0 3px var(--x) inset;background:rgba(255,107,91,.14)}
+.c.so{box-shadow:0 0 0 3px var(--o) inset;background:rgba(255,210,63,.12)}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+@keyframes flip{to{transform:rotateY(1440deg)}}
+.coin{display:inline-block;font-size:72px;animation:flip 1.2s cubic-bezier(.2,.7,.3,1)}
+.big:disabled{opacity:.5}
+@keyframes grow{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.msg{text-align:center;min-height:24px;color:var(--soft);font-size:16px}
+.msg b{color:var(--ink)}
+.over{position:absolute;inset:0;border-radius:24px;background:rgba(31,51,43,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
+.over.show{display:flex;animation:grow .3s}
+.over h2{margin:0;font:700 clamp(28px,8vw,42px)/1.05 Fraunces,Georgia,serif}
+.over .promo{font-size:14px;color:var(--soft)}.over .promo a{color:var(--o);font-weight:700}
+.over p{margin:0;color:var(--soft)}
+.big{min-height:48px;padding:0 24px;border-radius:14px;background:var(--o);color:var(--deep);font-weight:700;font-size:18px}
+.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bar .ancho{grid-column:1/-1;font-size:14px}
+.bar button{min-height:46px;border-radius:12px;background:var(--panel);font-size:15px;font-weight:600}
+.how{color:var(--soft);font-size:14px;margin:0}
+.how b{color:var(--ink)}
+</style>
+<div class="tbanner" id="tBanner" hidden><span id="tBanTxt"></span><button type="button" id="tVerLlaves">Ver llaves</button></div>
+<div class="wrap" id="wrapJuego">
+<div class="board" id="board"></div>
+<svg class="trazos" id="trazos" aria-hidden="true"></svg>
+<div class="over" id="over"><h2 id="oh"></h2><p id="op"></p><button class="big" id="ob"></button><p class="promo" id="opromo" hidden>¿Sos docente? <a href="/">Probá Docentes360 gratis</a></p></div>
+</div>
+<div class="msg" id="msg"></div>
+
+<div class="bar">
+<button id="mode">👤 vs 🤖</button>
+<button id="diff">Difícil</button>
+<button id="reset">↺ Reiniciar</button>
+<button id="regla" class="ancho"></button>
+<button id="btnTorneo" class="ancho torneo-btn">🏆 Modo torneo: armá un campeonato con tus alumnos o colegas</button>
+</div>
+<style>
+.torneo-btn{background:var(--o)!important;color:var(--deep)!important;font-weight:700!important}
+.tor{display:flex;flex-direction:column;gap:12px}
+.tor[hidden],.tcaja[hidden],.tor [hidden]{display:none!important}
+.tcaja{background:var(--panel);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tcaja h2{margin:0;font:700 26px/1.1 Fraunces,Georgia,serif}
+.tcaja p{margin:0;color:var(--soft);font-size:15px}
+.tnombres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tnombres div{display:flex;gap:6px}
+.tnombres input{flex:1;min-height:46px;border-radius:12px;border:2px solid transparent;background:var(--deep);color:var(--ink);font:600 16px 'Public Sans',sans-serif;padding:0 12px}
+.tnombres input:focus{outline:none;border-color:var(--o)}
+.tnombres button{width:44px;border-radius:12px;background:var(--deep);color:var(--soft);font-size:18px}
+.tfila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tfila button,.tchip{min-height:44px;padding:0 16px;border-radius:12px;background:var(--deep);font-weight:600;font-size:15px}
+.tchip.on{background:var(--o);color:var(--deep)}
+.tgo{min-height:52px;border-radius:14px;background:var(--o);color:var(--deep);font-weight:800;font-size:18px}
+.tgo:disabled{opacity:.4}
+.tsec{min-height:46px;border-radius:12px;background:var(--deep);font-weight:600}
+.llaves{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.ronda{min-width:150px;flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.ronda h3{margin:0;font-size:13px;color:var(--soft);text-transform:none;font-weight:600;text-align:center}
+.match{background:var(--deep);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;border:2px solid transparent}
+.match.actual{border-color:var(--o)}
+.match span{display:flex;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:8px;font-size:15px;font-weight:600;background:rgba(255,255,255,.05)}
+.match span.gana{background:var(--ok);color:var(--deep)}
+.match span.pierde{opacity:.45;text-decoration:line-through}
+.match span.vacio{color:var(--soft);font-weight:400}
+.tbanner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--o);color:var(--deep);border-radius:14px;padding:10px 14px;font-weight:700}
+.tbanner[hidden]{display:none}
+.tbanner button{min-height:40px;padding:0 12px;border-radius:10px;background:var(--deep);color:var(--ink);font-size:14px;font-weight:600}
+.podio{text-align:center;position:relative;overflow:hidden}
+.podio .copa{font-size:96px;line-height:1;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.podio .campeon{font:700 clamp(30px,9vw,44px)/1.05 Fraunces,Georgia,serif;color:var(--o)}
+.podio .titulo{font-weight:700;font-size:17px}
+.premios{display:grid;gap:8px;text-align:left}
+.premio{display:flex;align-items:center;gap:12px;background:var(--deep);border-radius:14px;padding:10px 14px}
+.premio b{font-size:34px}.premio div{display:flex;flex-direction:column}.premio strong{font-size:17px}.premio small{color:var(--soft);font-size:13px}
+.confeti{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:cae linear forwards;pointer-events:none}
+@keyframes cae{to{transform:translateY(560px) rotate(720deg);opacity:.2}}
+.diploma{display:none}
+@media print{body *{visibility:hidden}.diploma,.diploma *{visibility:visible}.diploma{display:flex!important;position:fixed;inset:0;align-items:center;justify-content:center;background:#fff}}
+.diploma .hoja{width:260mm;height:180mm;border:10px double #2B4339;padding:16mm;text-align:center;color:#1F2B26;font-family:Georgia,serif;display:flex;flex-direction:column;justify-content:center;gap:6mm}
+</style>
+<section class="tor" id="torneo" hidden>
+  <div class="tcaja" id="tSetup">
+    <h2>🏆 Armá tu torneo</h2>
+    <p>Escribí los nombres (de 2 a 16). Se arman las llaves al azar y se juega por eliminación, de a dos en este mismo dispositivo. Ideal para el aula o el proyector.</p>
+    <div class="tnombres" id="tNombres"></div>
+    <div class="tfila"><button type="button" id="tMas">+ Agregar jugador</button></div>
+    <p><b style="color:var(--ink)">Tablero de cada partido</b></p>
+    <div class="tfila" id="tTam"></div>
+    <button type="button" class="tgo" id="tArmar">Armar las llaves 🎲</button>
+    <button type="button" class="tsec" id="tSalir1">← Volver al juego normal</button>
+  </div>
+  <div class="tcaja" id="tLlaves" hidden>
+    <h2 id="tLlTit">Llaves del torneo</h2>
+    <p id="tLlSub"></p>
+    <div class="llaves" id="tBracket"></div>
+    <button type="button" class="tgo" id="tJugar">Jugar el próximo partido ▶</button>
+    <button type="button" class="tsec" id="tReiniciar">Empezar otro torneo</button>
+  </div>
+  <div class="tcaja podio" id="tPodio" hidden>
+    <div class="copa">🏆</div>
+    <div class="titulo">¡Campeón/a del torneo!</div>
+    <div class="campeon" id="tCampeon"></div>
+    <div class="premios" id="tPremios"></div>
+    <button type="button" class="tgo" id="tDiploma">🖨️ Imprimir diploma del campeón/a</button>
+    <a class="tsec" id="tWsp" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)" href="#">Compartir resultado por WhatsApp</a>
+    <button type="button" class="tsec" id="tNuevo">Organizar otro torneo</button>
+  </div>
+</section>
+<div class="diploma" id="diploma"><div class="hoja">
+  <div style="font-size:14mm">🏆</div>
+  <div style="font-size:9mm;letter-spacing:2mm">DIPLOMA</div>
+  <div style="font-size:6mm">Se otorga el título de</div>
+  <div style="font-size:11mm;font-weight:700" id="dTitulo">Campeón/a del Ta Te Ti Infinit</div>
+  <div style="font-size:6mm">a</div>
+  <div style="font-size:16mm;font-weight:700;color:#2B4339" id="dNombre"></div>
+  <div style="font-size:5mm" id="dDetalle"></div>
+  <div style="font-size:4mm;color:#666;margin-top:6mm">Ta Te Ti Infinit · docentes360.com.ar</div>
+</div></div>
+
+<style>
+.online{background:var(--panel);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.online[hidden],.online [hidden],.online .row[hidden]{display:none!important}
+.online .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.online button{min-height:46px;padding:0 16px;border-radius:12px;background:var(--o);color:var(--deep);font-weight:700;font-size:16px}
+.online button.alt{background:var(--deep);color:var(--ink)}
+.online input{flex:1;min-width:110px;min-height:46px;border-radius:12px;border:2px solid var(--deep);background:var(--deep);color:var(--ink);font:700 18px 'Public Sans',sans-serif;letter-spacing:.15em;text-transform:uppercase;padding:0 12px}
+.online input:focus-visible{outline:3px solid var(--o)}
+.online .code{font-size:26px;letter-spacing:.12em;color:var(--o)}
+.online p{margin:0;color:var(--soft);font-size:14px}
+.online .st{flex:1}
+</style>
+<div class="online" id="onl" hidden>
+<div class="row" id="onLobby"><button id="mk">Crear sala</button><input id="cd" maxlength="4" placeholder="Código" autocomplete="off" aria-label="Código de sala"><button class="alt" id="jn">Unirme</button></div>
+<div class="row" id="onRoom" hidden><div class="st">Sala <b class="code" id="cdv"></b><br><span id="ost"></span></div><button class="alt" id="lv">Salir</button></div>
+<p id="onote">Uno crea la sala y le pasa el código al otro, que lo escribe y toca «Unirme». Cada uno juega desde su celu, sin crear cuenta.</p>
+</div>
+
+<p class="how"><b>Cómo se juega:</b> pongan fichas por turno hasta llenar el tablero. Cada <b>3 en línea</b> (horizontal, vertical o diagonal) suma un punto y queda marcado con una raya de un color distinto. Con la <b>regla 📏</b>, un ta te ti nuevo puede reusar <b>solo una</b> ficha que ya esté en otro (4 seguidas valen 1 y 5 seguidas valen 2). Con la <b>regla libre 🔓</b>, cada línea se cuenta por separado y una ficha puede servir para varias. Gana la partida quien sume más. <b>Se juega al mejor de 3</b>: pasa de nivel quien gane más partidas (por ejemplo, ganar una y empatar dos). Si la serie queda pareja, <b>se tira la moneda</b>. Al pasar, el tablero crece una fila, después una columna, y así hasta 13×13. <b>Con las flechas ◀ ▶ podés elegir el nivel que quieras</b>.</p>
+<style>
+.d360{background:var(--paper);color:var(--tinta);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.d360 b{font:700 22px/1.15 Fraunces,Georgia,serif}
+.d360 p{margin:0;font-size:15px;color:#3E4A44}
+.d360 a{align-self:flex-start;min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:12px;background:#D9695A;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #A8473A}
+</style>
+<aside class="d360">
+<b>¿Sos docente?</b>
+<p>Docentes360 es tu agenda digital docente: asistencia, notas, cronograma de cierre, licencias y reemplazos, todo en tu celular.</p>
+<a href="/">Probala gratis 15 días</a>
+</aside>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const dims=i=>({R:3+Math.ceil(i/2),C:3+Math.floor(i/2)});
+const MAXLVL=20; /* hasta 13x13: más grande la compu tarda demasiado */
+let unlocked=store.get('tti-unlocked',0),lvl=Math.min(store.get('tti-lvl',unlocked),MAXLVL);
+let mode=store.get('tti-mode','ai');if(mode=='online')mode='ai';
+let vsAI=mode=='ai',online=false,hard=store.get('tti-hard',true),sound=store.get('tti-snd',true);
+let R,C,lines,board,turn,over,busy,series,starter,lastNew=-1,grew=false,prevDims=null;
+let mov=[],nmov=0; /* en qué orden se puso cada ficha */
+let estricta=store.get('tti-regla',true); /* true: un ta te ti nuevo reusa como mucho 1 ficha ya usada */
+/* a distancia: Supabase Realtime (presencia), sin cuentas */
+const SUPA_URL='';   // ej: https://xxxx.supabase.co
+const SUPA_KEY='';   // clave pública "anon" (o "publishable") del proyecto
+const myKey=Math.random().toString(36).slice(2)+Date.now().toString(36);
+let sb=null,joinedAt=0;
+let roomNS,nr=null,me=0,code='',seq=0,gid=0,gs={1:0,2:0,g:0},gStarter=1,finished=false,coinVal=0,coinShown=false,opp=null,unsub=[];
+
+/* sonido */
+let ac;
+function tone(f,d=.12,t='triangle',v=.18,delay=0){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+delay;o.type=t;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const sPlace=p=>tone(p==1?523:659,.13);
+const sPoint=()=>{tone(784,.12,'square',.1);tone(1046,.16,'square',.1,.08)};
+const sWin=()=>[523,659,784,1046].forEach((f,i)=>tone(f,.22,'square',.1,i*.11));
+const sLose=()=>[392,330,262].forEach((f,i)=>tone(f,.25,'sawtooth',.08,i*.14));
+const sLevel=()=>[523,659,784,1046,1318].forEach((f,i)=>tone(f,.2,'triangle',.14,i*.09));
+
+const DIRS=[[0,1],[1,0],[1,1],[1,-1]];
+function mkLines(){const out=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(const[dr,dc]of DIRS){const er=r+dr*2,ec=c+dc*2;if(er<0||er>=R||ec<0||ec>=C)continue;out.push([0,1,2].map(i=>(r+dr*i)*C+c+dc*i))}return out}
+/* cada racha de m fichas seguidas vale floor((m-1)/2): dos ta te ti comparten como mucho 1 ficha */
+function score(p,mark,segs){return estricta?scoreEstricta(p,mark,segs):scoreLibre(p,mark,segs)}
+/* Regla estricta: se cuentan los ta te ti en el orden en que se armaron; uno nuevo puede reusar solo 1 ficha que ya esté en otro. */
+function scoreEstricta(p,mark,segs){const cand=[];for(const ln of lines){if(board[ln[0]]==p&&board[ln[1]]==p&&board[ln[2]]==p)cand.push({ln,t:Math.max(mov[ln[0]]||0,mov[ln[1]]||0,mov[ln[2]]||0)})}
+cand.sort((x,y)=>x.t-y.t||x.ln[0]-y.ln[0]||x.ln[2]-y.ln[2]);const usadas=new Set();let n=0;
+for(const{ln,t}of cand){let rep=0;for(const i of ln)if(usadas.has(i))rep++;if(rep>1)continue;n++;for(const i of ln){usadas.add(i);if(mark)mark.add(i)}if(segs)segs.push({p,a:ln[0],b:ln[2],o:t})}return n}
+function scoreLibre(p,mark,segs){let n=0;for(const[dr,dc]of DIRS)for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+if(board[r*C+c]!=p)continue;const pr=r-dr,pc=c-dc;if(pr>=0&&pr<R&&pc>=0&&pc<C&&board[pr*C+pc]==p)continue;
+let m=0;while(r+dr*m>=0&&r+dr*m<R&&c+dc*m>=0&&c+dc*m<C&&board[(r+dr*m)*C+c+dc*m]==p)m++;
+if(m<3)continue;const t=Math.floor((m-1)/2);n+=t;if(mark)for(let j=0;j<=2*t;j++)mark.add((r+dr*j)*C+c+dc*j);if(segs)for(let k=0;k<t;k++)segs.push({p,a:(r+dr*2*k)*C+c+dc*2*k,b:(r+dr*(2*k+2))*C+c+dc*(2*k+2),o:r*1000+c})}return n}
+
+function newLevel(){series={1:0,2:0,g:0};starter=1}
+function start(remote){
+({R,C}=dims(lvl));lines=mkLines();vistos=new Set();board=Array(R*C).fill(0);mov=Array(R*C).fill(0);nmov=0;turn=starter;over=false;busy=false;lastNew=-1;
+gs={...series};gStarter=starter;finished=false;coinVal=0;coinShown=false;
+const b=$('board');b.style.gridTemplateColumns=`repeat(${C},minmax(0,1fr))`;b.style.maxWidth=`min(100%,${Math.round(560*C/R)}px)`;
+b.innerHTML=board.map((_,i)=>{const r=Math.floor(i/C),c=i%C,f=grew&&prevDims&&(r>=prevDims.R||c>=prevDims.C);return`<button class="c${f?' fresh':''}" data-i="${i}" aria-label="Fila ${r+1}, columna ${c+1}"></button>`}).join('');
+grew=false;prevDims={R,C};
+const enTor=typeof T!='undefined'&&T&&T.fase=='partido';
+$('lvt').textContent=enTor?'Torneo':`Nivel ${lvl+1}`;$('lvs').textContent=enTor?`Tablero ${C}x${R} · partido a una partida`:`Tablero ${C}x${R} · partida ${series.g+1} de 3`;
+$('prev').disabled=online||enTor||lvl==0;$('next').disabled=online||enTor||lvl>=MAXLVL;
+$('over').classList.remove('show');draw();
+if(online&&!remote&&me==1){gid++;send()}
+if(vsAI&&turn==2)aiTurn();
+}
+
+const X='<svg viewBox="0 0 100 100"><path d="M18 18L82 82M82 18L18 82"/></svg>',O='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34"/></svg>';
+const nameOf=q=>T&&T.fase=='partido'?(q==1?T.cur.a:T.cur.b):online?(q==me?'Vos':'Tu rival'):vsAI?(q==1?'Vos':'La compu'):(q==1?'X':'O');
+let trazos=[],vistos=new Set();
+const COL={1:['#5DA9E9','#B48EF0','#2EC4B6','#F29FC5','#FF9F43','#9BE15D'],2:['#7FD37F','#6FD3F2','#F7A1E0','#A0A8FF','#C3E86B','#FFD6A5']};
+function dibujarTrazos(){
+const svg=$('trazos');if(!svg)return;const cells=$('board').children;if(!cells.length){svg.innerHTML='';return}
+const w=svg.getBoundingClientRect(),cen=i=>{const r=cells[i].getBoundingClientRect();return[r.left-w.left+r.width/2,r.top-w.top+r.height/2]};
+const grosor=Math.max(5,Math.min(14,cells[0].getBoundingClientRect().width*.13));
+const orden={1:0,2:0};const ord=[...trazos].sort((x,y)=>x.o-y.o||x.a-y.a);
+for(const c of cells){c.style.boxShadow='';c.style.background=''}
+const pintar=(t,col)=>{const mid=(t.a+t.b)/2;for(const i of [t.a,mid,t.b]){const c=cells[i];if(!c)continue;c.style.boxShadow=`0 0 0 3px ${col} inset`;c.style.background=col+'26'}};
+svg.innerHTML=ord.map(t=>{const[x1,y1]=cen(t.a),[x2,y2]=cen(t.b),col=COL[t.p][orden[t.p]++%6],k=t.p+':'+t.a+':'+t.b,nuevo=!vistos.has(k);vistos.add(k);
+pintar(t,col);const L=Math.hypot(x2-x1,y2-y1);return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${grosor}"${nuevo?` class="nuevo" style="--l:${L};stroke-dasharray:${L}"`:''}/>`}).join('')}
+new ResizeObserver(()=>dibujarTrazos()).observe(document.getElementById('board'));
+function draw(){
+const cells=$('board').children,sc={1:new Set(),2:new Set()},segs=[];
+const a=score(1,sc[1],segs),b=score(2,sc[2],segs);trazos=segs;
+for(let i=0;i<cells.length;i++){const v=board[i],c=cells[i],f=c.classList.contains('fresh')&&!v;c.className='c'+(v==1?' x':v==2?' o':'')+(i==lastNew?' new':'')+(sc[1].has(i)?' sx':sc[2].has(i)?' so':'')+(f?' fresh':'');c.innerHTML=v==1?X:v==2?O:''}
+$('tx').textContent=a;$('to').textContent=b;dibujarTrazos();
+if(T&&T.fase=='partido'){$('nx').textContent=T.cur.a+' (X)';$('no').textContent=T.cur.b+' (O)'}else{$('nx').textContent=online?(me==2?'Rival (X)':'Vos (X)'):vsAI?'Vos (X)':'Jugador X';$('no').textContent=online?(me==2?'Vos (O)':'Rival (O)'):vsAI?'Compu (O)':'Jugador O';}
+for(const p of[1,2])$(p==1?'sx':'so').innerHTML=`<i class="${series[p]>0?'f':''}"></i><i class="${series[p]>1?'f':''}"></i> partidas`;
+$('px').classList.toggle('turn',!over&&turn==1);$('po').classList.toggle('turn',!over&&turn==2);
+$('mode').textContent=mode=='ai'?'👤 vs 🤖':mode=='local'?'👤 vs 👤':'🌐 A distancia';
+$('regla').textContent=estricta?'📏 Regla: un ta te ti nuevo reusa solo 1 ficha usada':'🔓 Regla libre: se pueden reusar fichas de varios';$('regla').disabled=online&&me!=1;$('regla').style.opacity=online&&me!=1?.4:1;
+$('diff').textContent=hard?'Difícil':'Fácil';$('diff').disabled=!vsAI;$('diff').style.opacity=vsAI?1:.4;$('snd').textContent=sound?'🔊':'🔇';
+$('reset').disabled=online&&me!=1;$('reset').style.opacity=online&&me!=1?.4:1;
+if(!over){const left=board.filter(v=>!v).length;let who;
+if(online)who=!nr?'Creá una sala o unite con un código':!opp?(me==1?'Esperando que se una tu rival…':'Conectando con la sala…'):turn==me?'<b>Te toca</b>':'<b>Turno de tu rival</b>';
+else who=T&&T.fase=='partido'?`Turno de <b>${esc(turn==1?T.cur.a:T.cur.b)}</b>`:vsAI?(turn==1?'<b>Te toca</b>':'<b>Piensa la compu…</b>'):`Turno de <b>${turn==1?'X':'O'}</b>`;
+$('msg').innerHTML=online&&(!nr||!opp)?who:`${who} · ${left==1?'queda 1 casilla':`quedan ${left} casillas`}`}
+}
+
+function play(i){
+if(over||busy||board[i])return;
+const before=score(turn);board[i]=turn;mov[i]=++nmov;lastNew=i;
+const gained=score(turn)>before;sPlace(turn);if(gained)setTimeout(sPoint,90);
+if(board.every(v=>v)){over=true;finished=true;draw();send();const a=score(1),b=score(2);setTimeout(()=>finish(a>b?1:b>a?2:0,a,b),700);return}
+turn=3-turn;draw();send();
+if(vsAI&&turn==2)aiTurn();
+}
+
+function showOver(){if($('ob').dataset.a!=='next')$('opromo').hidden=true;const ob=$('ob');if(online&&me!=1){ob.disabled=true;ob.textContent='Esperando a tu rival…'}else ob.disabled=false;$('over').classList.add('show')}
+function seriesEnd(w,coin){
+const ob=$('ob'),dr=series.g-series[1]-series[2],how=coin?`Empataron la serie y la moneda salió <b>${w==1?'cara':'ceca'}</b>.`:`Ganó ${series[w]} a ${series[3-w]}${dr?` (con ${dr} empate${dr>1?'s':''})`:''}.`;
+if(!vsAI||w==1){(online&&w!=me?sLose:sLevel)();
+if(!online&&lvl==unlocked){unlocked++;store.set('tti-unlocked',unlocked)}
+const nd=dims(lvl+1),grewRow=nd.R>R;
+$('oh').textContent=vsAI?'¡Pasaste de nivel!':online?(w==me?'¡Ganaste la serie!':'Tu rival ganó la serie'):`¡${nameOf(w)} ganó la serie!`;
+$('op').innerHTML=`${how} El tablero crece una ${grewRow?'fila':'columna'}: ahora es ${nd.C}x${nd.R}.`;
+if(lvl>=MAXLVL){$('op').innerHTML=`${how} ¡Llegaste al tablero más grande! Sos un genio del ta te ti.`;ob.textContent='Jugar de nuevo';ob.dataset.a='retry';$('opromo').hidden=false;showOver();return}
+ob.textContent=`Jugar nivel ${lvl+2} →`;ob.dataset.a='next';$('opromo').hidden=false}
+else{sLose();$('oh').textContent='La compu ganó la serie';$('op').innerHTML=`${how} ¡Probá de nuevo este nivel!`;ob.textContent='Reintentar nivel';ob.dataset.a='retry'}
+showOver()}
+function flipCoin(w){
+if(coinShown)return;coinShown=true;
+if(!w){w=Math.random()<.5?1:2;coinVal=w;send()}
+const ob=$('ob');ob.disabled=true;$('oh').innerHTML='<span class="coin">🪙</span>';$('op').textContent='Girando…';
+[0,1,2,3,4,5].forEach(i=>tone(900+i*60,.05,'square',.06,i*.15));
+setTimeout(()=>seriesEnd(w,true),1200)}
+function finish(p,a,b){
+if(T&&T.fase=='partido'){finPartido(p,a,b);return}
+starter=3-starter;
+const name=nameOf;
+if(p)series[p]++;series.g++;
+const ser=`Serie: ${name(1)} ${series[1]} – ${series[2]} ${name(2)}`;
+const ob=$('ob');
+if(series[1]==2||series[2]==2||series.g>=3){
+const w=series[1]>series[2]?1:series[2]>series[1]?2:0;
+if(!w){tone(440,.15);$('oh').textContent='Serie empatada';$('op').innerHTML=`${ser}.<br>Se define con la moneda: <b>cara = ${name(1)}</b> · <b>ceca = ${name(2)}</b>`;ob.textContent='🪙 Tirar la moneda';ob.dataset.a='coin';showOver()}
+else seriesEnd(w)
+}else{
+const lost=(vsAI&&p==2)||(online&&p&&p!=me);
+if(p==0){$('oh').textContent='Empate';$('op').textContent=`${a} a ${b} ta te ti. ${ser}`}
+else{(lost?sLose:sWin)();$('oh').textContent=online?(p==me?'¡Ganaste la partida!':'Ganó tu rival'):vsAI?(p==1?'¡Ganaste la partida!':'Ganó la compu'):`¡Ganó ${name(p)}!`;$('op').textContent=`${Math.max(a,b)} a ${Math.min(a,b)} ta te ti. ${ser}`}
+ob.textContent='Siguiente partida';ob.dataset.a='game';showOver()}
+}
+
+/* IA: minimax con poda alfa-beta */
+function evalBoard(){let s=(score(2)-score(1))*1000;for(const ln of lines){let a=0,h=0;for(const i of ln){if(board[i]==2)a++;else if(board[i]==1)h++}if(a==3||h==3)continue;if(!board.includes(0))continue;if(a&&!h)s+=a*a*a;else if(h&&!a)s-=h*h*h}return s}
+let nodes;
+let cand=null;
+function mm(p,depth,al,be){
+nodes++;
+if(depth==0||nodes>50000||!board.includes(0))return evalBoard();
+let best=p==2?-1e9:1e9;
+const lista=cand||board.map((_,i)=>i);
+for(const i of lista){if(board[i])continue;board[i]=p;mov[i]=nmov+50-depth;const v=mm(3-p,depth-1,al,be);board[i]=0;mov[i]=0;
+if(p==2){if(v>best)best=v;if(best>al)al=best}else{if(v<best)best=v;if(best<be)be=best}
+if(al>=be)break}
+return best}
+function choose(){
+const empty=[];for(let i=0;i<board.length;i++)if(!board[i])empty.push(i);
+if(!hard&&Math.random()<.45)return empty[Math.random()*empty.length|0];
+let cerca=empty;
+if(empty.length>25){const usadas=[];for(let i=0;i<board.length;i++)if(board[i])usadas.push(i);
+const r=empty.length>80?1:2;
+cerca=empty.filter(i=>{const ri=Math.floor(i/C),ci=i%C;return usadas.some(j=>Math.abs(Math.floor(j/C)-ri)<=r&&Math.abs(j%C-ci)<=r)});
+if(!cerca.length){const m=Math.floor(R/2)*C+Math.floor(C/2);cerca=[board[m]?empty[0]:m]}}
+cand=cerca;
+const e=cerca.length,depth=empty.length<=7?empty.length:e<=12?4:e<=20?3:2;
+let best=-1e9,pick=[cerca[0]];
+for(const i of cerca){nodes=0;board[i]=2;mov[i]=nmov+1;const v=mm(1,depth-1,-1e9,1e9);board[i]=0;mov[i]=0;
+if(v>best){best=v;pick=[i]}else if(v==best)pick.push(i)}
+cand=null;return pick[Math.random()*pick.length|0]}
+function aiTurn(){busy=true;setTimeout(()=>{const i=choose();busy=false;play(i)},450)}
+
+/* ---- a distancia: el estado completo viaja en la "presencia" de cada jugador ---- */
+function snap(){return{seq,gid,lvl,b:board.join(''),mo:mov.join(','),rg:estricta?1:0,turn,s1:gs[1],s2:gs[2],sg:gs.g,st:gStarter,last:lastNew,coin:coinVal}}
+function send(){if(!online||!nr)return;seq++;nr.track({role:me,t:joinedAt,g:snap()}).catch(()=>{})}
+const isInt=v=>Number.isInteger(v)&&v>=0&&v<1e9;
+function adopt(g){
+if(!g||typeof g!='object'||!isInt(g.seq)||g.seq<=seq)return;
+if(![g.gid,g.lvl,g.s1,g.s2,g.sg,g.st,g.turn].every(isInt)||typeof g.b!='string'||g.lvl>60)return;
+const d=dims(g.lvl);if(g.b.length!=d.R*d.C||/[^012]/.test(g.b))return;
+seq=g.seq;
+if(g.gid!==gid||g.lvl!==lvl){prevDims={R,C};grew=g.lvl>lvl;gid=g.gid;lvl=g.lvl;series={1:g.s1,2:g.s2,g:g.sg};starter=g.st;start(true)}
+board=g.b.split('').map(Number);
+if(typeof g.mo=='string'){const m=g.mo.split(',').map(Number);if(m.length==board.length&&m.every(v=>Number.isInteger(v)&&v>=0&&v<100000)){mov=m;nmov=Math.max(0,...m)}}
+if(g.rg===0||g.rg===1)estricta=g.rg===1;
+turn=g.turn==2?2:1;lastNew=Number.isInteger(g.last)?g.last:-1;
+if(lastNew>=0&&board[lastNew])sPlace(board[lastNew]);
+if(board.every(v=>v)&&!finished){finished=true;over=true;draw();const a=score(1),b=score(2),p=a>b?1:b>a?2:0;
+if(g.coin){finish(p,a,b)}else{setTimeout(()=>finish(p,a,b),700);return}}
+draw();
+if(g.coin&&finished&&!coinShown)flipCoin(g.coin==2?2:1);
+}
+function renderOnline(){
+$('onl').hidden=!online;$('onLobby').hidden=!!nr;$('onRoom').hidden=!nr;
+$('cdv').textContent=code.toUpperCase();
+$('ost').textContent=!nr?'':opp?`Rival conectado ✓ · sos ${me==1?'X':'O'}`:me==1?'Pasale este código a tu rival':'Esperando al que creó la sala…';
+}
+function cargarSupabase(){return new Promise((ok,mal)=>{if(window.supabase&&window.supabase.createClient)return ok();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';sc.onload=()=>ok();sc.onerror=()=>mal();document.head.appendChild(sc)})}
+async function getRoom(){if(roomNS!==undefined)return roomNS;
+if(!SUPA_URL||!SUPA_KEY){roomNS=null;$('onote').textContent='El modo a distancia todavía no está activado.';return null}
+$('onote').textContent='Conectando…';
+try{await cargarSupabase();sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:false,autoRefreshToken:false}});roomNS=sb}catch(e){roomNS=null}
+$('onote').textContent=roomNS?'Uno crea la sala y le pasa el código al otro, que lo escribe y toca «Unirme». Cada uno juega desde su celu, sin crear cuenta.':'No se pudo conectar. Revisá tu internet y probá de nuevo.';
+if(!roomNS)roomNS=undefined;
+return roomNS||null}
+function salaOcupada(txt){$('onote').textContent=txt;leaveRoom().then(()=>{newLevel();start(true);renderOnline()})}
+async function enter(c,role){
+const rm=await getRoom();if(!rm)return;
+if(nr)await leaveRoom();
+code=c;me=role;opp=null;seq=0;gid=0;lvl=0;newLevel();joinedAt=Date.now();
+const canal=rm.channel('tateti-'+c,{config:{presence:{key:myKey}}});nr=canal;
+canal.on('presence',{event:'sync'},()=>{
+if(nr!==canal)return;
+const st=canal.presenceState(),otros=[];
+for(const k in st){if(k===myKey)continue;const arr=st[k];const p=arr&&arr[arr.length-1];if(p&&(p.role==1||p.role==2))otros.push(p)}
+const mismo=otros.find(p=>p.role==me&&(p.t||0)<=joinedAt);
+if(mismo){salaOcupada(me==1?'Ese código ya está en uso. Tocá «Crear sala» de nuevo.':'Esa sala ya tiene dos jugadores.');return}
+opp=otros.find(p=>p.role!=me)||null;
+if(opp&&opp.g)adopt(opp.g);
+renderOnline();if(!over)draw()});
+$('onote').textContent='Entrando a la sala…';
+canal.subscribe(st=>{
+if(nr!==canal)return;
+if(st==='SUBSCRIBED'){$('onote').textContent='Uno crea la sala y le pasa el código al otro, que lo escribe y toca «Unirme». Cada uno juega desde su celu, sin crear cuenta.';
+start(me==2);
+if(me==2)canal.track({role:2,t:joinedAt}).catch(()=>{});
+renderOnline()}
+else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){$('onote').textContent='No se pudo entrar a la sala. Probá de nuevo en un rato.'}});
+renderOnline();
+}
+async function leaveRoom(){const c=nr;nr=null;opp=null;me=0;code='';if(c){try{await c.untrack()}catch(e){}try{await sb.removeChannel(c)}catch(e){}}}
+$('mk').addEventListener('click',()=>{const abc='abcdefghjkmnpqrstuvwxyz23456789';let c='';for(let i=0;i<4;i++)c+=abc[Math.random()*abc.length|0];enter(c,1)});
+$('jn').addEventListener('click',()=>{const c=$('cd').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length!=4){$('onote').textContent='El código tiene 4 letras o números.';return}enter(c,2)});
+$('cd').addEventListener('keydown',e=>{if(e.key=='Enter')$('jn').click()});
+$('lv').addEventListener('click',async()=>{await leaveRoom();newLevel();start(true);renderOnline()});
+
+$('board').addEventListener('click',e=>{const b=e.target.closest('.c');if(!b||(vsAI&&turn==2))return;if(online&&(!nr||!opp||turn!=me))return;play(+b.dataset.i)});
+$('ob').addEventListener('click',()=>{const a=$('ob').dataset.a;if(a=='tor'){avanzarTorneo();return}if(a=='torcoin'){monedaTorneo();return}if(online&&me!=1)return;if(a=='coin'){flipCoin();return}
+if(a=='next'){prevDims={R,C};grew=true;lvl++;if(!online)store.set('tti-lvl',lvl);newLevel()}
+else if(a=='retry')newLevel();
+start()});
+$('prev').addEventListener('click',()=>{if(!online&&lvl>0){prevDims=null;lvl--;store.set('tti-lvl',lvl);newLevel();start()}});
+$('next').addEventListener('click',()=>{if(!online&&lvl<MAXLVL){prevDims={R,C};grew=true;lvl++;store.set('tti-lvl',lvl);newLevel();start()}});
+$('reset').addEventListener('click',()=>{if(online&&me!=1)return;newLevel();start()});
+$('mode').addEventListener('click',async()=>{
+if(online)await leaveRoom();
+mode=mode=='ai'?'local':mode=='local'?'online':'ai';store.set('tti-mode',mode=='online'?'ai':mode);
+vsAI=mode=='ai';online=mode=='online';
+if(online){lvl=0;newLevel();start(true);renderOnline();getRoom()}
+else{lvl=Math.min(store.get('tti-lvl',unlocked),MAXLVL);newLevel();start();renderOnline()}});
+$('diff').addEventListener('click',()=>{hard=!hard;store.set('tti-hard',hard);draw()});
+$('regla').addEventListener('click',()=>{if(online&&me!=1)return;estricta=!estricta;store.set('tti-regla',estricta);newLevel();start()});
+$('snd').addEventListener('click',()=>{sound=!sound;store.set('tti-snd',sound);draw();tone(660)});
+window.addEventListener('pagehide',()=>{if(nr)leaveRoom()});
+/* ================= MODO TORNEO ================= */
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const TAMS=[{l:0,t:'3×3'},{l:2,t:'4×4'},{l:4,t:'5×5'},{l:6,t:'6×6'}];
+let T=store.get('tti-torneo',null),tNombres=store.get('tti-tnombres',['','','',''] ),tLvl=store.get('tti-tlvl',2),antesTorneo=null;
+const guardarT=()=>store.set('tti-torneo',T);
+const nombreRonda=(r,total)=>{const q=total-r;return q==1?'Final':q==2?'Semifinal':q==3?'Cuartos':q==4?'Octavos':'Ronda '+(r+1)};
+function vistaTorneo(){
+const enT=!!T;
+$('btnTorneo').hidden=enT;
+document.querySelectorAll('.bar button').forEach(b=>{b.style.display=(T&&T.fase=='partido'&&b.id!='reset')?'none':''});
+$('btnTorneo').style.display=enT?'none':'';
+const juego=!T||T.fase=='partido';
+for(const sel of['.players','#wrapJuego','#msg','.bar','.lvbar'])document.querySelector(sel).style.display=juego?'':'none';
+$('torneo').hidden=!T||T.fase=='partido';
+$('tBanner').hidden=!(T&&T.fase=='partido');
+if(!T)return;
+$('tSetup').hidden=T.fase!='setup';$('tLlaves').hidden=T.fase!='llaves';$('tPodio').hidden=T.fase!='podio';
+if(T.fase=='setup')pintarSetup();
+if(T.fase=='llaves')pintarLlaves();
+if(T.fase=='podio')pintarPodio();
+if(T.fase=='partido')$('tBanTxt').textContent=`🏆 ${nombreRonda(T.ri,T.rondas.length)}: ${T.cur.a} vs ${T.cur.b}`;
+}
+function pintarSetup(){
+$('tNombres').innerHTML=tNombres.map((n,i)=>`<div><input maxlength="18" placeholder="Jugador ${i+1}" data-i="${i}" value="${esc(n)}" aria-label="Nombre del jugador ${i+1}"><button type="button" data-q="${i}" aria-label="Quitar">✕</button></div>`).join('');
+$('tTam').innerHTML=TAMS.map(o=>`<button type="button" class="tchip${o.l==tLvl?' on':''}" data-l="${o.l}">${o.t}</button>`).join('');
+$('tMas').disabled=tNombres.length>=16;
+const ok=tNombres.filter(n=>n.trim()).length>=2;$('tArmar').disabled=!ok;
+}
+$('tNombres').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;tNombres[+i]=e.target.value;store.set('tti-tnombres',tNombres);$('tArmar').disabled=tNombres.filter(n=>n.trim()).length<2});
+$('tNombres').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(!q)return;if(tNombres.length>2)tNombres.splice(+q.dataset.q,1);else tNombres[+q.dataset.q]='';store.set('tti-tnombres',tNombres);pintarSetup()});
+$('tMas').addEventListener('click',()=>{if(tNombres.length<16){tNombres.push('');store.set('tti-tnombres',tNombres);pintarSetup();const ins=$('tNombres').querySelectorAll('input');ins[ins.length-1].focus()}});
+$('tTam').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;tLvl=+b.dataset.l;store.set('tti-tlvl',tLvl);pintarSetup()});
+function entrarTorneo(){
+if(online)return;
+antesTorneo={mode,lvl};
+T={fase:'setup'};guardarT();vistaTorneo();window.scrollTo({top:0,behavior:'smooth'})}
+function salirTorneo(){
+T=null;guardarT();
+if(antesTorneo){mode=antesTorneo.mode;lvl=antesTorneo.lvl}else{mode=store.get('tti-mode','ai');lvl=Math.min(store.get('tti-lvl',unlocked),MAXLVL)}
+vsAI=mode=='ai';online=false;vistaTorneo();newLevel();start()}
+$('btnTorneo').addEventListener('click',entrarTorneo);
+$('tSalir1').addEventListener('click',salirTorneo);
+$('tReiniciar').addEventListener('click',()=>{T={fase:'setup'};guardarT();vistaTorneo()});
+$('tNuevo').addEventListener('click',()=>{T={fase:'setup'};guardarT();vistaTorneo()});
+$('tArmar').addEventListener('click',()=>{
+const ns=tNombres.map(n=>n.trim()).filter(Boolean);if(ns.length<2)return;
+for(let i=ns.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ns[i],ns[j]]=[ns[j],ns[i]]}
+let tam=2;while(tam<ns.length)tam*=2;
+const lugares=Array(tam).fill(null);
+/* los "pase libre" se reparten: cada bye queda enfrentado a un jugador */
+const byes=tam-ns.length;let k=0;
+for(let i=0;i<tam/2;i++){lugares[2*i]=ns[k++];lugares[2*i+1]=i<byes?null:ns[k++]}
+const rondas=[];const r0=[];for(let i=0;i<tam;i+=2){const m={a:lugares[i],b:lugares[i+1],g:null};if(!m.b)m.g=m.a;r0.push(m)}
+rondas.push(r0);let n=r0.length;while(n>1){n/=2;rondas.push(Array.from({length:n},()=>({a:null,b:null,g:null})))}
+T={fase:'llaves',rondas,lvl:tLvl,ri:0,mi:0,podio:null};propagar();guardarT();vistaTorneo();tone(660)});
+function propagar(){
+for(let r=0;r<T.rondas.length-1;r++)T.rondas[r].forEach((m,i)=>{const sig=T.rondas[r+1][i>>1];if(i%2==0)sig.a=m.g;else sig.b=m.g})}
+function proximo(){for(let r=0;r<T.rondas.length;r++)for(let i=0;i<T.rondas[r].length;i++){const m=T.rondas[r][i];if(!m.g&&m.a&&m.b)return{r,i}}return null}
+function pintarLlaves(){
+const nx=proximo(),R=T.rondas.length;
+$('tBracket').innerHTML=T.rondas.map((ro,r)=>`<div class="ronda"><h3>${nombreRonda(r,R)}</h3>${ro.map((m,i)=>{const act=nx&&nx.r==r&&nx.i==i;const lado=x=>x?`<span class="${m.g?(m.g==x?'gana':'pierde'):''}">${esc(x)}${m.g==x?' ✓':''}</span>`:`<span class="vacio">${r==0?'pase libre':'—'}</span>`;return`<div class="match${act?' actual':''}">${lado(m.a)}${lado(m.b)}</div>`}).join('')}</div>`).join('');
+const t=TAMS.find(o=>o.l==T.lvl);
+if(nx){$('tLlSub').textContent=`Próximo: ${T.rondas[nx.r][nx.i].a} (X) vs ${T.rondas[nx.r][nx.i].b} (O) · ${nombreRonda(nx.r,R)} · tablero ${t?t.t:''}`;$('tJugar').hidden=false}
+else{$('tLlSub').textContent='';$('tJugar').hidden=true}
+}
+$('tJugar').addEventListener('click',()=>{const nx=proximo();if(!nx)return;
+T.ri=nx.r;T.mi=nx.i;const m=T.rondas[nx.r][nx.i];T.cur={a:m.a,b:m.b};T.fase='partido';guardarT();
+mode='local';vsAI=false;online=false;lvl=T.lvl;newLevel();starter=1;vistaTorneo();start();window.scrollTo({top:0,behavior:'smooth'})});
+$('tVerLlaves').addEventListener('click',()=>{T.fase='llaves';guardarT();vistaTorneo()});
+function finPartido(p,a,b){
+const ob=$('ob');
+if(!p){tone(440,.15);$('oh').textContent='¡Empate!';$('op').innerHTML=`${a} a ${b} ta te ti. Se define con la moneda:<br><b>cara = ${esc(T.cur.a)}</b> · <b>ceca = ${esc(T.cur.b)}</b>`;ob.textContent='🪙 Tirar la moneda';ob.dataset.a='torcoin';$('opromo').hidden=true;ob.disabled=false;$('over').classList.add('show');return}
+ganador(p==1?T.cur.a:T.cur.b,`${Math.max(a,b)} a ${Math.min(a,b)} ta te ti.`)}
+function monedaTorneo(){const w=Math.random()<.5?1:2,ob=$('ob');ob.disabled=true;$('oh').innerHTML='<span class="coin">🪙</span>';$('op').textContent='Girando…';
+[0,1,2,3,4,5].forEach(i=>tone(900+i*60,.05,'square',.06,i*.15));
+setTimeout(()=>{ob.disabled=false;ganador(w==1?T.cur.a:T.cur.b,`La moneda salió <b>${w==1?'cara':'ceca'}</b>.`)},1200)}
+function ganador(nombre,detalle){
+const m=T.rondas[T.ri][T.mi];m.g=nombre;propagar();guardarT();sWin();
+const final=T.ri==T.rondas.length-1;
+$('oh').textContent=final?`🏆 ¡${nombre} es campeón/a!`:`¡Ganó ${nombre}!`;
+$('op').innerHTML=`${detalle} ${final?'':'Pasa a la siguiente ronda.'}`;
+const ob=$('ob');ob.textContent=final?'Ver el podio 🏆':'Ver llaves ▶';ob.dataset.a='tor';ob.disabled=false;$('opromo').hidden=true;$('over').classList.add('show')}
+function avanzarTorneo(){
+$('over').classList.remove('show');
+if(T.rondas[T.rondas.length-1][0].g){
+const R=T.rondas,fin=R[R.length-1][0],sub=fin.g==fin.a?fin.b:fin.a;
+const terceros=R.length>1?R[R.length-2].map(m=>m.g==m.a?m.b:m.a).filter(Boolean):[];
+T.podio={campeon:fin.g,sub,terceros};T.fase='podio';guardarT();sLevel();vistaTorneo();window.scrollTo({top:0,behavior:'smooth'});return}
+T.fase='llaves';guardarT();vistaTorneo()}
+function pintarPodio(){
+const P=T.podio;$('tCampeon').textContent=P.campeon;
+const pr=[['🏆',P.campeon,'Rey/Reina del Ta Te Ti','Campeón/a del torneo'],['🥈',P.sub,'Gran estratega','Subcampeón/a'],...P.terceros.map(t=>['🥉',t,'Mención de honor','Semifinalista'])].filter(x=>x[1]);
+$('tPremios').innerHTML=pr.map(([e,n,t,d])=>`<div class="premio"><b>${e}</b><div><strong>${esc(n)}</strong><small>${t} · ${d}</small></div></div>`).join('');
+const txt=`🏆 ¡${P.campeon} ganó el torneo de Ta Te Ti Infinit!${P.sub?` 🥈 ${P.sub}`:''} Jugalo gratis en docentes360.com.ar/tateti`;
+$('tWsp').href='https://wa.me/?text='+encodeURIComponent(txt);
+const box=$('tPodio');box.querySelectorAll('.confeti').forEach(c=>c.remove());
+const cols=['#F07A63','#E8B94A','#7FB89A','#5DA9E9','#F2EFE6'];
+for(let i=0;i<40;i++){const c=document.createElement('i');c.className='confeti';c.style.left=Math.random()*100+'%';c.style.background=cols[i%5];c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.8)+'s';box.appendChild(c)}}
+$('tDiploma').addEventListener('click',()=>{const P=T.podio;$('dNombre').textContent=P.campeon;
+const t=TAMS.find(o=>o.l==T.lvl),n=T.rondas[0].length*2;
+$('dDetalle').textContent=`Torneo de Ta Te Ti Infinit · tablero ${t?t.t:''} · ${new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})}`;
+try{window.print()}catch(e){}});
+if(T&&T.fase=='partido'){T.fase='llaves';guardarT()}
+vistaTorneo();
+newLevel();start();
+}
+</script>
+</body>
+</html>
