@@ -493,7 +493,7 @@ $('cd').addEventListener('keydown',e=>{if(e.key=='Enter')$('jn').click()});
 $('lv').addEventListener('click',async()=>{await leaveRoom();newLevel();start(true);renderOnline()});
 
 $('board').addEventListener('click',e=>{const b=e.target.closest('.c');if(!b||(vsAI&&turn==2))return;if(online&&(!nr||!opp||turn!=me))return;play(+b.dataset.i)});
-$('ob').addEventListener('click',()=>{const a=$('ob').dataset.a;if(a=='tor'){avanzarTorneo();return}if(a=='torcoin'){monedaTorneo();return}if(online&&me!=1)return;if(a=='coin'){flipCoin();return}
+$('ob').addEventListener('click',()=>{const a=$('ob').dataset.a;if(a=='tor'){avanzarTorneo();return}if(a=='torcoin'){monedaTorneo();return}if(a=='torreplay'){newLevel();starter=T.desempate%2?2:1;start();return}if(online&&me!=1)return;if(a=='coin'){flipCoin();return}
 if(a=='next'){prevDims={R,C};grew=true;lvl++;if(!online)store.set('tti-lvl',lvl);newLevel()}
 else if(a=='retry')newLevel();
 start()});
@@ -580,14 +580,17 @@ T.ri=nx.r;T.mi=nx.i;const m=T.rondas[nx.r][nx.i];T.cur={a:m.a,b:m.b};T.fase='par
 mode='local';vsAI=false;online=false;lvl=T.lvl;newLevel();starter=1;vistaTorneo();start();window.scrollTo({top:0,behavior:'smooth'})});
 $('tVerLlaves').addEventListener('click',()=>{T.fase='llaves';guardarT();vistaTorneo()});
 function finPartido(p,a,b){
-const ob=$('ob');
+const ob=$('ob'),esFinal=T.ri==T.rondas.length-1;
+if(!p&&esFinal){tone(440,.15);T.desempate=(T.desempate||0)+1;guardarT();
+$('oh').textContent='¡Empate en la final!';$('op').innerHTML=`${a} a ${b} ta te ti. La final se gana jugando:<br>se juega <b>otra partida de desempate</b>.`;
+ob.textContent='Jugar el desempate ▶';ob.dataset.a='torreplay';$('opromo').hidden=true;ob.disabled=false;ob.style.display='';$('over').classList.add('show');return}
 if(!p){tone(440,.15);$('oh').textContent='¡Empate!';$('op').innerHTML=`${a} a ${b} ta te ti. Se define con la moneda:<br><b>${esc(T.cur.a)}</b> elige cara o cruz.`;ob.textContent='🪙 Tirar la moneda';ob.dataset.a='torcoin';$('opromo').hidden=true;ob.disabled=false;$('over').classList.add('show');return}
-ganador(p==1?T.cur.a:T.cur.b,`${Math.max(a,b)} a ${Math.min(a,b)} ta te ti.`)}
-function monedaTorneo(){moneda(T.cur.a,(lado,eleccion)=>{const gana=lado==eleccion;ganador(gana?T.cur.a:T.cur.b,`${esc(T.cur.a)} eligió ${eleccion} y la moneda cayó <b>${lado}</b>.`)})}
-function ganador(nombre,detalle){
+T.desempate=0;ganador(p==1?T.cur.a:T.cur.b,`${Math.max(a,b)} a ${Math.min(a,b)} ta te ti.`)}
+function monedaTorneo(){moneda(T.cur.a,(lado,eleccion)=>{const gana=lado==eleccion;ganador(gana?T.cur.a:T.cur.b,`${esc(T.cur.a)} eligió ${eleccion} y la moneda cayó <b>${lado}</b>.`,true)})}
+function ganador(nombre,detalle,porMoneda){
 const m=T.rondas[T.ri][T.mi];m.g=nombre;propagar();guardarT();sWin();
 const final=T.ri==T.rondas.length-1;
-$('oh').textContent=final?`🏆 ¡${nombre} es campeón/a!`:`¡Ganó ${nombre}!`;
+$('oh').textContent=final?`🏆 ¡${nombre} es campeón/a!`:porMoneda?`¡Sigue ${nombre}!`:`¡Ganó ${nombre}!`;
 $('op').innerHTML=`${detalle} ${final?'':'Pasa a la siguiente ronda.'}`;
 const ob=$('ob');ob.textContent=final?'Ver el podio 🏆':'Ver llaves ▶';ob.dataset.a='tor';ob.disabled=false;$('opromo').hidden=true;$('over').classList.add('show')}
 function avanzarTorneo(){
