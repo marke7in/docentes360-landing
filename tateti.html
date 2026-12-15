@@ -253,8 +253,8 @@ let R,C,lines,board,turn,over,busy,series,starter,lastNew=-1,grew=false,prevDims
 let mov=[],nmov=0; /* en qué orden se puso cada ficha */
 let estricta=store.get('tti-regla',true); /* true: un ta te ti nuevo reusa como mucho 1 ficha ya usada */
 /* a distancia: Supabase Realtime (presencia), sin cuentas */
-const SUPA_URL='';   // ej: https://xxxx.supabase.co
-const SUPA_KEY='';   // clave pública "anon" (o "publishable") del proyecto
+const SUPA_URL='https://tgfjjgffehkjgrlgfqnl.supabase.co';   // ej: https://xxxx.supabase.co
+const SUPA_KEY='sb_publishable_lCLcocDDx9cpE8ov6onUHA_RAjpaAt1';   // clave pública "anon" (o "publishable") del proyecto
 const myKey=Math.random().toString(36).slice(2)+Date.now().toString(36);
 let sb=null,joinedAt=0;
 let roomNS,nr=null,me=0,code='',seq=0,gid=0,gs={1:0,2:0,g:0},gStarter=1,finished=false,coinVal=0,coinShown=false,opp=null,unsub=[];
