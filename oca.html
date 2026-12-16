@@ -198,7 +198,7 @@ function espiral(n){let t=0,b=n-1,l=0,r=n-1;const o=[];while(t<=b&&l<=r){for(let
 const POS=espiral(8);
 const OCAS=[5,9,14,18,23,27,32,36,41,45,50,54,59];
 const PREG=[3,8,11,16,21,25,29,34,38,44,48,56,61];
-const ESP={0:['🚩','Salida'],6:['🌉','Puente: saltás al 12 y tirás de nuevo'],12:['🌉','Puente'],19:['🏨','Posada: perdés 1 turno'],26:['🎲','Dados: vas al 53 y tirás de nuevo'],53:['🎲','Dados: volvés al 26 y tirás de nuevo'],31:['🕳️','Pozo: esperás que te rescaten (o 3 turnos)'],42:['🌀','Laberinto: volvés al 30'],52:['🔒','Cárcel: perdés 2 turnos'],58:['🎢','Montaña rusa: ¡volvés a la salida!'],63:['🏆','Jardín de la Oca: ¡llegada!']};
+const ESP={0:['🚩','Salida'],6:['🌉','Puente: saltás al 12 y tirás de nuevo'],12:['🌉','Puente'],19:['🏨','Posada: perdés 1 turno'],26:['🎲','Dados: vas al 53 y tirás de nuevo'],53:['🎲','Dados: volvés al 26 y tirás de nuevo'],31:['🕳️','Pozo: esperás que te rescaten (o 3 turnos)'],42:['🌀','Laberinto: volvés al 30'],52:['🔒','Cárcel: perdés 2 turnos'],58:['🎢','Montaña rusa: puede mandarte a la salida'],63:['🏆','Jardín de la Oca: ¡llegada!']};
 const DECO=['⭐','🌈','🍭','🎈','🐞','🌸','🍉','🎨','🦋','🐢','🍦','🚲','🌵','🐙','🍄','🎵','🧁','🌞','🐝','🍓','⚽','🚀','🐠','🌻','🍩','🐧','🎪','🦔','🍒','🐳','🎸','🌙','🐌','🍀','🎠','🦜','🍋','🐿️','🏖️','🎯','🐬','🍪','🌷','🦀','🎡','🍇','🐼','🛶'];
 const colorDe=i=>`hsl(${(i*5.6)%360} 85% ${i%2?72:78}%)`;
 let conPreg=false;
@@ -209,7 +209,7 @@ function armarTablero(){
   else if(conPreg&&PREG.includes(i)){e='❓';cls+=' esp preg';tip='Pregunta'}
   else e=DECO[(i*7)%DECO.length];
   return`<div class="${cls}" id="c${i}" style="grid-row:${r+1};grid-column:${c+1};background:${colorDe(i)}" title="${i}${tip?': '+tip:''}"><span class="n">${i?i:''}</span><span class="e">${e}</span></div>`}).join('')+P.map((p,k)=>`<div class="ficha" id="f${k}" style="background:${p.col}">${p.emo}</div>`).join('');
- $('leyenda').innerHTML=[['🦢','Oca: saltás a la próxima y tirás'],['🌉','Puente 6 → 12'],['🎲','Dados 26 ↔ 53'],['🏨','Posada: 1 turno sin jugar'],['🕳️','Pozo: esperás rescate'],['🌀','Laberinto: volvés al 30'],['🔒','Cárcel: 2 turnos sin jugar'],['🎢','Montaña rusa: a la salida'],...(conPreg?[['❓','Pregunta: si acertás, +2']]:[]),['🏆','63: ¡hay que llegar justo!']].map(([e,t])=>`<div><span>${e}</span>${t}</div>`).join('');
+ $('leyenda').innerHTML=[['🦢','Oca: saltás a la próxima y tirás'],['🌉','Puente 6 → 12'],['🎲','Dados 26 ↔ 53'],['🏨','Posada: 1 turno sin jugar'],['🕳️','Pozo: esperás rescate'],['🌀','Laberinto: volvés al 30'],['🔒','Cárcel: 2 turnos sin jugar'],['🎢','Montaña rusa: 3 de 10 vuelven a la salida'],...(conPreg?[['❓','Pregunta: si acertás, +2']]:[]),['🏆','63: ¡hay que llegar justo!']].map(([e,t])=>`<div><span>${e}</span>${t}</div>`).join('');
  armarCamino();P.forEach((p,k)=>ubicar(k))}
 const H=118;
 function info(i){if(OCAS.includes(i))return['🦢','Oca','esp'];if(ESP[i])return[ESP[i][0],ESP[i][1].split(':')[0],'esp'+(i==63?' meta':'')];if(conPreg&&PREG.includes(i))return['❓','Pregunta','esp'];return[DECO[(i*7)%DECO.length],'','']}
@@ -350,7 +350,8 @@ async function efecto(k,conPregunta){const p=P[k],pos=p.pos,nom=`${p.emo} <b>${e
  if(pos==31){sMal();const otro=P.find((q,j)=>j!=k&&q.pozo);if(otro){otro.pozo=false;otro.skip=0}p.pozo=true;p.skip=3;decir(`🕳️ ¡${nom} cayó al pozo!${otro?` Y rescata a ${otro.emo} <b>${esc(otro.n)}</b> 🙌`:' Espera que lo rescaten…'}`,1);pintaJugs();return false}
  if(pos==42){sMal();decir(`🌀 ${nom} se perdió en el laberinto… vuelve al 30`,1);await sleep(800);await saltar(k,30);return false}
  if(pos==52){sMal();p.skip=2;decir(`🔒 ${nom} cayó en la cárcel: pierde 2 turnos`,1);pintaJugs();return false}
- if(pos==58){sTobo();decir(`🎢 ¡Wiii! ${nom} se subió a la montaña rusa… ¡y vuelve a la salida!`,1);await sleep(700);await saltar(k,0,1.6);return false}
+ if(pos==58){if(Math.random()<.3){sTobo();decir(`🎢 ¡Wiii! ${nom} se subió a la montaña rusa… ¡y vuelve a la salida!`,1);await sleep(700);await saltar(k,0,1.6);return false}
+  sBien();decir(`🎢 ¡Uf! ${nom} se agarró fuerte y no se subió a la montaña rusa. ¡Se salvó! 😅`,1);return false}
  if(conPreg&&conPregunta&&PREG.includes(pos)){const ok=await preguntar(k);if(terminado)return false;
   if(ok){decir(`✅ ¡Bien! ${nom} avanza 2 casillas`,1);await sleep(500);await mover(k,2);return await efecto(k,false)}
   decir(`❌ Esta vez no. ${nom} se queda en la ${pos}`);return false}
