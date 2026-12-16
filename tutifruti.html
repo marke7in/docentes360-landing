@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tutti Frutti de Docentes360: sorteá la letra, poné el cronómetro y ¡BASTA! Modo clase para proyectar en el aula o jugá contra la compu. Gratis.">
+<meta property="og:title" content="Tutti Frutti · Docentes360">
+<meta property="og:description" content="Letra, categorías y ¡BASTA! Para jugar en clase o contra la compu. ¡Gratis!">
+<meta property="og:image" content="https://docentes360.com.ar/recursos/tutifruti-og.png">
+<meta property="og:url" content="https://docentes360.com.ar/tutifruti">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317233F'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23E8B94A'%3ED%3C/text%3E%3C/svg%3E">
+<title>Tutti Frutti · Juegos Docentes360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2B4339;--deep:#1F332B;--panel:#365447;--ink:#F2EFE6;--soft:#BFCFC5;--x:#F07A63;--o:#E8B94A;--ok:#7FB89A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 70% at 15% 0%,rgba(255,255,255,.08),transparent 55%),radial-gradient(90% 60% at 100% 100%,rgba(217,105,90,.28),transparent 60%),var(--bg) fixed;color:var(--ink);font:16px/1.45 'Public Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.topbar{background:var(--deep);border-bottom:1px solid rgba(242,239,230,.08)}
+.topbar div{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.marca{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 20px/1 Fraunces,Georgia,serif}
+.marca i{width:36px;height:36px;border-radius:10px;background:#17233F;display:grid;place-items:center;font:700 20px/1 Fraunces,Georgia,serif;color:#E8B94A;font-style:normal}
+.volver{color:var(--soft);text-decoration:none;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+main{max-width:760px;margin:0 auto;padding:16px 16px 32px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font:700 clamp(30px,8vw,44px)/1.05 Fraunces,Georgia,serif}
+h1 span{display:block;font:400 .4em/1.3 'Public Sans',sans-serif;color:var(--soft);margin-top:4px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--panel);font-size:20px;display:grid;place-items:center;flex:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:16px;padding:5px}
+.tabs button{min-height:48px;border-radius:12px;font-weight:700;font-size:16px;color:var(--soft)}
+.tabs button.on{background:var(--o);color:var(--deep)}
+.card{background:var(--panel);border-radius:18px;padding:16px}
+.card h2{margin:0 0 10px;font:700 20px/1.2 Fraunces,Georgia,serif}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;background:var(--deep);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.chip.on{background:var(--ok);color:var(--deep)}
+.chip .x{opacity:.7;font-weight:800}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input,.tin{flex:1;min-height:46px;border-radius:12px;border:2px solid transparent;background:var(--deep);color:var(--ink);font:600 16px 'Public Sans',sans-serif;padding:0 12px}
+.btn{min-height:50px;padding:0 20px;border-radius:14px;background:var(--o);color:var(--deep);font-weight:800;font-size:17px}
+.btn.alt{background:var(--deep);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.big{width:100%;min-height:60px;font-size:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px}
+.sw input{width:22px;height:22px;accent-color:var(--o)}
+/* letra */
+.letra{display:grid;place-items:center;width:min(220px,52vw);aspect-ratio:1;margin:0 auto;border-radius:28px;background:var(--ink);color:var(--deep);font:700 clamp(96px,30vw,170px)/1 Fraunces,Georgia,serif;box-shadow:0 14px 30px rgba(0,0,0,.3);transition:transform .2s}
+.letra.gira{animation:sacude .12s infinite alternate}
+.letra.pum{animation:pum .45s}
+@keyframes sacude{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes pum{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+.usadas{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:12px}
+.usadas b{width:28px;height:28px;border-radius:8px;background:var(--deep);display:grid;place-items:center;font-size:14px;color:var(--soft)}
+.reloj{font:700 clamp(54px,16vw,96px)/1 Fraunces,Georgia,serif;text-align:center;font-variant-numeric:tabular-nums}
+.reloj.poco{color:var(--x);animation:late .5s infinite alternate}
+@keyframes late{to{opacity:.45}}
+.basta{width:100%;min-height:84px;border-radius:20px;background:var(--x);color:#fff;font:800 clamp(28px,7vw,40px)/1 'Public Sans',sans-serif;letter-spacing:.04em;box-shadow:0 8px 0 #B5503F}
+.basta:active{transform:translateY(4px);box-shadow:0 4px 0 #B5503F}
+.flash{position:fixed;inset:0;display:grid;place-items:center;background:rgba(217,105,90,.94);z-index:30;font:800 clamp(64px,20vw,160px)/1 'Public Sans',sans-serif;color:#fff;letter-spacing:.04em;animation:fl .9s forwards;pointer-events:none}
+@keyframes fl{0%{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1.05)}75%{opacity:1}100%{opacity:0}}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cats div{background:var(--deep);border-radius:12px;padding:12px;font-weight:700;font-size:clamp(16px,3.4vw,22px);text-align:center}
+.cats div::first-letter{color:var(--o)}
+/* equipos */
+.eq{display:flex;flex-direction:column;gap:8px}
+.eqi{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 8px;background:var(--deep);border-radius:14px;padding:8px 10px}
+.eqi .bs{grid-column:1/-1;display:flex;gap:6px}.eqi .bs button{flex:1}
+.eqi input{width:100%;background:transparent;border:0;color:var(--ink);font:700 17px 'Public Sans',sans-serif;min-height:40px}
+.eqi .pt{font:700 28px/1 Fraunces,Georgia,serif;min-width:58px;text-align:right;color:var(--o)}
+.eqi button{min-width:46px;min-height:40px;border-radius:10px;background:var(--panel);font-weight:800;font-size:14px}
+.eqi button.del{background:transparent;color:var(--soft);min-width:34px}
+/* compu */
+.planilla{display:flex;flex-direction:column;gap:8px}
+.campo{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center}
+.campo label{font-weight:700;font-size:15px}
+.campo input{min-height:48px;border-radius:12px;border:2px solid transparent;background:var(--deep);color:var(--ink);font:600 17px 'Public Sans',sans-serif;padding:0 12px}
+.campo input.mal{border-color:var(--x)}
+.estado{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--deep);border-radius:14px;padding:10px 14px;font-weight:600}
+.estado .mini{font:700 40px/1 Fraunces,Georgia,serif;background:var(--ink);color:var(--deep);border-radius:12px;width:58px;height:58px;display:grid;place-items:center;flex:none}
+.barra{height:8px;border-radius:5px;background:var(--panel);overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;width:0;background:var(--x);transition:width .4s}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;text-align:left;border-bottom:1px solid rgba(242,239,230,.1);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+td.p{text-align:right;font-weight:800;white-space:nowrap}
+td small{display:block;color:var(--soft);font-size:12px}
+.nop{text-decoration:line-through;opacity:.5}
+.anular{background:none;color:var(--soft);font-size:12px;text-decoration:underline;padding:4px 0;min-height:30px}
+.marcador{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.marcador div{background:var(--deep);border-radius:14px;padding:10px 12px}
+.marcador b{display:block;font:700 34px/1.1 Fraunces,Georgia,serif}
+.marcador .v b{color:var(--o)}.marcador .c b{color:var(--x)}
+.marcador small{color:var(--soft);font-weight:600}
+.nota{color:var(--soft);font-size:14px;margin:8px 0 0}
+.promo{background:var(--deep);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.promo p{margin:0;flex:1;font-size:14px;color:var(--soft)}.promo b{color:var(--ink)}
+.promo a{background:var(--o);color:var(--deep);font-weight:800;text-decoration:none;border-radius:12px;padding:10px 14px;white-space:nowrap}
+.full main{max-width:1100px}
+@media (max-width:420px){.campo{grid-template-columns:1fr}.campo label{font-size:13px;color:var(--soft)}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div><a class="marca" href="/"><i>D</i>Docentes360</a><a class="volver" href="/#juegos">← Más juegos</a></div></nav>
+<main>
+<header>
+<h1>Tutti Frutti<span>Letra, categorías y… ¡BASTA!</span></h1>
+<div class="row"><button class="ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button class="ico" id="snd" aria-label="Sonido">🔊</button></div>
+</header>
+<div class="tabs" role="tablist"><button id="tClase" class="on" role="tab">🏫 Modo clase</button><button id="tCompu" role="tab">🤖 Vs la compu</button></div>
+
+<!-- ============ MODO CLASE ============ -->
+<section id="clase">
+<div class="card" id="cConf">
+<h2>Prepará la ronda</h2>
+<p class="lbl">Categorías</p>
+<div class="chips" id="packs"></div>
+<div class="chips" id="catList" style="margin-top:10px"></div>
+<div class="add"><input id="catNew" maxlength="28" placeholder="Agregar categoría (ej: verbo)"><button class="btn alt" id="catAdd">+ Sumar</button></div>
+<p class="lbl" style="margin-top:16px">Tiempo</p>
+<div class="chips" id="tiempos"></div>
+<label class="sw" style="margin-top:8px"><input type="checkbox" id="dificiles"> Incluir letras difíciles (K, Ñ, Q, W, X, Y, Z)</label>
+</div>
+
+<div class="card" style="margin-top:14px;text-align:center">
+<div class="letra" id="letraC">?</div>
+<div class="usadas" id="usadasC"></div>
+<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="sortearC">🎲 Sortear letra</button><button class="btn alt" id="reiniciarC">↺ Letras de nuevo</button></div>
+</div>
+
+<div class="card" style="margin-top:14px" id="cJuego" hidden>
+<div class="reloj" id="relojC">1:00</div>
+<div class="cats" id="catsC" style="margin:14px 0"></div>
+<button class="basta" id="bastaC">¡BASTA!</button>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2>Puntos por equipo</h2>
+<p class="nota" style="margin:0 0 10px">Única = 10 · Repetida = 5 · Solo uno la tiene = 20</p>
+<div class="eq" id="equipos"></div>
+<div class="row" style="margin-top:10px"><button class="btn alt" id="eqAdd">+ Equipo</button><button class="btn alt" id="eqCero">Poner en 0</button></div>
+</div>
+</section>
+
+<!-- ============ VS COMPU ============ -->
+<section id="compu" hidden>
+<div class="card" id="vInicio">
+<h2>Vos contra la compu</h2>
+<p style="margin:0 0 12px;color:var(--soft)">5 rondas. Sale una letra, completás las 6 categorías y tocás <b style="color:var(--ink)">¡BASTA!</b> antes que la compu. Ojo: la compu también escribe y puede cantar ¡BASTA! primero.</p>
+<p class="lbl">Dificultad</p>
+<div class="chips" id="difs"></div>
+<p class="nota">Puntos por categoría: distinta a la de la compu = 10 · igual = 5 · solo vos la tenés = 20.</p>
+<button class="btn big" id="vEmpezar" style="margin-top:14px">▶ Empezar</button>
+</div>
+
+<div id="vJuego" hidden>
+<div class="marcador"><div class="v"><small>Vos</small><b id="ptsV">0</b></div><div class="c"><small>La compu</small><b id="ptsC">0</b></div></div>
+<div class="estado" style="margin-top:10px"><div class="mini" id="letraV">?</div><div style="flex:1"><div id="rondaV">Ronda 1 de 5</div><div style="font-size:14px;color:var(--soft)" id="compuV">La compu está pensando…</div><div class="barra"><i id="barraV"></i></div></div><div class="reloj" style="font-size:34px" id="relojV">0:00</div></div>
+<div class="card planilla" id="planilla" style="margin-top:10px"></div>
+<button class="basta" id="bastaV" style="margin-top:12px">¡BASTA!</button>
+</div>
+
+<div class="card" id="vRes" hidden>
+<h2 id="resTit">Resultado de la ronda</h2>
+<table><thead><tr><th>Categoría</th><th>Vos</th><th>Compu</th><th style="text-align:right">Pts</th></tr></thead><tbody id="resBody"></tbody></table>
+<p class="nota" id="resNota"></p>
+<button class="btn big" id="vSig" style="margin-top:12px">Siguiente ronda →</button>
+</div>
+
+<div class="card" id="vFin" hidden style="text-align:center">
+<div style="font-size:64px" id="finEmo">🏆</div>
+<h2 id="finTit" style="font-size:28px">¡Ganaste!</h2>
+<p id="finTxt" style="color:var(--soft);margin:0 0 14px"></p>
+<div class="row" style="justify-content:center"><button class="btn" id="vOtra">↺ Jugar otra vez</button><button class="btn alt" id="vShare">📲 Compartir</button></div>
+</div>
+</section>
+
+<div class="promo"><p><b>¿Sos docente?</b> Docentes360 es tu agenda: asistencia, notas e informes. Vos registrás, Docentes360 te lo ordena.</p><a href="https://docentes360.com.ar/">Conocela</a></div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zñ ]/g,'').replace(/\s+/g,' ').trim();
+const ini=s=>{const n=s.trim().toLowerCase();if(n.startsWith('ñ'))return 'Ñ';return norm(n).charAt(0).toUpperCase()};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- sonido ---------- */
+let sound=store.get('tf-snd',true),ac=null;
+function tone(f,d=.12,t='sine',v=.15,del=0){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+del;o.start(s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.stop(s+d+.02)}catch{}}
+const sTick=()=>tone(900,.04,'square',.05),sLand=()=>{tone(660,.12);tone(990,.25,'sine',.15,.1)},sBasta=()=>{tone(220,.35,'sawtooth',.18);tone(165,.5,'sawtooth',.18,.15)},sWin=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.15,i*.12)),sBeep=()=>tone(1200,.08,'square',.06);
+function pintaSnd(){$('snd').textContent=sound?'🔊':'🔇'}
+$('snd').onclick=()=>{sound=!sound;store.set('tf-snd',sound);pintaSnd()};pintaSnd();
+$('fs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch{}};
+document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('full',!!document.fullscreenElement));
+
+function flash(txt){const d=document.createElement('div');d.className='flash';d.textContent=txt;document.body.appendChild(d);setTimeout(()=>d.remove(),950)}
+const FACILES='ABCDEFGHIJLMNOPRSTUV'.split(''),DIFICILES='KÑQWXYZ'.split('');
+function ruleta(el,letra,cb){el.classList.add('gira');let n=0;const pool=FACILES.concat(DIFICILES),tot=16;
+ (function paso(){if(n<tot){el.textContent=pick(pool);sTick();n++;setTimeout(paso,40+n*n*1.2)}else{el.classList.remove('gira');el.textContent=letra;el.classList.remove('pum');void el.offsetWidth;el.classList.add('pum');sLand();cb&&cb()}})()}
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+/* =============== MODO CLASE =============== */
+const PACKS={'Clásico':['Nombre','País','Animal','Fruta o verdura','Color','Cosa'],'Escolar':['Palabra en inglés','Deporte','Instrumento','Provincia','Verbo','Profesión'],'Mixto':['Nombre','Animal','Comida','Ciudad','Marca','Película o serie']};
+let cats=store.get('tf-cats',PACKS['Clásico'].slice()),tiempo=store.get('tf-t',90),dific=store.get('tf-dif',false),usadas=store.get('tf-us',[]),letraAct=null;
+let equipos=store.get('tf-eq',[{n:'Equipo 1',p:0},{n:'Equipo 2',p:0}]);
+const TIEMPOS=[[60,'1 min'],[90,'1:30'],[120,'2 min'],[180,'3 min'],[0,'Sin límite']];
+function pintaConf(){
+ $('packs').innerHTML=Object.keys(PACKS).map(k=>`<button class="chip" data-p="${k}">📦 ${k}</button>`).join('');
+ $('catList').innerHTML=cats.map((c,i)=>`<button class="chip on" data-i="${i}" aria-label="Quitar ${esc(c)}">${esc(c)} <span class="x">✕</span></button>`).join('')||'<span class="nota">Elegí un pack o agregá categorías.</span>';
+ $('tiempos').innerHTML=TIEMPOS.map(([s,t])=>`<button class="chip${s==tiempo?' on':''}" data-s="${s}">⏱ ${t}</button>`).join('');
+ $('dificiles').checked=dific;$('catsC').innerHTML=cats.map(c=>`<div>${esc(c)}</div>`).join('');
+ store.set('tf-cats',cats);store.set('tf-t',tiempo);store.set('tf-dif',dific)}
+$('packs').onclick=e=>{const b=e.target.closest('[data-p]');if(b){cats=PACKS[b.dataset.p].slice();pintaConf()}};
+$('catList').onclick=e=>{const b=e.target.closest('[data-i]');if(b){cats.splice(+b.dataset.i,1);pintaConf()}};
+function sumarCat(){const v=$('catNew').value.trim();if(v&&cats.length<12&&!cats.some(c=>norm(c)==norm(v))){cats.push(v.charAt(0).toUpperCase()+v.slice(1));$('catNew').value='';pintaConf()}}
+$('catAdd').onclick=sumarCat;$('catNew').onkeydown=e=>{if(e.key=='Enter')sumarCat()};
+$('tiempos').onclick=e=>{const b=e.target.closest('[data-s]');if(b){tiempo=+b.dataset.s;pintaConf()}};
+$('dificiles').onchange=e=>{dific=e.target.checked;pintaConf()};
+function pintaUsadas(){$('usadasC').innerHTML=usadas.map(l=>`<b>${l}</b>`).join('');store.set('tf-us',usadas)}
+let relojC=null,restC=0,corriendo=false;
+function pararC(){clearInterval(relojC);relojC=null;corriendo=false}
+$('sortearC').onclick=()=>{if(corriendo&&!confirmar())return;pararC();
+ let pool=FACILES.concat(dific?DIFICILES:[]).filter(l=>!usadas.includes(l));if(!pool.length){usadas=[];pool=FACILES.concat(dific?DIFICILES:[])}
+ const l=pick(pool);$('sortearC').disabled=true;$('cJuego').hidden=true;
+ ruleta($('letraC'),l,()=>{usadas.push(l);letraAct=l;pintaUsadas();$('sortearC').disabled=false;$('cJuego').hidden=false;$('bastaC').disabled=false;
+  restC=tiempo;$('relojC').classList.remove('poco');$('relojC').textContent=tiempo?fmt(restC):'¡A escribir!';corriendo=true;
+  if(tiempo)relojC=setInterval(()=>{restC--;$('relojC').textContent=fmt(Math.max(0,restC));if(restC<=10&&restC>0){$('relojC').classList.add('poco');sBeep()}if(restC<=0)basta('¡TIEMPO!')},1000);
+  $('cJuego').scrollIntoView({behavior:'smooth',block:'nearest'})})};
+function confirmar(){return true}
+function basta(txt){if(!corriendo)return;pararC();sBasta();flash(txt||'¡BASTA!');$('relojC').classList.remove('poco');$('relojC').textContent='¡BASTA!';$('bastaC').disabled=true}
+$('bastaC').onclick=()=>basta();
+$('reiniciarC').onclick=()=>{pararC();usadas=[];letraAct=null;$('letraC').textContent='?';$('cJuego').hidden=true;pintaUsadas()};
+function pintaEq(){$('equipos').innerHTML=equipos.map((q,i)=>`<div class="eqi"><input value="${esc(q.n)}" data-n="${i}" aria-label="Nombre del equipo"><span class="pt">${q.p}</span>${equipos.length>1?`<button class="del" data-d="${i}" aria-label="Quitar equipo">✕</button>`:'<span></span>'}<div class="bs"><button data-a="${i}" data-v="-5">−5</button><button data-a="${i}" data-v="5">+5</button><button data-a="${i}" data-v="10">+10</button><button data-a="${i}" data-v="20">+20</button></div></div>`).join('');store.set('tf-eq',equipos)}
+$('equipos').onclick=e=>{const a=e.target.closest('[data-a]'),d=e.target.closest('[data-d]');if(a){equipos[+a.dataset.a].p=Math.max(0,equipos[+a.dataset.a].p+ +a.dataset.v);tone(+a.dataset.v>0?880:330,.08);pintaEq()}else if(d){equipos.splice(+d.dataset.d,1);pintaEq()}};
+$('equipos').oninput=e=>{const n=e.target.dataset.n;if(n!=null){equipos[+n].n=e.target.value;store.set('tf-eq',equipos)}};
+$('eqAdd').onclick=()=>{if(equipos.length<8){equipos.push({n:'Equipo '+(equipos.length+1),p:0});pintaEq()}};
+$('eqCero').onclick=()=>{equipos.forEach(q=>q.p=0);pintaEq()};
+pintaConf();pintaUsadas();pintaEq();
+
+/* =============== VS LA COMPU =============== */
+const DIC={
+'Nombre':'Ana,Agustín,Alejandro,Andrea,Antonella,Abril,Belén,Bruno,Benjamín,Bautista,Brenda,Camila,Carlos,Carla,Catalina,Clara,Daniel,Diego,Daniela,Dante,Delfina,Emma,Esteban,Elena,Emilia,Ezequiel,Facundo,Florencia,Federico,Franco,Fernanda,Gabriel,Gonzalo,Guadalupe,Gimena,Gastón,Hugo,Héctor,Horacio,Hernán,Helena,Ignacio,Isabel,Iván,Ivana,Inés,Juan,Julieta,Joaquín,Javier,Josefina,Jazmín,Karen,Kevin,Karina,Lucas,Lucía,Laura,Lautaro,Luna,Lorena,Martín,María,Mateo,Micaela,Milagros,Marcos,Nicolás,Natalia,Noelia,Nahuel,Nora,Olivia,Oscar,Omar,Octavio,Pablo,Paula,Pedro,Patricia,Pilar,Quimey,Ramiro,Rocío,Rodrigo,Romina,Rosa,Santiago,Sofía,Sebastián,Sol,Silvia,Tomás,Tamara,Thiago,Teresa,Ulises,Uriel,Úrsula,Valentina,Valentín,Victoria,Valeria,Walter,Wanda,Ximena,Yamila,Yanina,Zoe,Zulema',
+'País':'Afganistán,Albania,Alemania,Andorra,Angola,Arabia Saudita,Argelia,Argentina,Armenia,Australia,Austria,Bahamas,Bangladés,Bélgica,Belice,Bolivia,Brasil,Bulgaria,Bután,Cabo Verde,Camboya,Camerún,Canadá,Catar,Chad,Chile,China,Chipre,Colombia,Corea del Sur,Costa Rica,Croacia,Cuba,Dinamarca,Dominica,Ecuador,Egipto,El Salvador,Emiratos Árabes Unidos,Eritrea,Eslovaquia,Eslovenia,España,Estados Unidos,Estonia,Etiopía,Escocia,Filipinas,Finlandia,Fiyi,Francia,Gabón,Gambia,Georgia,Ghana,Grecia,Guatemala,Guinea,Guyana,Gales,Haití,Honduras,Hungría,Holanda,India,Indonesia,Irak,Irán,Irlanda,Islandia,Israel,Italia,Inglaterra,Jamaica,Japón,Jordania,Kazajistán,Kenia,Kuwait,Laos,Letonia,Líbano,Liberia,Libia,Lituania,Luxemburgo,Madagascar,Malasia,Malí,Malta,Marruecos,México,Mónaco,Mongolia,Mozambique,Namibia,Nepal,Nicaragua,Níger,Nigeria,Noruega,Nueva Zelanda,Omán,Países Bajos,Pakistán,Panamá,Paraguay,Perú,Polonia,Portugal,Puerto Rico,Qatar,Reino Unido,República Dominicana,Rumania,Rusia,Ruanda,Senegal,Serbia,Singapur,Siria,Somalia,Sudáfrica,Suecia,Suiza,Tailandia,Tanzania,Togo,Túnez,Turquía,Ucrania,Uganda,Uruguay,Uzbekistán,Venezuela,Vietnam,Yemen,Yibuti,Zambia,Zimbabue',
+'Animal':'Abeja,Águila,Ardilla,Avestruz,Araña,Ballena,Búho,Burro,Buey,Caballo,Cabra,Camello,Canguro,Cerdo,Ciervo,Cocodrilo,Conejo,Cóndor,Cebra,Delfín,Dinosaurio,Dromedario,Elefante,Erizo,Escorpión,Foca,Flamenco,Gallina,Gato,Gorila,Guanaco,Gusano,Halcón,Hámster,Hipopótamo,Hormiga,Hiena,Iguana,Impala,Jabalí,Jaguar,Jirafa,Koala,Kiwi,León,Leopardo,Lobo,Loro,Lagarto,Mono,Mosca,Murciélago,Mariposa,Mulita,Ñandú,Ñu,Nutria,Orca,Oso,Oveja,Ornitorrinco,Pato,Perro,Pingüino,Puma,Pez,Paloma,Quirquincho,Rana,Ratón,Rinoceronte,Rata,Sapo,Serpiente,Salamandra,Tigre,Tortuga,Toro,Tiburón,Tucán,Urraca,Urutaú,Vaca,Víbora,Vicuña,Yacaré,Yegua,Yak,Zorro,Zorrino,Wombat',
+'Fruta o verdura':'Ananá,Arándano,Ajo,Acelga,Apio,Aceituna,Banana,Batata,Berenjena,Brócoli,Cereza,Ciruela,Coco,Calabaza,Cebolla,Choclo,Durazno,Dátil,Damasco,Espinaca,Endivia,Frutilla,Frambuesa,Granada,Guayaba,Haba,Higo,Kiwi,Kale,Lima,Limón,Lechuga,Mandarina,Manzana,Mango,Melón,Mora,Naranja,Nabo,Níspero,Nectarina,Oliva,Pera,Papa,Pepino,Pimiento,Palta,Pomelo,Puerro,Quinoto,Rabanito,Remolacha,Repollo,Rúcula,Sandía,Tomate,Toronja,Uva,Verdeo,Zanahoria,Zapallo,Zapallito,Yuca',
+'Color':'Amarillo,Azul,Anaranjado,Añil,Blanco,Beige,Bordó,Celeste,Café,Coral,Crema,Carmesí,Dorado,Esmeralda,Fucsia,Gris,Granate,Habano,Índigo,Jade,Lila,Lavanda,Marrón,Magenta,Morado,Mostaza,Naranja,Negro,Ocre,Oro,Plateado,Púrpura,Rojo,Rosa,Rosado,Salmón,Sepia,Turquesa,Terracota,Verde,Violeta,Vino,Caqui,Zafiro',
+'Cosa':'Anillo,Auto,Avión,Almohada,Balde,Banco,Barco,Bicicleta,Botella,Cama,Casa,Celular,Cuaderno,Cuchara,Dado,Dedal,Escoba,Escalera,Espejo,Foco,Flauta,Globo,Guitarra,Heladera,Hilo,Hoja,Imán,Impresora,Jarra,Juguete,Jabón,Kayak,Lápiz,Libro,Llave,Mesa,Mochila,Martillo,Naipe,Nave,Ojota,Olla,Pelota,Puerta,Pizarrón,Radio,Regla,Reloj,Silla,Sartén,Sombrero,Taza,Tijera,Teléfono,Televisor,Urna,Uniforme,Vaso,Ventana,Valija,Xilofón,Yoyó,Yunque,Zapato,Zapatilla'};
+const VCATS=Object.keys(DIC),BANCO={};
+for(const c of VCATS){BANCO[c]={};for(const w of DIC[c].split(',')){const l=ini(w);(BANCO[c][l]=BANCO[c][l]||[]).push(w)}}
+const conoce=(c,w)=>DIC[c].split(',').some(x=>norm(x)==norm(w));
+const DIFS={'Fácil':{sabe:.55,basta:[75,95]},'Normal':{sabe:.78,basta:[52,70]},'Difícil':{sabe:.95,basta:[36,50]}};
+let dif=store.get('tf-vdif','Normal'),V=null;
+function pintaDifs(){$('difs').innerHTML=Object.keys(DIFS).map(k=>`<button class="chip${k==dif?' on':''}" data-d="${k}">${k=='Fácil'?'🙂':k=='Normal'?'😏':'😈'} ${k}</button>`).join('')}
+$('difs').onclick=e=>{const b=e.target.closest('[data-d]');if(b){dif=b.dataset.d;store.set('tf-vdif',dif);pintaDifs()}};pintaDifs();
+function ver(id){['vInicio','vJuego','vRes','vFin'].forEach(x=>$(x).hidden=x!=id)}
+function nuevaPartida(){V={ronda:0,pv:0,pc:0,us:[]};$('ptsV').textContent=0;$('ptsC').textContent=0;nuevaRonda()}
+let timerV=null;
+function nuevaRonda(){V.ronda++;const pool=FACILES.filter(l=>!V.us.includes(l)&&VCATS.filter(c=>BANCO[c][l]).length>=4);const l=pick(pool);V.us.push(l);V.l=l;V.basta=false;
+ const D=DIFS[dif];V.fin=D.basta[0]+Math.random()*(D.basta[1]-D.basta[0]);V.t=0;
+ V.compu=VCATS.map(c=>{const ops=BANCO[c][l]||[];const sabe=ops.length&&Math.random()<D.sabe;return{w:sabe?pick(ops):'',at:sabe?V.fin*(.25+Math.random()*.7):1e9}});
+ $('rondaV').textContent=`Ronda ${V.ronda} de 5`;$('relojV').textContent='0:00';$('barraV').style.width='0%';$('compuV').textContent='La compu está pensando…';
+ $('planilla').innerHTML=VCATS.map((c,i)=>`<div class="campo"><label for="in${i}">${c}</label><input id="in${i}" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="30"></div>`).join('');
+ ver('vJuego');$('bastaV').disabled=true;$('letraV').textContent='?';
+ ruleta($('letraV'),l,()=>{$('bastaV').disabled=false;$('in0').focus({preventScroll:true});clearInterval(timerV);
+  timerV=setInterval(()=>{V.t+=.25;$('relojV').textContent=fmt(V.t);const hechas=V.compu.filter(x=>x.at<=V.t).length;$('compuV').textContent=hechas?`La compu ya completó ${hechas} de 6`:'La compu está pensando…';$('barraV').style.width=Math.min(100,V.t/V.fin*100)+'%';
+   if(V.t>=V.fin)terminarRonda('compu')},250)})}
+$('planilla').addEventListener('input',e=>{const i=e.target;if(i.tagName!='INPUT')return;const v=i.value.trim();i.classList.toggle('mal',!!v&&ini(v)!=V.l)});
+$('planilla').addEventListener('keydown',e=>{if(e.key=='Enter'){const n=+e.target.id.slice(2)+1;const s=$('in'+n);if(s)s.focus();else $('bastaV').focus()}});
+$('bastaV').onclick=()=>terminarRonda('vos');
+function terminarRonda(quien){if(V.basta)return;V.basta=true;clearInterval(timerV);sBasta();flash(quien=='vos'?'¡BASTA!':'🤖 ¡BASTA!');
+ V.res=VCATS.map((c,i)=>{const mv=$('in'+i).value.trim(),cx=V.compu[i];const mc=cx.at<=V.t?cx.w:'';const okv=!!mv&&ini(mv)==V.l&&norm(mv).length>1;return{c,mv,mc,okv,okc:!!mc,known:okv&&conoce(c,mv),anul:false}});
+ setTimeout(()=>mostrarRes(quien),700)}
+function puntos(r){const v=r.okv&&!r.anul,c=r.okc;if(v&&c)return norm(r.mv)==norm(r.mc)?[5,5]:[10,10];if(v)return[20,0];if(c)return[0,20];return[0,0]}
+function mostrarRes(quien){V.ultimo=quien;let tv=0,tc=0;
+ $('resBody').innerHTML=V.res.map((r,i)=>{const[a,b]=puntos(r);tv+=a;tc+=b;
+  const vs=!r.mv?'<span style="color:var(--soft)">—</span>':!r.okv?`<span class="nop">${esc(r.mv)}</span><small>no empieza con ${V.l}</small>`:r.anul?`<span class="nop">${esc(r.mv)}</span><small>anulada</small>`:`${esc(r.mv)} ${r.known?'✅':'🤔'}${r.known?'':`<small>no la conozco… ¡te la creo! <button class="anular" data-i="${i}">anular</button></small>`}`;
+  return`<tr><td><b>${r.c}</b></td><td>${vs}</td><td>${r.mc?esc(r.mc):'<span style="color:var(--soft)">—</span>'}</td><td class="p">${a} · ${b}</td></tr>`}).join('');
+ V.rv=tv;V.rc=tc;$('ptsV').textContent=V.pv+tv;$('ptsC').textContent=V.pc+tc;
+ $('resTit').textContent=`Ronda ${V.ronda} · letra ${V.l}`;
+ $('resNota').innerHTML=`${quien=='vos'?'Cantaste ¡BASTA! vos':'La compu cantó ¡BASTA!'} a los ${fmt(V.t)}. Esta ronda: <b style="color:var(--o)">vos ${tv}</b> · <b style="color:var(--x)">compu ${tc}</b>.`;
+ $('vSig').textContent=V.ronda>=5?'Ver resultado final 🏁':'Siguiente ronda →';ver('vRes');$('vRes').scrollIntoView({behavior:'smooth',block:'start'})}
+$('resBody').onclick=e=>{const b=e.target.closest('.anular');if(b){V.res[+b.dataset.i].anul=true;mostrarRes(V.ultimo||'vos')}};
+$('vSig').onclick=()=>{V.pv+=V.rv;V.pc+=V.rc;if(V.ronda>=5)final();else nuevaRonda()};
+function final(){const w=V.pv>V.pc,e=V.pv==V.pc;$('finEmo').textContent=w?'🏆':e?'🤝':'🤖';$('finTit').textContent=w?'¡Le ganaste a la compu!':e?'¡Empate!':'Ganó la compu';
+ $('finTxt').textContent=`Vos ${V.pv} · Compu ${V.pc} (nivel ${dif}).`;ver('vFin');if(w)sWin();else tone(330,.3)}
+$('vEmpezar').onclick=nuevaPartida;$('vOtra').onclick=()=>ver('vInicio');
+$('vShare').onclick=()=>{const t=`Jugué al Tutti Frutti contra la compu (nivel ${dif}) y saqué ${V.pv} puntos 🍓 ¿Me ganás? https://docentes360.com.ar/tutifruti`;
+ if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+
+/* ---------- pestañas ---------- */
+function tab(m){$('clase').hidden=m!='clase';$('compu').hidden=m!='compu';$('tClase').classList.toggle('on',m=='clase');$('tCompu').classList.toggle('on',m=='compu');store.set('tf-tab',m);
+ if(m=='clase'&&V&&!V.basta&&!$('vJuego').hidden){} }
+$('tClase').onclick=()=>tab('clase');$('tCompu').onclick=()=>tab('compu');
+tab(new URLSearchParams(location.search).get('modo')=='compu'?'compu':store.get('tf-tab','clase'));
+</script>
+</body>
+</html>

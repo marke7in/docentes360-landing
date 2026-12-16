@@ -13,6 +13,18 @@
       "destination": "/tateti.html"
     },
     {
+      "source": "/tutifruti",
+      "destination": "/tutifruti.html"
+    },
+    {
+      "source": "/globos",
+      "destination": "/globos.html"
+    },
+    {
+      "source": "/oca",
+      "destination": "/oca.html"
+    },
+    {
       "source": "/encuesta",
       "destination": "/encuesta.html"
     }

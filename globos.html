@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Globos: adiviná la palabra antes de que se revienten todos los globos. Modo clase con tus propias palabras y equipos, o jugá contra la compu. Gratis, de Docentes360.">
+<meta property="og:title" content="Globos · Adiviná la palabra · Docentes360">
+<meta property="og:description" content="Cada error revienta un globo. ¿Llegás a la palabra antes de que la canasta toque el piso? ¡Gratis!">
+<meta property="og:image" content="https://docentes360.com.ar/recursos/globos-og.png">
+<meta property="og:url" content="https://docentes360.com.ar/globos">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317233F'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23E8B94A'%3ED%3C/text%3E%3C/svg%3E">
+<title>Globos · Adiviná la palabra · Juegos Docentes360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2B4339;--deep:#1F332B;--panel:#365447;--ink:#F2EFE6;--soft:#BFCFC5;--x:#F07A63;--o:#E8B94A;--ok:#7FB89A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 70% at 15% 0%,rgba(255,255,255,.08),transparent 55%),radial-gradient(90% 60% at 100% 100%,rgba(217,105,90,.28),transparent 60%),var(--bg) fixed;color:var(--ink);font:16px/1.45 'Public Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.topbar{background:var(--deep);border-bottom:1px solid rgba(242,239,230,.08)}
+.topbar div{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.marca{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 20px/1 Fraunces,Georgia,serif}
+.marca i{width:36px;height:36px;border-radius:10px;background:#17233F;display:grid;place-items:center;font:700 20px/1 Fraunces,Georgia,serif;color:#E8B94A;font-style:normal}
+.volver{color:var(--soft);text-decoration:none;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+main{max-width:760px;margin:0 auto;padding:16px 16px 32px;display:flex;flex-direction:column;gap:14px}
+.full main{max-width:1100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font:700 clamp(30px,8vw,44px)/1.05 Fraunces,Georgia,serif}
+h1 span{display:block;font:400 .4em/1.3 'Public Sans',sans-serif;color:var(--soft);margin-top:4px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--panel);font-size:20px;display:grid;place-items:center;flex:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:16px;padding:5px}
+.tabs button{min-height:48px;border-radius:12px;font-weight:700;font-size:16px;color:var(--soft)}
+.tabs button.on{background:var(--o);color:var(--deep)}
+.card{background:var(--panel);border-radius:18px;padding:16px}
+.card h2{margin:0 0 10px;font:700 20px/1.2 Fraunces,Georgia,serif}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:14px 0 8px}
+.lbl:first-of-type{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;background:var(--deep);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--ok);color:var(--deep)}
+.btn{min-height:50px;padding:0 20px;border-radius:14px;background:var(--o);color:var(--deep);font-weight:800;font-size:17px}
+.btn.alt{background:var(--deep);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.big{width:100%;min-height:58px;font-size:19px}
+textarea{width:100%;min-height:130px;border-radius:12px;border:2px solid transparent;background:var(--deep);color:var(--ink);font:600 16px/1.5 'Public Sans',sans-serif;padding:10px 12px;resize:vertical}
+.nota{color:var(--soft);font-size:14px;margin:8px 0 0}
+.oculto{-webkit-text-security:disc;color:transparent;text-shadow:0 0 8px rgba(242,239,230,.6)}
+/* escena */
+.escena{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(#9FD3E8,#D9EEF3 70%,#E9F3E6);aspect-ratio:36/30;max-height:52vh;margin:0 auto;width:100%}
+.escena svg{width:100%;height:100%;display:block}
+#grupo{transition:transform 1s cubic-bezier(.4,1.4,.6,1)}
+#grupo.bajar{transition:transform 2.6s cubic-bezier(.3,.1,.4,1)}
+#grupo.subir{transition:transform 3s cubic-bezier(.5,0,.8,.4)}
+.glob{transform-box:fill-box;transform-origin:center;animation:flota 3s ease-in-out infinite alternate}
+.glob:nth-child(2n){animation-duration:3.6s}.glob:nth-child(3n){animation-duration:2.7s}
+@keyframes flota{to{transform:translateY(-5px) rotate(2deg)}}
+.glob.pop{animation:pop .3s forwards}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1.5);opacity:0}}
+.hilo{transition:opacity .2s}.hilo.off{opacity:0}
+.nube{animation:nube 40s linear infinite}
+@keyframes nube{from{transform:translateX(-80px)}to{transform:translateX(420px)}}
+.burbuja{position:absolute;left:50%;transform:translateX(-50%);top:8px;background:#fff;color:#1F332B;font-weight:800;border-radius:14px;padding:6px 12px;font-size:15px;box-shadow:0 4px 10px rgba(0,0,0,.15);white-space:nowrap}
+/* palabra */
+.palabra{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:6px 0}
+.pal{display:flex;gap:5px}
+.pal b{width:clamp(26px,7.4vw,46px);height:clamp(38px,10vw,60px);border-bottom:4px solid var(--soft);display:grid;place-items:end center;font:700 clamp(24px,6.6vw,42px)/1.2 Fraunces,Georgia,serif;text-transform:uppercase}
+.pal b.ve{animation:ap .35s}.pal b.falta{color:var(--x)}
+@keyframes ap{from{transform:translateY(-10px);opacity:0}}
+.pista{text-align:center;color:var(--soft);font-weight:600}
+.pista b{color:var(--o)}
+.teclado{display:flex;flex-direction:column;gap:6px;user-select:none}
+.teclado div{display:flex;gap:5px;justify-content:center}
+.teclado button{flex:1;max-width:52px;min-height:50px;border-radius:10px;background:var(--ink);color:var(--deep);font:800 18px 'Public Sans',sans-serif}
+.teclado button.bien{background:var(--ok);color:var(--deep)}
+.teclado button.mal{background:var(--deep);color:#56706A}
+.teclado button:disabled{cursor:default}
+.estado{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{background:var(--deep);border-radius:20px;padding:6px 12px;font-weight:700;font-size:14px}
+.pill b{color:var(--o)}
+.eqs{display:flex;gap:8px;flex-wrap:wrap}
+.eqp{background:var(--deep);border-radius:14px;padding:8px 12px;font-weight:700;border:3px solid transparent;display:flex;gap:10px;align-items:center}
+.eqp.turno{border-color:var(--o)}
+.eqp span{font:700 24px/1 Fraunces,Georgia,serif;color:var(--o)}
+.fin{text-align:center}
+.fin h2{font-size:26px}
+.confe{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.confe i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:cae 2.4s linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
+.promo{background:var(--deep);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.promo p{margin:0;flex:1;font-size:14px;color:var(--soft)}.promo b{color:var(--ink)}
+.promo a{background:var(--o);color:var(--deep);font-weight:800;text-decoration:none;border-radius:12px;padding:10px 14px;white-space:nowrap}
+.eqi{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.eqi input{flex:1;min-height:44px;border-radius:12px;border:0;background:var(--deep);color:var(--ink);font:700 16px 'Public Sans',sans-serif;padding:0 12px}
+.eqi button{min-width:44px;min-height:44px;border-radius:12px;background:var(--deep);color:var(--soft)}
+@media (min-width:900px){.full #juego{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}.full .escena{max-height:70vh}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div><a class="marca" href="/"><i>D</i>Docentes360</a><a class="volver" href="/#juegos">← Más juegos</a></div></nav>
+<main>
+<header>
+<h1>Globos<span>Adiviná la palabra antes de que la canasta toque el piso</span></h1>
+<div class="row"><button class="ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button class="ico" id="snd" aria-label="Sonido">🔊</button></div>
+</header>
+<div class="tabs" role="tablist"><button id="tClase" class="on">🏫 Modo clase</button><button id="tCompu">🤖 Vs la compu</button></div>
+
+<!-- configuración modo clase -->
+<section class="card" id="confClase">
+<h2>Tus palabras</h2>
+<p class="lbl">Escribí una por renglón (podés sumar una pista después de un guion)</p>
+<textarea id="misPal" placeholder="pizarrón - está en el aula&#10;fotosíntesis - la hacen las plantas&#10;butterfly - en inglés"></textarea>
+<div class="row" style="margin-top:8px"><button class="chip" id="verPal">👁 Mostrar / ocultar</button><span class="nota" id="cuentaPal" style="margin:0"></span></div>
+<p class="lbl">…o usá una categoría lista</p>
+<div class="chips" id="catsClase"></div>
+<p class="lbl">Equipos (se turnan en cada palabra)</p>
+<div id="eqList"></div>
+<div class="row"><button class="btn alt" id="eqAdd">+ Equipo</button></div>
+<p class="lbl">Globos</p>
+<div class="chips" id="globosClase"></div>
+<button class="btn big" id="empClase" style="margin-top:16px">🎈 Empezar</button>
+</section>
+
+<!-- configuración vs compu -->
+<section class="card" id="confCompu" hidden>
+<h2>Vos contra la compu</h2>
+<p style="margin:0 0 4px;color:var(--soft)">La compu elige una palabra secreta. Cada letra que no está <b style="color:var(--ink)">revienta un globo</b>. ¿Cuántas palabras seguidas salvás?</p>
+<p class="lbl" style="margin-top:14px">Categoría</p>
+<div class="chips" id="catsCompu"></div>
+<p class="lbl">Dificultad</p>
+<div class="chips" id="difs"></div>
+<p class="nota" id="mejor"></p>
+<button class="btn big" id="empCompu" style="margin-top:14px">🎈 Empezar</button>
+</section>
+
+<!-- juego -->
+<section id="juego" hidden>
+<div>
+<div class="estado" style="margin-bottom:10px"><div class="eqs" id="eqsJuego"></div><span class="pill" id="info"></span></div>
+<div class="escena" id="escena">
+<svg viewBox="0 0 360 300" aria-hidden="true">
+ <g class="nube" opacity=".9"><ellipse cx="40" cy="40" rx="26" ry="11" fill="#fff"/><ellipse cx="58" cy="34" rx="18" ry="12" fill="#fff"/></g>
+ <g class="nube" style="animation-delay:-22s" opacity=".75"><ellipse cx="20" cy="88" rx="22" ry="9" fill="#fff"/><ellipse cx="34" cy="82" rx="14" ry="10" fill="#fff"/></g>
+ <rect x="0" y="272" width="360" height="28" fill="#8DBF6E"/><rect x="0" y="272" width="360" height="5" fill="#76AA5B"/>
+ <g fill="#6E9A4E"><path d="M30 272l4-9 4 9zM300 272l4-8 4 8zM250 272l3-7 3 7zM90 272l3-7 3 7z"/></g>
+ <g id="grupo"><g id="hilos"></g><g id="globs"></g>
+  <g id="canasta"><text x="180" y="150" text-anchor="middle" font-size="24" id="pasajero">🧸</text><path d="M160 150h40l-5 24h-30z" fill="#C98B4F"/><path d="M160 150h40" stroke="#8A5A2E" stroke-width="4" stroke-linecap="round"/><path d="M163 159h34M165 167h30" stroke="#A9733F" stroke-width="2"/></g>
+ </g>
+</svg>
+<div class="burbuja" id="burbuja" hidden></div>
+</div>
+</div>
+<div>
+<div class="palabra" id="palabra"></div>
+<p class="pista" id="pista" hidden></p>
+<div class="teclado" id="teclado"></div>
+<div class="card fin" id="fin" hidden style="margin-top:12px">
+<h2 id="finTit"></h2><p id="finTxt" style="color:var(--soft);margin:0 0 12px"></p>
+<div class="row" style="justify-content:center"><button class="btn" id="sig">Siguiente palabra →</button><button class="btn alt" id="salir">Configurar</button><button class="btn alt" id="share" hidden>📲 Compartir</button></div>
+</div>
+</div>
+</section>
+
+<div class="promo"><p><b>¿Sos docente?</b> Docentes360 es tu agenda: asistencia, notas e informes. Vos registrás, Docentes360 te lo ordena.</p><a href="https://docentes360.com.ar/">Conocela</a></div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const base=c=>c.toLowerCase().replace(/ñ/g,'\u0001').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\u0001/g,'ñ');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* sonido */
+let sound=store.get('gl-snd',true),ac=null;
+function tone(f,d=.12,t='sine',v=.15,del=0,f2){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;const s=ac.currentTime+del;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch{}}
+const sBien=()=>{tone(660,.1,'triangle');tone(880,.15,'triangle',.15,.08)},sPop=()=>{tone(900,.08,'square',.12,0,120)},sGana=()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,'triangle',.14,i*.1)),sPierde=()=>tone(400,.9,'sine',.12,0,160);
+function pintaSnd(){$('snd').textContent=sound?'🔊':'🔇'}
+$('snd').onclick=()=>{sound=!sound;store.set('gl-snd',sound);pintaSnd()};pintaSnd();
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch{}};
+document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('full',!!document.fullscreenElement));
+
+/* palabras */
+const BANCO={
+'🐾 Animales':'gato,perro,león,jirafa,elefante,cocodrilo,mariposa,pingüino,tortuga,ballena,canguro,murciélago,hipopótamo,yacaré,carpincho,hornero,cóndor,ñandú,guanaco,delfín,caballo,conejo,ardilla,hormiga,abeja,búho,camello,gorila,tiburón,flamenco,rinoceronte,zorro,oveja,tucán,iguana,mono,pato,vaca,rana,loro',
+'🌎 Países':'argentina,brasil,chile,uruguay,paraguay,bolivia,perú,colombia,venezuela,ecuador,méxico,canadá,españa,francia,italia,alemania,portugal,inglaterra,japón,china,india,australia,egipto,marruecos,rusia,grecia,suecia,noruega,turquía,sudáfrica,irlanda,holanda,cuba,panamá,nicaragua,honduras,guatemala',
+'🍎 Frutas y verduras':'manzana,banana,naranja,mandarina,frutilla,sandía,melón,durazno,ciruela,cereza,ananá,kiwi,uva,pera,limón,pomelo,zanahoria,lechuga,tomate,zapallo,berenjena,pepino,cebolla,papa,batata,choclo,espinaca,brócoli,remolacha,palta,arándano,frambuesa',
+'🏫 La escuela':'pizarrón,cuaderno,mochila,recreo,maestra,tiza,lápiz,goma,regla,sacapuntas,cartuchera,guardapolvo,bandera,timbre,biblioteca,compás,escuadra,transportador,abecedario,calculadora,diccionario,carpeta,patio,director,boletín,evaluación,tarea,mapa,acto,escuela',
+'⚽ Deportes':'fútbol,básquet,vóley,tenis,hockey,rugby,natación,atletismo,ciclismo,handball,boxeo,judo,karate,esgrima,golf,paddle,béisbol,gimnasia,remo,surf,ajedrez,patinaje,esquí,polo',
+'🧰 Profesiones':'docente,médico,enfermera,bombero,policía,cocinero,carpintero,electricista,plomero,arquitecto,abogado,veterinario,panadero,periodista,músico,pintor,ingeniero,dentista,piloto,jardinero,astronauta,científico,mecánico,peluquero,agricultor'};
+const CATS=Object.keys(BANCO);
+const listaCat=c=>BANCO[c].split(',').map(p=>({p,h:c.split(' ').slice(1).join(' ')}));
+const DIFS={'Fácil':{g:6,f:p=>p.length<=6},'Normal':{g:6,f:p=>p.length>=5&&p.length<=9},'Difícil':{g:4,f:p=>p.length>=7}};
+
+/* ---- estado ---- */
+let modo=store.get('gl-modo','clase'),catClase=store.get('gl-catc',null),catCompu=store.get('gl-catv',CATS[0]),dif=store.get('gl-dif','Normal'),nGlob=store.get('gl-n',6);
+let equipos=store.get('gl-eq',['Equipo 1','Equipo 2']),verPal=false;
+let J=null;
+$('misPal').value=store.get('gl-pal','');
+function pintaConf(){
+ $('catsClase').innerHTML=CATS.map(c=>`<button class="chip${c==catClase?' on':''}" data-c="${c}">${c}</button>`).join('');
+ $('catsCompu').innerHTML=CATS.map(c=>`<button class="chip${c==catCompu?' on':''}" data-c="${c}">${c}</button>`).join('')+`<button class="chip${catCompu=='*'?' on':''}" data-c="*">🎲 Todas</button>`;
+ $('difs').innerHTML=Object.keys(DIFS).map(k=>`<button class="chip${k==dif?' on':''}" data-d="${k}">${k=='Fácil'?'🙂':k=='Normal'?'😏':'😈'} ${k} · ${DIFS[k].g} globos</button>`).join('');
+ $('globosClase').innerHTML=[4,5,6,7,8].map(n=>`<button class="chip${n==nGlob?' on':''}" data-n="${n}">🎈 ${n}</button>`).join('');
+ $('eqList').innerHTML=equipos.map((e,i)=>`<div class="eqi"><input value="${esc(e)}" data-i="${i}" aria-label="Nombre del equipo">${equipos.length>1?`<button data-q="${i}" aria-label="Quitar">✕</button>`:''}</div>`).join('');
+ const n=propias().length;$('cuentaPal').textContent=n?`${n} palabra${n>1?'s':''} cargada${n>1?'s':''}`:'';
+ $('misPal').classList.toggle('oculto',!verPal&&n>0&&document.activeElement!==$('misPal'));
+ const r=store.get('gl-rec',{});$('mejor').textContent=r[dif]?`🏅 Tu mejor racha en ${dif}: ${r[dif]} palabra${r[dif]>1?'s':''}`:'';
+ store.set('gl-catc',catClase);store.set('gl-catv',catCompu);store.set('gl-dif',dif);store.set('gl-n',nGlob);store.set('gl-eq',equipos)}
+function propias(){return $('misPal').value.split('\n').map(l=>{const[p,...h]=l.split(/\s+[-–—]\s+|\s*:\s+/);return{p:(p||'').trim(),h:h.join(' ').trim()}}).filter(x=>/[a-záéíóúüñ]/i.test(x.p)&&x.p.length<=24)}
+$('misPal').oninput=()=>{store.set('gl-pal',$('misPal').value);if($('misPal').value.trim())catClase=null;pintaConf()};
+$('misPal').onfocus=()=>$('misPal').classList.remove('oculto');$('misPal').onblur=()=>pintaConf();
+$('verPal').onclick=()=>{verPal=!verPal;pintaConf()};
+$('catsClase').onclick=e=>{const b=e.target.closest('[data-c]');if(b){catClase=catClase==b.dataset.c?null:b.dataset.c;pintaConf()}};
+$('catsCompu').onclick=e=>{const b=e.target.closest('[data-c]');if(b){catCompu=b.dataset.c;pintaConf()}};
+$('difs').onclick=e=>{const b=e.target.closest('[data-d]');if(b){dif=b.dataset.d;pintaConf()}};
+$('globosClase').onclick=e=>{const b=e.target.closest('[data-n]');if(b){nGlob=+b.dataset.n;pintaConf()}};
+$('eqList').oninput=e=>{const i=e.target.dataset.i;if(i!=null){equipos[+i]=e.target.value;store.set('gl-eq',equipos)}};
+$('eqList').onclick=e=>{const b=e.target.closest('[data-q]');if(b){equipos.splice(+b.dataset.q,1);pintaConf()}};
+$('eqAdd').onclick=()=>{if(equipos.length<6){equipos.push('Equipo '+(equipos.length+1));pintaConf()}};
+
+function tab(m){modo=m;store.set('gl-modo',m);$('tClase').classList.toggle('on',m=='clase');$('tCompu').classList.toggle('on',m=='compu');
+ $('juego').hidden=true;$('confClase').hidden=m!='clase';$('confCompu').hidden=m!='compu';pintaConf()}
+$('tClase').onclick=()=>tab('clase');$('tCompu').onclick=()=>tab('compu');
+
+/* ---- escena ---- */
+const COLS=['#F07A63','#E8B94A','#7FB89A','#6FA8DC','#C58BE0','#F29BC0','#FF9F43','#4ECDC4'];
+function posiciones(n){const out=[];for(let i=0;i<n;i++){const t=n==1?.5:i/(n-1);out.push({x:180+(t-.5)*Math.min(230,40*n),y:66-Math.sin(t*Math.PI)*34+(i%2?10:0)})}return out}
+function armarGlobos(n){const P=posiciones(n);
+ $('globs').innerHTML=P.map((p,i)=>`<g class="glob" id="gb${i}"><ellipse cx="${p.x}" cy="${p.y}" rx="21" ry="26" fill="${COLS[i%8]}"/><ellipse cx="${p.x-7}" cy="${p.y-9}" rx="5" ry="8" fill="#fff" opacity=".45"/><path d="M${p.x-4} ${p.y+28}l4-4 4 4z" fill="${COLS[i%8]}"/></g>`).join('');
+ $('hilos').innerHTML=P.map((p,i)=>`<path class="hilo" id="hl${i}" d="M${p.x} ${p.y+28} Q ${(p.x+180)/2} ${p.y+60} ${170+i*(20/Math.max(1,n-1))} 150" stroke="#5B6B66" stroke-width="1.3" fill="none"/>`).join('')}
+function altura(){const e=J.err,n=J.g;return e>=n?98:e*(80/n)}
+function moverGrupo(cls){const g=$('grupo');g.classList.remove('bajar','subir');if(cls)g.classList.add(cls);
+ g.style.transform=J.estado=='gana'?'translateY(-330px)':`translateY(${altura()}px)`}
+function burbuja(t,ms=1400){const b=$('burbuja');b.textContent=t;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>b.hidden=true,ms)}
+
+/* ---- juego ---- */
+const FILAS=['qwertyuiop','asdfghjklñ','zxcvbnm'];
+function armarTeclado(){$('teclado').innerHTML=FILAS.map(f=>`<div>${f.split('').map(l=>`<button data-l="${l}" aria-label="Letra ${l.toUpperCase()}">${l.toUpperCase()}</button>`).join('')}</div>`).join('')}
+$('teclado').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!b.disabled)probar(b.dataset.l)};
+document.addEventListener('keydown',e=>{if($('juego').hidden||!J||J.estado!='juega'||e.ctrlKey||e.metaKey||e.altKey)return;if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;const l=base(e.key);if(/^[a-zñ]$/.test(l)){e.preventDefault();probar(l)}});
+
+function empezar(){let lista;
+ if(modo=='clase'){const pr=propias();lista=pr.length?pr:catClase?listaCat(catClase):null;if(!lista){$('misPal').focus();$('cuentaPal').textContent='✏️ Escribí al menos una palabra o elegí una categoría';return}
+  equipos=equipos.map(e=>e.trim()||'Equipo').slice(0,6);J={modo,cola:shuffle(lista),g:nGlob,pts:equipos.map(()=>0),turno:-1,hechas:0,total:lista.length}}
+ else{const pool=(catCompu=='*'?CATS.flatMap(listaCat):listaCat(catCompu)).filter(x=>DIFS[dif].f(base(x.p)));J={modo,cola:shuffle(pool),g:DIFS[dif].g,racha:0,total:pool.length,hechas:0}}
+ $('confClase').hidden=$('confCompu').hidden=true;$('juego').hidden=false;armarTeclado();nueva()}
+$('empClase').onclick=empezar;$('empCompu').onclick=empezar;
+
+function nueva(){if(!J.cola.length){finJuego();return}
+ const w=J.cola.shift();J.w=w.p;J.h=w.h;J.usadas=new Set();J.err=0;J.estado='juega';J.hechas++;
+ if(J.modo=='clase')J.turno=(J.turno+1)%equipos.length;
+ armarGlobos(J.g);$('pasajero').textContent=pick(['🧸','🐱','🐶','🐰','🐻','🦊']);$('burbuja').hidden=true;
+ const g=$('grupo');g.classList.remove('bajar','subir');g.style.transition='none';g.style.transform='translateY(330px)';void g.getBoundingClientRect();g.style.transition='';moverGrupo();
+ armarTeclado();pintaPalabra();$('fin').hidden=true;$('teclado').hidden=false;
+ const ph=J.modo=='clase'?(J.h||''):J.h;$('pista').hidden=!ph;$('pista').innerHTML=ph?`Pista: <b>${esc(ph)}</b>`:'';
+ pintaEstado()}
+function letrasDe(w){return[...new Set(base(w).replace(/[^a-zñ]/g,'').split(''))]}
+function pintaPalabra(rev){$('palabra').innerHTML=J.w.split(' ').map(par=>`<div class="pal">${[...par].map(ch=>{const b=base(ch);if(!/[a-zñ]/.test(b))return`<b>${esc(ch)}</b>`;const ok=J.usadas.has(b);return`<b class="${ok&&J.ult==b?'ve':''}${!ok&&rev?' falta':''}">${ok||rev?esc(ch):''}</b>`}).join('')}</div>`).join('')}
+function pintaEstado(){
+ if(J.modo=='clase'){$('eqsJuego').innerHTML=equipos.map((e,i)=>`<div class="eqp${i==J.turno&&J.estado=='juega'?' turno':''}">${esc(e)} <span>${J.pts[i]}</span></div>`).join('');$('info').innerHTML=`Palabra <b>${J.hechas}</b> de ${J.total}`}
+ else{$('eqsJuego').innerHTML=`<div class="eqp">🔥 Racha <span>${J.racha}</span></div>`;$('info').innerHTML=`🎈 <b>${J.g-J.err}</b> de ${J.g}`}
+ if(J.modo=='clase'&&J.estado=='juega')$('info').innerHTML+=` · 🎈 <b>${J.g-J.err}</b>`}
+function probar(l){if(J.estado!='juega'||J.usadas.has(l))return;J.usadas.add(l);J.ult=l;const btn=document.querySelector(`[data-l="${l}"]`);btn.disabled=true;
+ if(letrasDe(J.w).includes(l)){btn.classList.add('bien');sBien();pintaPalabra();if(letrasDe(J.w).every(x=>J.usadas.has(x)))ganar()}
+ else{btn.classList.add('mal');const i=J.err;J.err++;const gb=$('gb'+i);if(gb){gb.classList.add('pop')}$('hl'+i)&&$('hl'+i).classList.add('off');sPop();
+  burbuja(J.err>=J.g?'¡Uy, aterrizamos!':pick(['¡Pop!','¡Uy!','¡Ojo!','¡Cuidado!','¡Pum!']));
+  if(J.err>=J.g){J.estado='pierde';moverGrupo('bajar');setTimeout(perder,1900)}else moverGrupo()}
+ pintaEstado()}
+function confeti(){const c=document.createElement('div');c.className='confe';for(let i=0;i<70;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=pick(COLS);s.style.animationDelay=Math.random()*.6+'s';s.style.animationDuration=1.8+Math.random()*1.4+'s';c.appendChild(s)}document.body.appendChild(c);setTimeout(()=>c.remove(),3500)}
+function ganar(){J.estado='gana';sGana();burbuja('¡Arriba! 🎉',2500);setTimeout(()=>moverGrupo('subir'),500);confeti();
+ const q=J.g-J.err;let tit,txt;
+ if(J.modo=='clase'){J.pts[J.turno]+=q;tit=`¡${esc(equipos[J.turno])} la salvó!`;txt=`Suma ${q} punto${q>1?'s':''}: uno por cada globo que quedó.`}
+ else{J.racha++;const r=store.get('gl-rec',{});if(J.racha>(r[dif]||0)){r[dif]=J.racha;store.set('gl-rec',r)}tit='¡Salvaste la canasta! 🎈';txt=`Racha: ${J.racha} palabra${J.racha>1?'s':''} seguidas.`}
+ mostrarFin(tit,txt)}
+function perder(){sPierde();pintaPalabra(true);let tit,txt;
+ if(J.modo=='clase'){tit='La canasta aterrizó';txt=`${esc(equipos[J.turno])} no suma esta vez. La palabra era «${esc(J.w)}».`}
+ else{const r=store.get('gl-rec',{});tit='La canasta aterrizó 🧺';txt=`La palabra era «${esc(J.w)}». Racha final: ${J.racha}${r[dif]?` · tu mejor: ${r[dif]}`:''}.`;J.racha=0}
+ mostrarFin(tit,txt)}
+function mostrarFin(tit,txt){$('teclado').hidden=true;$('finTit').innerHTML=tit;$('finTxt').innerHTML=txt;$('fin').hidden=false;
+ $('sig').textContent=J.cola.length?'Siguiente palabra →':J.modo=='clase'?'Ver resultado 🏁':'Jugar de nuevo ↺';$('share').hidden=J.modo!='compu';pintaEstado();
+ setTimeout(()=>$('fin').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
+function finJuego(){if(J.modo=='compu'){empezar();return}
+ const max=Math.max(...J.pts),gan=equipos.filter((e,i)=>J.pts[i]==max);
+ $('teclado').hidden=true;$('palabra').innerHTML='';$('pista').hidden=true;
+ $('finTit').innerHTML=max==0?'¡Fin del juego!':gan.length>1?'¡Empate! 🤝':`🏆 ¡Ganó ${esc(gan[0])}!`;
+ $('finTxt').innerHTML=equipos.map((e,i)=>`${esc(e)}: <b style="color:var(--o)">${J.pts[i]}</b>`).join(' · ');
+ $('sig').textContent='Jugar de nuevo ↺';$('fin').hidden=false;J.estado='fin';J.cola=[];J.reinicio=true;if(max>0){sGana();confeti()}pintaEstado()}
+$('sig').onclick=()=>{if(J.reinicio){empezar();return}if(!J.cola.length&&J.modo=='clase'){finJuego();return}nueva()};
+$('salir').onclick=()=>tab(modo);
+$('share').onclick=()=>{const t=`Jugué a Globos 🎈 y salvé ${J.racha||store.get('gl-rec',{})[dif]||0} palabras seguidas en nivel ${dif}. ¿Me ganás? https://docentes360.com.ar/globos`;
+ if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+tab(new URLSearchParams(location.search).get('modo')=='compu'?'compu':modo);
+</script>
+</body>
+</html>
