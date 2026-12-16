@@ -66,6 +66,10 @@ textarea{width:100%;min-height:120px;border-radius:12px;border:2px solid transpa
 .c3 .t{font:800 17px/1.15 'Public Sans',sans-serif;color:rgba(0,0,0,.65);flex:1}
 .c3.esp{box-shadow:0 8px 0 rgba(0,0,0,.2),inset 0 0 0 6px #fff}
 .c3.meta{background:conic-gradient(#FFD166,#FF6B6B,#C77DFF,#4CC9F0,#80ED99,#FFD166)!important}
+.c3.destino,.cel.destino{animation:destino .55s ease-in-out infinite alternate}
+@keyframes destino{from{box-shadow:0 0 0 4px #fff,0 0 18px 4px rgba(255,214,102,.8)}to{box-shadow:0 0 0 10px #FFD166,0 0 50px 16px rgba(255,214,102,.95)}}
+.c3.tada,.cel.tada{animation:tada .6s}
+@keyframes tada{30%{transform:scale(1.08)}60%{transform:scale(.97)}}
 .c3.brilla{box-shadow:0 0 0 8px #fff,0 0 40px 10px rgba(255,255,255,.9)}
 .toks{position:absolute;right:10px;bottom:24%;display:flex;gap:4px;transform-style:preserve-3d}
 .f3{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:36px;border:4px solid #fff;box-shadow:0 10px 12px rgba(0,0,0,.3);transform:rotateX(-58deg);transform-origin:50% 100%}
@@ -197,7 +201,8 @@ $('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():do
 function espiral(n){let t=0,b=n-1,l=0,r=n-1;const o=[];while(t<=b&&l<=r){for(let c=l;c<=r;c++)o.push([b,c]);b--;for(let y=b;y>=t;y--)o.push([y,r]);r--;if(t<=b){for(let c=r;c>=l;c--)o.push([t,c]);t++}if(l<=r){for(let y=t;y<=b;y++)o.push([y,l]);l++}}return o}
 const POS=espiral(8);
 const OCAS=[5,9,14,18,23,27,32,36,41,45,50,54,59];
-const PREG=[3,8,11,16,21,25,29,34,38,44,48,56,61];
+const ESPECIALES=[0,6,12,19,26,31,42,52,53,58,63];
+const PREG=[...Array(63).keys()].filter(i=>i>0&&![5,9,14,18,23,27,32,36,41,45,50,54,59].includes(i)&&!ESPECIALES.includes(i));
 const ESP={0:['🚩','Salida'],6:['🌉','Puente: saltás al 12 y tirás de nuevo'],12:['🌉','Puente'],19:['🏨','Posada: perdés 1 turno'],26:['🎲','Dados: vas al 53 y tirás de nuevo'],53:['🎲','Dados: volvés al 26 y tirás de nuevo'],31:['🕳️','Pozo: esperás que te rescaten (o 3 turnos)'],42:['🌀','Laberinto: volvés al 30'],52:['🔒','Cárcel: perdés 2 turnos'],58:['🎢','Montaña rusa: puede mandarte a la salida'],63:['🏆','Jardín de la Oca: ¡llegada!']};
 const DECO=['⭐','🌈','🍭','🎈','🐞','🌸','🍉','🎨','🦋','🐢','🍦','🚲','🌵','🐙','🍄','🎵','🧁','🌞','🐝','🍓','⚽','🚀','🐠','🌻','🍩','🐧','🎪','🦔','🍒','🐳','🎸','🌙','🐌','🍀','🎠','🦜','🍋','🐿️','🏖️','🎯','🐬','🍪','🌷','🦀','🎡','🍇','🐼','🛶'];
 const colorDe=i=>`hsl(${(i*5.6)%360} 85% ${i%2?72:78}%)`;
@@ -267,7 +272,22 @@ gen:{t:'🧠 Generales',q:`¿Cuántas patas tiene una araña? | 8 | 6 | 10
 ¿Quién creó la bandera argentina? | Manuel Belgrano | San Martín | Sarmiento
 ¿Cuál es la montaña más alta de América? | El Aconcagua | El Everest | El Lanín
 ¿Qué animal pone huevos? | La gallina | La vaca | El perro
-¿Cuántas horas tiene un día? | 24 | 12 | 20`},
+¿Cuántas horas tiene un día? | 24 | 12 | 20
+¿Qué planeta es conocido como el planeta rojo? | Marte | Venus | Júpiter
+¿Cuál es el río más ancho del mundo? | Río de la Plata | Amazonas | Nilo
+¿Qué animal es el rey de la selva? | El león | El tigre | El elefante
+¿Cuántos continentes hay? | 5 | 3 | 8
+¿Qué instrumento tiene teclas blancas y negras? | El piano | La guitarra | El violín
+¿En qué mes se celebra la Revolución de Mayo? | Mayo | Julio | Junio
+¿Cuándo se declaró la Independencia argentina? | 9 de julio de 1816 | 25 de mayo de 1810 | 20 de junio de 1820
+¿Qué necesitan las plantas para hacer la fotosíntesis? | Luz del sol | Arena | Leche
+¿Cuál es el animal terrestre más rápido? | El guepardo | El caballo | La liebre
+¿Cuántas patas tiene un insecto? | 6 | 8 | 4
+¿Qué forma tiene la Tierra? | Casi esférica | Plana | Cuadrada
+¿Cuál es la capital de Argentina? | Buenos Aires | Córdoba | Rosario
+¿Qué sentido usamos con la nariz? | El olfato | El gusto | El tacto
+¿De qué se alimentan las vacas? | De pasto | De carne | De peces
+¿Cuál es el satélite natural de la Tierra? | La Luna | El Sol | Marte`},
 mat:{t:'➗ Matemática',q:`¿Cuánto es 7 x 8? | 56 | 54 | 64
 ¿Cuánto es 9 x 6? | 54 | 56 | 45
 ¿Cuánto es la mitad de 50? | 25 | 20 | 30
@@ -279,7 +299,20 @@ mat:{t:'➗ Matemática',q:`¿Cuánto es 7 x 8? | 56 | 54 | 64
 ¿Cuánto es 81 ÷ 9? | 9 | 8 | 7
 ¿Cuántos centímetros tiene un metro? | 100 | 10 | 1000
 ¿Cuánto es 15 + 27? | 42 | 32 | 41
-¿Cuántos grados tiene un ángulo recto? | 90 | 180 | 45`},
+¿Cuántos grados tiene un ángulo recto? | 90 | 180 | 45
+¿Cuánto es 8 x 7? | 56 | 63 | 49
+¿Cuánto es 25 + 25? | 50 | 40 | 55
+¿Cuántos lados tiene un triángulo? | 3 | 4 | 5
+¿Cuánto es 3 x 9? | 27 | 24 | 36
+¿Cuál es el número que sigue: 2, 4, 6, 8…? | 10 | 9 | 12
+¿Cuánto es 1000 - 1? | 999 | 990 | 900
+¿Cuántos días tiene una semana? | 7 | 5 | 10
+¿Cuánto es un cuarto de 100? | 25 | 50 | 20
+¿Cuánto es 6 x 6? | 36 | 32 | 42
+¿Cuántos gramos tiene un kilo? | 1000 | 100 | 10
+¿Cuánto es 48 ÷ 6? | 8 | 6 | 9
+¿Cuál es el número más grande? | 1001 | 999 | 1000
+¿Cuánto es 5 x 11? | 55 | 51 | 60`},
 len:{t:'📚 Lengua',q:`¿Cuál de estas palabras es un sustantivo? | Mesa | Correr | Lindo
 ¿Cuál de estas palabras es un verbo? | Saltar | Casa | Azul
 ¿Cuál es el plural de «lápiz»? | Lápices | Lápizes | Lápiz
@@ -289,7 +322,18 @@ len:{t:'📚 Lengua',q:`¿Cuál de estas palabras es un sustantivo? | Mesa | Cor
 ¿Qué signo se usa para preguntar? | ¿ ? | ¡ ! | « »
 ¿Cuál palabra lleva tilde? | Canción | Cancion | Mesa
 ¿Cuál es un adjetivo? | Hermoso | Perro | Comer
-¿Con qué letra se escribe «__aca»? | V | B | W`},
+¿Con qué letra se escribe «__aca»? | V | B | W
+¿Cuál es el plural de «pez»? | Peces | Pezes | Pez
+¿Cuál es un sinónimo de «rápido»? | Veloz | Lento | Quieto
+¿Cuál es el antónimo de «día»? | Noche | Tarde | Sol
+¿Cuántas vocales tiene el abecedario? | 5 | 6 | 4
+¿Cuál palabra está bien escrita? | Bicicleta | Visicleta | Bisicleta
+¿Qué es «el perro» en la oración «El perro ladra»? | El sujeto | El verbo | El adjetivo
+¿Cuál es el femenino de «actor»? | Actriz | Actora | Actorra
+¿Cuál es un verbo en pasado? | Comí | Como | Comeré
+¿Cuántas sílabas tiene «sol»? | 1 | 2 | 3
+¿Cuál es el aumentativo de «casa»? | Casona | Casita | Casucha
+¿Qué palabra es aguda? | Camión | Árbol | Mesa`},
 ing:{t:'🇬🇧 Inglés',q:`¿Cómo se dice «gato» en inglés? | Cat | Dog | Cow
 ¿Cómo se dice «rojo» en inglés? | Red | Blue | Green
 ¿Qué significa «apple»? | Manzana | Naranja | Pera
@@ -299,7 +343,18 @@ ing:{t:'🇬🇧 Inglés',q:`¿Cómo se dice «gato» en inglés? | Cat | Dog | 
 ¿Qué significa «Monday»? | Lunes | Domingo | Viernes
 ¿Cómo se dice «hola»? | Hello | Bye | Thanks
 ¿Qué significa «book»? | Libro | Mesa | Lápiz
-¿Cómo se dice «azul» en inglés? | Blue | Black | Brown`}};
+¿Cómo se dice «azul» en inglés? | Blue | Black | Brown
+¿Qué significa «sun»? | Sol | Luna | Estrella
+¿Cómo se dice «verde» en inglés? | Green | Grey | Yellow
+¿Qué significa «school»? | Escuela | Casa | Parque
+¿Cómo se dice «gracias»? | Thank you | Please | Sorry
+¿Qué significa «big»? | Grande | Chico | Rápido
+¿Cómo se dice «madre» en inglés? | Mother | Father | Sister
+¿Qué significa «water»? | Agua | Pan | Leche
+¿Cómo se dice «diez» en inglés? | Ten | Two | Twelve
+¿Qué significa «happy»? | Feliz | Triste | Cansado
+¿Cómo se dice «pájaro» en inglés? | Bird | Fish | Horse
+¿Qué significa «red»? | Rojo | Verde | Azul`}};
 function parse(txt){return txt.split('\n').map(l=>l.split('|').map(s=>s.trim()).filter(Boolean)).filter(a=>a.length>=2).map(([q,ok,...mal])=>({q,ok,mal}))}
 function misPreguntas(){return parse($('misPreg').value)}
 let mazo=[],fuente=[];
@@ -332,14 +387,24 @@ function pasarTurno(extra){if(terminado)return;if(!extra)turno=(turno+1)%P.lengt
 async function tirar(){if(ocupado||terminado)return;ocupado=true;$('tirar').disabled=true;const p=P[turno];
  const d=$('dado');d.classList.add('rueda');for(let i=0;i<9;i++){caraDado(1+Math.floor(Math.random()*6));sDado();await sleep(55+i*8)}
  const v=1+Math.floor(Math.random()*6);caraDado(v);d.classList.remove('rueda');
- decir(`${p.emo} <b>${esc(p.n)}</b> sacó un <b>${v}</b>`);await sleep(350);
+ decir(`${p.emo} <b>${esc(p.n)}</b> sacó un <b>${v}</b>… ¿dónde caerá? 🥁`);await sleep(350);
  await mover(turno,v);if(terminado)return;const extra=await efecto(turno,true);if(terminado)return;
  await sleep(600);pasarTurno(extra)}
 $('tirar').onclick=tirar;$('dado').onclick=()=>{const p=P[turno];if(p&&!p.cpu)tirar()};
 document.addEventListener('keydown',e=>{if(!$('juego').hidden&&$('modal').hidden&&(e.key==' '||e.key=='Enter')&&document.activeElement.tagName!='INPUT'){const p=P[turno];if(p&&!p.cpu){e.preventDefault();tirar()}}});
-async function mover(k,v){const p=P[k];let dir=1;for(let i=0;i<v;i++){if(p.pos==63)dir=-1;p.pos+=dir;sPaso();ubicar(k,true);camara(p.pos);reubicarTodos();await sleep(230)}
+async function mover(k,v,rapido){const p=P[k];let dir=1;
+ let dest=p.pos+v;if(dest>63)dest=126-dest;const tension=!rapido&&v>=2;
+ if(tension)marcarDestino(dest,true);
+ for(let i=0;i<v;i++){if(p.pos==63)dir=-1;p.pos+=dir;const falta=v-1-i;
+  sPaso();ubicar(k,true);camara(p.pos);reubicarTodos();
+  if(tension&&falta==2){redoble(1.1);await sleep(650)}
+  else if(tension&&falta==1){await sleep(950)}
+  else await sleep(230)}
+ if(tension){marcarDestino(dest,false);tone(880,.12,'triangle',.14);tone(1320,.22,'triangle',.14,.1);const c=$('k'+dest);if(c){c.classList.remove('tada');void c.offsetWidth;c.classList.add('tada')}}
  if(dir<0)decir(`¡Se pasó! Rebota hasta la ${p.pos} ↩️`);pintaJugs()}
 async function saltar(k,dest,lento){const p=P[k];p.pos=dest;camara(dest,true);const f=$('f'+k);f.style.transition=`left ${lento||.7}s ease,top ${lento||.7}s ease`;ubicar(k,true);reubicarTodos();await sleep((lento||.7)*1000+100);f.style.transition='';pintaJugs()}
+function marcarDestino(i,on){[$('c'+i),$('k'+i)].forEach(c=>c&&c.classList.toggle('destino',on))}
+function redoble(d){if(!sound)return;for(let t=0;t<d;t+=.06)tone(140+Math.random()*30,.05,'triangle',.07+t*.05,t)}
 function brillo(i){[$('c'+i),$('k'+i)].forEach(c=>{if(c){c.classList.add('brilla');setTimeout(()=>c.classList.remove('brilla'),1400)}})}
 async function efecto(k,conPregunta){const p=P[k],pos=p.pos,nom=`${p.emo} <b>${esc(p.n)}</b>`;brillo(pos);
  if(pos==63){await ganar(k);return false}
@@ -353,7 +418,7 @@ async function efecto(k,conPregunta){const p=P[k],pos=p.pos,nom=`${p.emo} <b>${e
  if(pos==58){if(Math.random()<.3){sTobo();decir(`🎢 ¡Wiii! ${nom} se subió a la montaña rusa… ¡y vuelve a la salida!`,1);await sleep(700);await saltar(k,0,1.6);return false}
   sBien();decir(`🎢 ¡Uf! ${nom} se agarró fuerte y no se subió a la montaña rusa. ¡Se salvó! 😅`,1);return false}
  if(conPreg&&conPregunta&&PREG.includes(pos)){const ok=await preguntar(k);if(terminado)return false;
-  if(ok){decir(`✅ ¡Bien! ${nom} avanza 2 casillas`,1);await sleep(500);await mover(k,2);return await efecto(k,false)}
+  if(ok){decir(`✅ ¡Bien! ${nom} avanza 2 casillas`,1);await sleep(500);await mover(k,2,true);return await efecto(k,false)}
   decir(`❌ Esta vez no. ${nom} se queda en la ${pos}`);return false}
  return false}
 
