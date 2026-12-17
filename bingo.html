@@ -158,6 +158,21 @@ td small{display:block;color:var(--soft);font-size:12px}
 .vuela{position:fixed;z-index:60;font-size:44px;pointer-events:none;animation:vuela 2.4s ease-out forwards}
 @keyframes vuela{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-40px) scale(1.2)}100%{transform:translateY(-70vh) scale(1);opacity:0}}
 .toastR{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:61;background:#1F332B;color:#F2EFE6;border:2px solid #E8B94A;border-radius:14px;padding:8px 14px;font-weight:700;font-size:15px;animation:pum .3s;max-width:92vw;text-align:center}
+/* ---- vista compacta en el celu del jugador ---- */
+.bola.chica{width:min(76px,21vw)}.bola.chica span{font-size:clamp(24px,7vw,34px)}
+#vJuego .estado,#oJug .estado{padding:8px 10px;gap:10px;align-items:center}
+#vJuego .ultimas b,#oJug .ultimas b{width:30px;height:30px;font-size:13px}
+#vJuego .ultimas,#oJug .ultimas{flex-wrap:nowrap;overflow:hidden;gap:4px}
+#vJuego .premios,#oJug .premios{margin-top:6px;gap:4px}
+#vJuego .premios span,#oJug .premios span{font-size:12px;padding:3px 7px;border-radius:9px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.varios .carton{padding:5px 6px}.varios .carton+.carton{margin-top:6px!important}
+.varios .carton .cab{font-size:11px;padding:0 2px 3px}
+.varios .carton .g{gap:2px}
+.varios .carton .g i{aspect-ratio:auto;height:clamp(27px,8.2vw,40px);border-radius:6px;font-size:clamp(13px,4.1vw,20px)}
+.cantar button:disabled{opacity:1;background:#33493F;color:#7F958B;box-shadow:none}
+.cantar button{min-height:50px}
+.enjuego header,.enjuego .tabs,.enjuego .topbar,.enjuego .promo{display:none!important}
+.enjuego main{padding-top:8px}
 </style>
 <script>if(/[?&]app=1/.test(location.search))document.documentElement.classList.add("enapp")</script>
 <style>.enapp .topbar,.enapp .promo{display:none!important}</style>
@@ -347,7 +362,7 @@ const vale=(tipo,ct,M)=>tipo=='terno'?ternoConMarcas(ct,M):tipo=='linea'?lineaCo
 const premioCerrado=(st,tipo)=>!!st.bingo||!!st[tipo];
 const bingoConMarcas=(ct,M)=>numerosDe(ct).every(n=>M.includes(n));
 const MODOS_CT=[['1','1 cartón'],['3','3 cartones'],['serie','Serie (6)']];
-function htmlCartones(cts,marcas,sal){return cts.map((ct,i)=>`<div class="carton"${i?' style="margin-top:10px"':''}>${htmlCarton(ct,marcas,sal,cts.length>1?(cts.length==6?`Serie ${ct.serie} · ${i+1}/6`:`Cartón ${i+1} de ${cts.length}`):'Tu cartón',true)}</div>`).join('')}
+function htmlCartones(cts,marcas,sal){return(cts.length>1?'<div class="varios">':'<div>')+cts.map((ct,i)=>`<div class="carton"${i?' style="margin-top:10px"':''}>${htmlCarton(ct,marcas,sal,cts.length>1?(cts.length==6?`Serie ${ct.serie} · ${i+1}/6`:`Cartón ${i+1} de ${cts.length}`):'Tu cartón',true)}</div>`).join('')+'</div>'}
 function lineaCompleta(ct,salidas){const S=new Set(salidas);return ct.g.some(f=>f.filter(Boolean).every(n=>S.has(n)))}
 function bingoCompleto(ct,salidas){const S=new Set(salidas);return numerosDe(ct).every(n=>S.has(n))}
 function htmlCarton(ct,marcas,salidas,titulo,clic){const M=new Set(marcas||[]),S=new Set(salidas||[]);
@@ -394,7 +409,7 @@ $('ctV').onclick=e=>{const b=e.target.closest('[data-c]');if(b){ctV=b.dataset.c;
 $('autoMarcaV').onchange=e=>store.set('bg-amv',e.target.checked);pintaConfV();
 function premiosHtml(st){return`<span class="${st.terno?'ya':''}">🥉 Terno${st.terno?': '+esc(st.terno):''}</span><span class="${st.linea?'ya':''}">🥈 Línea${st.linea?': '+esc(st.linea):''}</span><span class="${st.bingo?'ya':''}">🏆 Cartón${st.bingo?': '+esc(st.bingo):''}</span>`}
 $('vEmpezar').onclick=()=>{V={cts:repartir(ctV),marcas:[],sal:[],terno:null,linea:null,bingo:null,pausa:false,cpu:NOMBRES_CPU.slice(0,nRiv).map(n=>({n,cts:repartir(ctV),reac:.6+Math.random()*1.6}))};
- $('vInicio').hidden=true;$('vJuego').hidden=false;$('pausaV').textContent='⏸ Pausa';pintaV();clearInterval(V.t);V.t=setInterval(turnoV,velV*1000);setTimeout(turnoV,600)};
+ $('vInicio').hidden=true;$('vJuego').hidden=false;document.body.classList.add('enjuego');$('pausaV').textContent='⏸ Pausa';pintaV();clearInterval(V.t);V.t=setInterval(turnoV,velV*1000);setTimeout(turnoV,600)};
 function pintaV(){$('cartonV').innerHTML=htmlCartones(V.cts,V.marcas,V.sal);pintaUltimas($('ultV'),V.sal,5);$('premV').innerHTML=premiosHtml(V);
  $('rivV').innerHTML=V.cpu.map(c=>{const S=new Set(V.sal),f=Math.min(...c.cts.map(ct=>numerosDe(ct).filter(n=>!S.has(n)).length));return`<div class="rival">${c.n}<small>${f==0?'¡completo!':`le faltan ${f}`}</small></div>`}).join('');
  ['terno','linea','bingo'].forEach(t=>$(t+'V').disabled=premioCerrado(V,t))}
@@ -410,7 +425,7 @@ function cantaV(tipo){if(!V)return;const M=V.marcas.filter(n=>V.sal.includes(n))
  if(okReal)ganaV(tipo,'Vos');else{aviso('¡Todavía no!','Para '+PREMIO[tipo].n+' necesitás '+PREMIO[tipo].d+' marcado');sNo()}}
 $('ternoV').onclick=()=>cantaV('terno');$('lineaV').onclick=()=>cantaV('linea');$('bingoV').onclick=()=>cantaV('bingo');
 $('pausaV').onclick=()=>{if(!V)return;if(V.bingo){$('vEmpezar').click();return}V.pausa=!V.pausa;$('pausaV').textContent=V.pausa?'▶ Seguir':'⏸ Pausa'};
-$('salirV').onclick=()=>{if(V)clearInterval(V.t);V=null;$('vJuego').hidden=true;$('vInicio').hidden=false};
+$('salirV').onclick=()=>{document.body.classList.remove('enjuego');if(V)clearInterval(V.t);V=null;$('vJuego').hidden=true;$('vInicio').hidden=false};
 
 /* =============== EN LÍNEA =============== */
 const SUPA_URL='https://tgfjjgffehkjgrlgfqnl.supabase.co';
@@ -437,7 +452,7 @@ async function entrar(sala,host){const sb=await conectar();if(!sb)return;await s
  c.subscribe(async st=>{if(st==='SUBSCRIBED'){await c.track({nombre:O.nombre,host:O.host});if(!O.host)mandar({t:'hola'})}});
  if(host){$('oSala').textContent=sala;dibujarQR();oVer('oHost');pintaHost()}else{oVer('oJug');$('oEstadoJ').textContent=`Sala ${sala} · ${O.nombre}`;pintaJ()}
  try{history.replaceState(null,'',location.pathname+'?sala='+sala+(/[?&]app=1/.test(location.search)?'&app=1':''))}catch{}}
-async function salirSala(silencio){clearInterval(O.auto);O.auto=null;$('autoO').checked=false;const c=O.canal;O.canal=null;if(c){try{await c.untrack()}catch{}try{await O.sb.removeChannel(c)}catch{}}
+async function salirSala(silencio){document.body.classList.remove('enjuego');clearInterval(O.auto);O.auto=null;$('autoO').checked=false;const c=O.canal;O.canal=null;if(c){try{await c.untrack()}catch{}try{await O.sb.removeChannel(c)}catch{}}
  if(!silencio){O.sala='';oVer('oInicio');try{history.replaceState(null,'',location.pathname+(/[?&]app=1/.test(location.search)?'?app=1':''))}catch{}}}
 function mandarEstado(extra){if(!O.host)return;mandar({t:'estado',...O.est,...(extra||{})})}
 function recibir(m){if(!m||!m.t)return;
@@ -494,7 +509,7 @@ function verRegalo(m,mio){const n=mio?3:5;for(let i=0;i<n;i++){const e=document.
  const t=document.createElement('div');t.className='toastR';t.textContent=m.paraId===O.id?`${m.de} te mandó ${m.r}`:`${m.de} → ${m.r} → ${m.para}`;document.querySelectorAll('.toastR').forEach(x=>x.remove());document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
  if(m.paraId===O.id){tone(880,.12,'triangle',.12);tone(1175,.18,'triangle',.12,.1)}}
 $('oNueva').onclick=()=>{clearInterval(O.auto);O.auto=null;$('autoO').checked=false;O.est={sal:[],terno:null,linea:null,bingo:null,partida:(O.est.partida||1)+1,modoCt:O.est.modoCt||'1'};repartirHJ();pintaHost();mandarEstado()};
-function pintaJ(){const e=O.est||{sal:[]};$('cartonJ').innerHTML=htmlCartones(O.cts,O.marcas,e.sal);$('ctJ').innerHTML=`<span class="chip on">🎫 ${MODOS_CT.find(x=>x[0]==O.modoCt)[1]}</span>`;$('ctJ').hidden=false;pintaUltimas($('ultJ'),e.sal,5);if(!O.girando)$('numJ').textContent=e.sal.length?e.sal[e.sal.length-1]:'?';
+function pintaJ(){document.body.classList.toggle('enjuego',!$('oJug').hidden);const e=O.est||{sal:[]};$('cartonJ').innerHTML=htmlCartones(O.cts,O.marcas,e.sal);$('ctJ').innerHTML=`<span class="chip on">🎫 ${MODOS_CT.find(x=>x[0]==O.modoCt)[1]}</span>`;$('ctJ').hidden=!!(e.sal&&e.sal.length);pintaUltimas($('ultJ'),e.sal,5);if(!O.girando)$('numJ').textContent=e.sal.length?e.sal[e.sal.length-1]:'?';
  $('premJ').innerHTML=premiosHtml(e);['terno','linea','bingo'].forEach(t=>$(t+'J').disabled=!O.est||premioCerrado(e,t));$('oCambiar').disabled=!!(e.sal&&e.sal.length)}
 
 $('cartonJ').onclick=ev=>{const c=ev.target.closest('[data-n]');if(!c||!O.est)return;const n=+c.dataset.n;if(!O.est.sal.includes(n)){c.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:200});return}
