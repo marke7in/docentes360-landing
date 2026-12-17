@@ -175,6 +175,10 @@ td small{display:block;color:var(--soft);font-size:12px}
 .enjuego main{padding-top:8px}
 #sacarO.pausado{background:var(--ok);animation:late .8s infinite alternate}
 .pausaJ{background:var(--o);color:var(--deep);border-radius:10px;padding:4px 8px;font-size:13px;font-weight:800;display:inline-block;margin-top:4px}
+.premEd{display:grid;gap:6px;text-align:left}
+.premEd label{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.premEd input{min-height:40px;border-radius:10px;border:0;background:var(--deep);color:var(--ink);font:600 15px 'Public Sans',sans-serif;padding:0 10px}
+.premios span small{font-weight:600;opacity:.85}
 </style>
 <script>if(/[?&]app=1/.test(location.search))document.documentElement.classList.add("enapp")</script>
 <style>.enapp .topbar,.enapp .promo{display:none!important}</style>
@@ -266,6 +270,8 @@ td small{display:block;color:var(--soft);font-size:12px}
 <div class="ultimas" id="ultO"></div>
 <div class="premios" id="premO" style="justify-content:center"></div>
 <p class="lbl" style="margin-top:12px" id="ctOtit">Cartones por jugador</p><div class="chips" id="ctO" style="justify-content:center"></div>
+<p class="lbl" style="margin-top:12px">🎁 Premios (opcional)</p>
+<div class="premEd"><label>🥉 Terno<input id="pTerno" maxlength="30" placeholder="Ej: un alfajor"></label><label>🥈 Línea<input id="pLinea" maxlength="30" placeholder="Ej: un chocolate"></label><label>🏆 Cartón lleno<input id="pBingo" maxlength="30" placeholder="Ej: una caja de bombones"></label></div>
 <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="sacarO" style="min-width:200px">🎱 Sacar bolilla</button></div>
 <div class="row" style="justify-content:center;margin-top:8px"><label class="sw"><input type="checkbox" id="vozO" checked> 🗣️ Voz</label><label class="sw"><input type="checkbox" id="autoO"> ⏩ Automático</label></div>
 <div class="tablero90" id="tabO" style="margin-top:12px"></div>
@@ -409,7 +415,7 @@ $('nRiv').onclick=e=>{const b=e.target.closest('[data-n]');if(b){nRiv=+b.dataset
 $('velV').onclick=e=>{const b=e.target.closest('[data-v]');if(b){velV=+b.dataset.v;store.set('bg-velv',velV);pintaConfV()}};
 $('ctV').onclick=e=>{const b=e.target.closest('[data-c]');if(b){ctV=b.dataset.c;store.set('bg-ctv',ctV);pintaConfV()}};
 $('autoMarcaV').onchange=e=>store.set('bg-amv',e.target.checked);pintaConfV();
-function premiosHtml(st){return`<span class="${st.terno?'ya':''}">🥉 Terno${st.terno?': '+esc(st.terno):''}</span><span class="${st.linea?'ya':''}">🥈 Línea${st.linea?': '+esc(st.linea):''}</span><span class="${st.bingo?'ya':''}">🏆 Cartón${st.bingo?': '+esc(st.bingo):''}</span>`}
+function premiosHtml(st){const P=st.premios||{},it=(k,emo,nom)=>`<span class="${st[k]?'ya':''}">${emo} ${nom}${st[k]?': '+esc(st[k]):''}${P[k]?` <small>· ${esc(P[k])}</small>`:''}</span>`;return it('terno','🥉','Terno')+it('linea','🥈','Línea')+it('bingo','🏆','Cartón')}
 $('vEmpezar').onclick=()=>{V={cts:repartir(ctV),marcas:[],sal:[],terno:null,linea:null,bingo:null,pausa:false,cpu:NOMBRES_CPU.slice(0,nRiv).map(n=>({n,cts:repartir(ctV),reac:.6+Math.random()*1.6}))};
  $('vInicio').hidden=true;$('vJuego').hidden=false;document.body.classList.add('enjuego');$('pausaV').textContent='⏸ Pausa';pintaV();clearInterval(V.t);V.t=setInterval(turnoV,velV*1000);setTimeout(turnoV,600)};
 function pintaV(){$('cartonV').innerHTML=htmlCartones(V.cts,V.marcas,V.sal);pintaUltimas($('ultV'),V.sal,5);$('premV').innerHTML=premiosHtml(V);
@@ -444,7 +450,7 @@ function nombreOk(){const n=$('oNombre').value.trim();if(!n){$('oNombre').focus(
 function oVer(id){['oInicio','oHost','oJug'].forEach(x=>$(x).hidden=x!=id)}
 function mandar(m){if(O.canal)O.canal.send({type:'broadcast',event:'m',payload:m}).catch(()=>{})}
 async function entrar(sala,host){const sb=await conectar();if(!sb)return;await salirSala(true);
- O.sala=sala;O.host=host;O.jug={};O.hostVisto=host;O.est=host?{sal:[],terno:null,linea:null,bingo:null,partida:1,modoCt:store.get('bg-cth','1')}:null;
+ O.sala=sala;O.host=host;O.jug={};O.hostVisto=host;O.est=host?{premios:store.get('bg-prem',{}),sal:[],terno:null,linea:null,bingo:null,partida:1,modoCt:store.get('bg-cth','1')}:null;
  if(!host){O.cts=repartir(O.modoCt);O.marcas=[]}
  const c=sb.channel('bingo-'+sala,{config:{presence:{key:O.id},broadcast:{self:false}}});O.canal=c;
  c.on('presence',{event:'sync'},()=>{const st=c.presenceState(),j={};for(const k in st){if(st[k][0])j[k]=st[k][0]}O.jug=j;const hh=Object.values(j).some(v=>v.host);if(hh)O.hostVisto=true;
@@ -471,7 +477,7 @@ function verificarCanto(m){O.est.pausa=true;clearInterval(O.auto);O.auto=null;co
  if(!PREMIO[m.tipo])return;const ok=!premioCerrado(e,m.tipo)&&cts.some(ct=>vale(m.tipo,ct,M));
  const nom=O.jug[m.id]?O.jug[m.id].nombre:m.nombre;const tipoTxt=PREMIO[m.tipo].t;
  if(ok){e[m.tipo]=nom;if(m.tipo=='bingo'){clearInterval(O.auto);O.auto=null;$('autoO').checked=false}}
- e.aviso={k:Date.now(),id:m.id,ok,tipo:m.tipo,nombre:nom,txt:ok?`${tipoTxt} ${nom}`:`${nom} cantó ${PREMIO[m.tipo].n}…`,sub:ok?(m.tipo=='bingo'?'¡Ganó el cartón lleno! 🏆':m.tipo=='linea'?'¡Línea válida! Seguimos por el cartón lleno':'¡Terno válido! Seguimos por la línea'):'¡pero todavía no! 😅'};
+ e.aviso={k:Date.now(),id:m.id,ok,tipo:m.tipo,nombre:nom,txt:ok?`${tipoTxt} ${nom}`:`${nom} cantó ${PREMIO[m.tipo].n}…`,sub:ok?((e.premios&&e.premios[m.tipo])?`🎁 Se lleva: ${e.premios[m.tipo]}`:(m.tipo=='bingo'?'¡Ganó el cartón lleno! 🏆':m.tipo=='linea'?'¡Línea válida! Seguimos por el cartón lleno':'¡Terno válido! Seguimos por la línea')):'¡pero todavía no! 😅'};
  aviso(e.aviso.txt,e.aviso.sub,ok&&m.tipo=='bingo'?4200:2800);if(ok){sGana();if(m.tipo=='bingo')confeti()}else sNo();
  if($('vozO').checked)decir(ok?`${PREMIO[m.tipo].n} de ${nom}`:`${nom}, todavía no`);if(ok)mostrarRegalos(m.id,nom,m.tipo);
  pintaHost();mandarEstado()}
@@ -510,7 +516,12 @@ function mostrarRegalos(idGan,nom,tipo){if(!O.canal)return;document.querySelecto
 function verRegalo(m,mio){const n=mio?3:5;for(let i=0;i<n;i++){const e=document.createElement('div');e.className='vuela';e.textContent=m.r;e.style.left=(10+Math.random()*80)+'vw';e.style.bottom='-10px';e.style.animationDelay=(i*.15)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3000)}
  const t=document.createElement('div');t.className='toastR';t.textContent=m.paraId===O.id?`${m.de} te mandó ${m.r}`:`${m.de} → ${m.r} → ${m.para}`;document.querySelectorAll('.toastR').forEach(x=>x.remove());document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
  if(m.paraId===O.id){tone(880,.12,'triangle',.12);tone(1175,.18,'triangle',.12,.1)}}
-$('oNueva').onclick=()=>{clearInterval(O.auto);O.auto=null;$('autoO').checked=false;O.est={sal:[],terno:null,linea:null,bingo:null,partida:(O.est.partida||1)+1,modoCt:O.est.modoCt||'1'};repartirHJ();pintaHost();mandarEstado()};
+/* premios que elige el que crea la sala */
+const PREM_IDS={terno:'pTerno',linea:'pLinea',bingo:'pBingo'};
+function leerPremios(){const p={};for(const k in PREM_IDS){const v=$(PREM_IDS[k]).value.trim();if(v)p[k]=v.slice(0,30)}return p}
+{const g=store.get('bg-prem',{});for(const k in PREM_IDS)$(PREM_IDS[k]).value=g[k]||''}
+let tPrem=null;Object.values(PREM_IDS).forEach(id=>$(id).addEventListener('input',()=>{if(!O.host||!O.est)return;O.est.premios=leerPremios();store.set('bg-prem',O.est.premios);$('premO').innerHTML=premiosHtml(O.est);clearTimeout(tPrem);tPrem=setTimeout(mandarEstado,600)}));
+$('oNueva').onclick=()=>{clearInterval(O.auto);O.auto=null;$('autoO').checked=false;O.est={premios:leerPremios(),sal:[],terno:null,linea:null,bingo:null,partida:(O.est.partida||1)+1,modoCt:O.est.modoCt||'1'};repartirHJ();pintaHost();mandarEstado()};
 function pintaJ(){document.body.classList.toggle('enjuego',!$('oJug').hidden);const e=O.est||{sal:[]};{const t=$('oEstadoJ');const base=`Sala ${O.sala} · ${esc(O.nombre)}`;if(!t.textContent.startsWith('😕'))t.innerHTML=base+(e.pausa&&!e.bingo?'<br><span class="pausaJ">⏸ Pausa: revisando el canto</span>':'')}$('cartonJ').innerHTML=htmlCartones(O.cts,O.marcas,e.sal);$('ctJ').innerHTML=`<span class="chip on">🎫 ${MODOS_CT.find(x=>x[0]==O.modoCt)[1]}</span>`;$('ctJ').hidden=!!(e.sal&&e.sal.length);pintaUltimas($('ultJ'),e.sal,5);if(!O.girando)$('numJ').textContent=e.sal.length?e.sal[e.sal.length-1]:'?';
  $('premJ').innerHTML=premiosHtml(e);['terno','linea','bingo'].forEach(t=>$(t+'J').disabled=!O.est||premioCerrado(e,t));$('oCambiar').disabled=!!(e.sal&&e.sal.length)}
 
