@@ -104,6 +104,19 @@ td small{display:block;color:var(--soft);font-size:12px}
 .full main{max-width:1100px}
 @media (max-width:420px){.campo{grid-template-columns:1fr}.campo label{font-size:13px;color:var(--soft)}}
 </style>
+<script>if(/[?&]app=1/.test(location.search))document.documentElement.classList.add("enapp")</script>
+<style>.enapp .topbar,.enapp .promo,.enapp #opromo{display:none!important}.qrimg svg{width:100%;height:100%;display:block}
+.oc{background:var(--deep);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.oc h3{margin:0 0 6px;font:700 16px 'Public Sans',sans-serif;color:var(--o)}
+.oc div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid rgba(242,239,230,.08);font-size:15px}
+.oc div:first-of-type{border-top:0}
+.oc .w{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.oc .who{color:var(--soft);font-size:13px;flex:none;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oc .pt{font-weight:800;min-width:30px;text-align:right}
+.oc .anu{text-decoration:line-through;opacity:.5}
+.oc button.w{background:none;text-align:left;padding:0;font:inherit;color:inherit}
+.yo{outline:2px solid var(--o)}
+</style>
 </head>
 <body>
 <nav class="topbar"><div><a class="marca" href="/"><i>D</i>Docentes360</a><a class="volver" href="/#juegos">← Más juegos</a></div></nav>
@@ -112,7 +125,7 @@ td small{display:block;color:var(--soft);font-size:12px}
 <h1>Tutti Frutti<span>Letra, categorías y… ¡BASTA!</span></h1>
 <div class="row"><button class="ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button class="ico" id="snd" aria-label="Sonido">🔊</button></div>
 </header>
-<div class="tabs" role="tablist"><button id="tClase" class="on" role="tab">🏫 Modo clase</button><button id="tCompu" role="tab">🤖 Vs la compu</button></div>
+<div class="tabs" role="tablist" style="grid-template-columns:1fr 1fr 1fr"><button id="tClase" class="on" role="tab">🏫 Clase</button><button id="tCompu" role="tab">🤖 Compu</button><button id="tOnline" role="tab">📲 En línea</button></div>
 
 <!-- ============ MODO CLASE ============ -->
 <section id="clase">
@@ -177,6 +190,73 @@ td small{display:block;color:var(--soft);font-size:12px}
 <h2 id="finTit" style="font-size:28px">¡Ganaste!</h2>
 <p id="finTxt" style="color:var(--soft);margin:0 0 14px"></p>
 <div class="row" style="justify-content:center"><button class="btn" id="vOtra">↺ Jugar otra vez</button><button class="btn alt" id="vShare">📲 Compartir</button></div>
+</div>
+</section>
+
+<!-- ============ EN LÍNEA ============ -->
+<section id="online" hidden>
+<div class="card" id="oInicio">
+<h2>Jugá en línea, cada uno con su celu</h2>
+<p style="margin:0 0 12px;color:var(--soft)">Uno crea la sala y muestra el <b style="color:var(--ink)">código QR</b>. Los demás lo escanean con la cámara y entran directo, sin crear cuenta. Ideal para la sala de profes o el aula.</p>
+<p class="lbl">Tu nombre</p>
+<input class="tin" id="oNombre" maxlength="16" placeholder="Ej: Seño Lau" style="width:100%">
+<button class="btn big" id="oCrear" style="margin-top:14px">➕ Crear sala</button>
+<p class="lbl" style="margin-top:18px">¿Te pasaron un código?</p>
+<div class="add" style="margin-top:0"><input id="oCodigo" maxlength="4" placeholder="ABCD" style="text-transform:uppercase;letter-spacing:.2em;font-weight:800;text-align:center"><button class="btn" id="oUnirme">Unirme</button></div>
+<p class="nota" id="oNota"></p>
+</div>
+
+<div id="oLobby" hidden>
+<div class="card" style="text-align:center">
+<p class="lbl" style="margin:0 0 6px">Sala</p>
+<div style="font:700 54px/1 Fraunces,Georgia,serif;letter-spacing:.12em;color:var(--o)" id="oSala">····</div>
+<div id="oQR" style="background:#fff;border-radius:16px;padding:10px;width:min(240px,64vw);margin:14px auto 6px;aspect-ratio:1"></div>
+<p class="nota" style="margin:0">Escaneá con la cámara del celu para entrar</p>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="chip" id="oCompartir">📲 Mandar link por WhatsApp</button></div>
+</div>
+<div class="card" style="margin-top:12px">
+<h2 id="oJugTit">Jugadores</h2>
+<div class="chips" id="oJugadores"></div>
+<div id="oConfHost">
+<p class="lbl" style="margin-top:16px">Categorías</p>
+<div class="chips" id="oPacks"></div>
+<p class="nota" id="oCatsTxt"></p>
+<p class="lbl">Tiempo por ronda</p>
+<div class="chips" id="oTiempos"></div>
+<p class="lbl">Rondas</p>
+<div class="chips" id="oRondas"></div>
+<button class="btn big" id="oEmpezar" style="margin-top:16px">▶ Empezar</button>
+</div>
+<p class="nota" id="oEspera" style="text-align:center;font-size:16px"></p>
+<button class="btn alt" id="oSalir" style="margin-top:12px;width:100%">Salir de la sala</button>
+</div>
+</div>
+
+<div id="oJuego" hidden>
+<div class="estado"><div class="mini" id="oLetra">?</div><div style="flex:1"><div id="oRondaTxt">Ronda 1</div><div style="font-size:14px;color:var(--soft)" id="oJugTxt"></div></div><div class="reloj" style="font-size:34px" id="oReloj">—</div></div>
+<div class="card planilla" id="oPlanilla" style="margin-top:10px"></div>
+<button class="basta" id="oBasta" style="margin-top:12px">¡BASTA!</button>
+</div>
+
+<div id="oRes" hidden>
+<div class="card">
+<h2 id="oResTit">Resultados</h2>
+<p class="nota" id="oResNota" style="margin:0 0 10px"></p>
+<div id="oResCats"></div>
+</div>
+<div class="card" style="margin-top:12px">
+<h2>Tabla general</h2>
+<div class="eq" id="oTabla"></div>
+<div class="row" style="margin-top:12px" id="oResHost"><button class="btn" id="oSig" style="flex:1">Siguiente ronda →</button><button class="btn alt" id="oTerminar">Terminar</button></div>
+<p class="nota" id="oResEspera" style="text-align:center"></p>
+</div>
+</div>
+
+<div class="card" id="oFin" hidden style="text-align:center">
+<div style="font-size:64px">🏆</div>
+<h2 id="oFinTit" style="font-size:28px"></h2>
+<div class="eq" id="oPodio" style="margin:12px 0"></div>
+<div class="row" style="justify-content:center"><button class="btn" id="oOtra">↺ Otra partida</button><button class="btn alt" id="oFinSalir">Salir</button></div>
 </div>
 </section>
 
@@ -294,11 +374,125 @@ $('vEmpezar').onclick=nuevaPartida;$('vOtra').onclick=()=>ver('vInicio');
 $('vShare').onclick=()=>{const t=`Jugué al Tutti Frutti contra la compu (nivel ${dif}) y saqué ${V.pv} puntos 🍓 ¿Me ganás? https://docentes360.com.ar/tutifruti`;
  if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
 
+/* =============== EN LÍNEA =============== */
+const SUPA_URL='https://tgfjjgffehkjgrlgfqnl.supabase.co';
+const SUPA_KEY='sb_publishable_lCLcocDDx9cpE8ov6onUHA_RAjpaAt1';
+const BASE_URL='https://docentes360.com.ar/tutifruti';
+const LETRAS_COD='ABCDEFGHJKLMNPQRSTUVWXYZ';
+const O={sb:null,canal:null,sala:'',host:false,id:Math.random().toString(36).slice(2,10),nombre:store.get('tf-nombre',''),
+ jug:{},est:null,cfg:{pack:'Clásico',cats:PACKS['Clásico'].slice(),tiempo:90,rondas:5},resps:{},anul:{},timer:null,mandado:-1,hostVisto:false};
+$('oNombre').value=O.nombre;
+function cargarLib(src,glob){return new Promise((ok,mal)=>{if(window[glob])return ok();const sc=document.createElement('script');sc.src=src;sc.onload=()=>ok();sc.onerror=()=>mal();document.head.appendChild(sc)})}
+async function conectar(){if(O.sb)return O.sb;$('oNota').textContent='Conectando…';
+ try{await cargarLib('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js','supabase');O.sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:false,autoRefreshToken:false}});$('oNota').textContent='';return O.sb}
+ catch(e){$('oNota').textContent='No se pudo conectar. Revisá tu internet y probá de nuevo.';return null}}
+function oVer(id){['oInicio','oLobby','oJuego','oRes','oFin'].forEach(x=>$(x).hidden=x!=id)}
+function nombreOk(){const n=$('oNombre').value.trim();if(!n){$('oNombre').focus();$('oNota').textContent='✏️ Escribí tu nombre para que los demás te reconozcan.';return null}O.nombre=n.slice(0,16);store.set('tf-nombre',O.nombre);return O.nombre}
+async function entrar(sala,host){const sb=await conectar();if(!sb)return;
+ await salirSala(true);O.sala=sala;O.host=host;O.jug={};O.est=null;O.resps={};O.anul={};O.mandado=-1;O.hostVisto=host;
+ const c=sb.channel('tutifruti-'+sala,{config:{presence:{key:O.id},broadcast:{self:false}}});O.canal=c;
+ c.on('presence',{event:'sync'},()=>{const st=c.presenceState();const j={};for(const k in st){const v=st[k][0];if(v)j[k]=v}O.jug=j;
+   const hayHost=Object.values(j).some(v=>v.host);if(hayHost)O.hostVisto=true;
+   if(O.host){const nuevos=Object.keys(j).filter(k=>!O.vistos||!O.vistos.has(k));O.vistos=new Set(Object.keys(j));if(nuevos.length&&O.est)enviarEstado()}
+   pintaLobby();if(!O.host&&O.hostVisto&&!hayHost)$('oEspera').textContent='😕 El que creó la sala se desconectó.'});
+ c.on('broadcast',{event:'m'},({payload})=>recibir(payload));
+ c.subscribe(async st=>{if(st==='SUBSCRIBED'){await c.track({nombre:O.nombre,host:O.host});
+   if(O.host){O.est={fase:'lobby',ronda:0,acum:{}};}
+   else mandar({t:'hola'})}});
+ $('oSala').textContent=sala;dibujarQR();oVer('oLobby');pintaLobby();
+ try{history.replaceState(null,'',location.pathname+'?sala='+sala+(/[?&]app=1/.test(location.search)?'&app=1':''))}catch{}}
+async function salirSala(silencio){clearInterval(O.timer);const c=O.canal;O.canal=null;if(c){try{await c.untrack()}catch{}try{await O.sb.removeChannel(c)}catch{}}
+ if(!silencio){O.sala='';oVer('oInicio');try{history.replaceState(null,'',location.pathname+(/[?&]app=1/.test(location.search)?'?app=1':''))}catch{}}}
+function mandar(m){if(O.canal)O.canal.send({type:'broadcast',event:'m',payload:m}).catch(()=>{})}
+function enviarEstado(){O.est.cfg=O.cfg;O.est.host=O.id;O.est.t='estado';O.est.resta=O.est.fase=='juego'&&O.est.finAt?Math.max(0,(O.est.finAt-Date.now())/1000):null;mandar(O.est);aplicarEstado(O.est)}
+function recibir(m){if(!m||!m.t)return;
+ if(m.t=='hola'&&O.host&&O.est)enviarEstado();
+ else if(m.t=='estado'&&!O.host)aplicarEstado(m);
+ else if(m.t=='basta')alBasta(m);
+ else if(m.t=='resp'&&O.host){(O.resps[m.ronda]=O.resps[m.ronda]||{})[m.id]={nombre:m.nombre,r:m.r}}}
+$('oCrear').onclick=()=>{if(!nombreOk())return;let c='';for(let i=0;i<4;i++)c+=pick(LETRAS_COD.split(''));entrar(c,true)};
+$('oUnirme').onclick=()=>{if(!nombreOk())return;const c=$('oCodigo').value.trim().toUpperCase().replace(/[^A-Z]/g,'');if(c.length!=4){$('oNota').textContent='El código tiene 4 letras.';$('oCodigo').focus();return}entrar(c,false)};
+$('oCodigo').onkeydown=e=>{if(e.key=='Enter')$('oUnirme').click()};
+$('oSalir').onclick=()=>salirSala();$('oFinSalir').onclick=()=>salirSala();
+function linkSala(){return BASE_URL+'?sala='+O.sala}
+async function dibujarQR(){const box=$('oQR');box.classList.add('qrimg');box.innerHTML='<div style="display:grid;place-items:center;height:100%;color:#1F332B;font-weight:700">Cargando QR…</div>';
+ try{await cargarLib('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js','qrcode');const q=qrcode(0,'M');q.addData(linkSala());q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}
+ catch{box.innerHTML=`<div style="display:grid;place-items:center;height:100%;color:#1F332B;font-weight:700;text-align:center;padding:10px">Entrá a<br>docentes360.com.ar/tutifruti<br>y poné el código</div>`}}
+$('oCompartir').onclick=()=>{const t=`¡Vení a jugar al Tutti Frutti! 🍓 Sala ${O.sala}: ${linkSala()}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+const RONDAS=[3,5,8];
+function pintaLobby(){const js=Object.entries(O.jug);
+ $('oJugTit').textContent=`Jugadores (${js.length})`;
+ $('oJugadores').innerHTML=js.map(([k,v])=>`<span class="chip${k==O.id?' on':''}">${v.host?'👑 ':''}${esc(v.nombre||'?')}</span>`).join('')||'<span class="nota">Conectando…</span>';
+ $('oConfHost').hidden=!O.host;
+ if(O.host){$('oPacks').innerHTML=[...Object.keys(PACKS),'Modo clase'].map(k=>`<button class="chip${k==O.cfg.pack?' on':''}" data-p="${k}">${k=='Modo clase'?'✏️ Las mías':'📦 '+k}</button>`).join('');
+  $('oCatsTxt').textContent=O.cfg.cats.join(' · ');
+  $('oTiempos').innerHTML=TIEMPOS.map(([s,t])=>`<button class="chip${s==O.cfg.tiempo?' on':''}" data-s="${s}">⏱ ${t}</button>`).join('');
+  $('oRondas').innerHTML=RONDAS.map(n=>`<button class="chip${n==O.cfg.rondas?' on':''}" data-n="${n}">${n} rondas</button>`).join('');
+  $('oEmpezar').disabled=js.length<2;$('oEmpezar').textContent=js.length<2?'Esperando jugadores…':'▶ Empezar';$('oEspera').textContent=''}
+ else if(!$('oEspera').textContent.startsWith('😕')){const h=js.find(([k,v])=>v.host);$('oEspera').textContent=h?`⏳ Esperando que ${h[1].nombre} empiece…`:'Conectando con la sala…'}}
+$('oPacks').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;O.cfg.pack=b.dataset.p;O.cfg.cats=(b.dataset.p=='Modo clase'?cats:PACKS[b.dataset.p]).slice(0,10);pintaLobby()};
+$('oTiempos').onclick=e=>{const b=e.target.closest('[data-s]');if(b){O.cfg.tiempo=+b.dataset.s;pintaLobby()}};
+$('oRondas').onclick=e=>{const b=e.target.closest('[data-n]');if(b){O.cfg.rondas=+b.dataset.n;pintaLobby()}};
+$('oEmpezar').onclick=()=>{O.est={fase:'lobby',ronda:0,acum:{},usadas:[]};nuevaRondaOnline()};
+function nuevaRondaOnline(){const e=O.est;const pool=FACILES.filter(l=>!(e.usadas||[]).includes(l));const l=pick(pool.length?pool:FACILES);
+ e.usadas=[...(e.usadas||[]),l];e.ronda++;e.letra=l;e.fase='juego';e.basta=null;e.res=null;e.finAt=O.cfg.tiempo?Date.now()+O.cfg.tiempo*1000+1800:0;O.anul={};enviarEstado()}
+$('oSig').onclick=()=>{if(O.host)nuevaRondaOnline()};
+$('oTerminar').onclick=()=>{if(O.host){O.est.fase='fin';enviarEstado()}};
+$('oOtra').onclick=()=>{if(O.host){O.est={fase:'lobby',ronda:0,acum:{}};enviarEstado()}};
+let ultimaFase='',ultimaRonda=-1;
+function aplicarEstado(e){O.est=e;if(e.cfg)O.cfg=e.cfg;clearInterval(O.timer);
+ if(e.fase=='lobby'){oVer('oLobby');pintaLobby()}
+ else if(e.fase=='juego'){const nueva=ultimaRonda!==e.ronda||ultimaFase!=='juego';
+  if(nueva){oVer('oJuego');$('oRondaTxt').textContent=`Ronda ${e.ronda} de ${O.cfg.rondas}`;$('oJugTxt').textContent=`${Object.keys(O.jug).length} jugando`;
+   $('oPlanilla').innerHTML=O.cfg.cats.map((c,i)=>`<div class="campo"><label for="oi${i}">${esc(c)}</label><input id="oi${i}" autocomplete="off" spellcheck="false" maxlength="30" disabled></div>`).join('');
+   $('oBasta').disabled=true;$('oLetra').textContent='?';
+   const resta=e.resta!=null?e.resta:(e.finAt?(e.finAt-Date.now())/1000:0);const fin=e.finAt?Date.now()+resta*1000:0;
+   ruleta($('oLetra'),e.letra,()=>{if(O.est!==e&&O.est.ronda!==e.ronda)return;O.cfg.cats.forEach((c,i)=>$('oi'+i).disabled=false);$('oBasta').disabled=false;$('oi0')&&$('oi0').focus({preventScroll:true});
+    O.timer=setInterval(()=>{if(!fin){$('oReloj').textContent='∞';return}const r=Math.max(0,(fin-Date.now())/1000);$('oReloj').textContent=fmt(r);$('oReloj').classList.toggle('poco',r<=10);if(r<=10&&r>0&&Math.abs(r-Math.round(r))<.13)sBeep();
+     if(r<=0){clearInterval(O.timer);if(O.host)gritarBasta('⏱ Tiempo')}},250)})}}
+ else if(e.fase=='res'){oVer('oRes');pintaRes()}
+ else if(e.fase=='fin'){oVer('oFin');pintaFin()}
+ ultimaFase=e.fase;ultimaRonda=e.ronda}
+$('oPlanilla').addEventListener('input',e=>{const i=e.target;if(i.tagName!='INPUT'||!O.est)return;const v=i.value.trim();i.classList.toggle('mal',!!v&&ini(v)!=O.est.letra)});
+$('oPlanilla').addEventListener('keydown',e=>{if(e.key=='Enter'){const n=+e.target.id.slice(2)+1;const x=$('oi'+n);if(x)x.focus();else $('oBasta').focus()}});
+function misRespuestas(){return O.cfg.cats.map((c,i)=>($('oi'+i)?$('oi'+i).value.trim():'').slice(0,30))}
+function gritarBasta(quien){const m={t:'basta',id:O.id,nombre:quien||O.nombre,ronda:O.est.ronda};mandar(m);alBasta(m)}
+$('oBasta').onclick=()=>{if(O.est&&O.est.fase=='juego')gritarBasta()};
+function alBasta(m){if(!O.est||m.ronda!==O.est.ronda||O.mandado===m.ronda)return;O.mandado=m.ronda;clearInterval(O.timer);
+ O.cfg.cats.forEach((c,i)=>$('oi'+i)&&($('oi'+i).disabled=true));$('oBasta').disabled=true;sBasta();flash(m.nombre.startsWith('⏱')?'¡TIEMPO!':'¡BASTA!');
+ $('oJugTxt').textContent=m.nombre.startsWith('⏱')?'Se terminó el tiempo':`¡${m.nombre} cantó BASTA!`;
+ const r={t:'resp',id:O.id,nombre:O.nombre,ronda:m.ronda,r:misRespuestas()};
+ if(O.host){recibir(r);O.est.bastaPor=m.nombre;setTimeout(()=>{if(O.est.ronda===m.ronda)calcular()},2600)}else{mandar(r);setTimeout(()=>mandar(r),900)}}
+function calcular(){const e=O.est,R=O.resps[e.ronda]||{},L=e.letra,cats_=O.cfg.cats;
+ const ids=Object.keys(R);const valida=(id,i)=>{const w=(R[id].r[i]||'').trim();return!!w&&ini(w)==L&&norm(w).length>1&&!O.anul[id+':'+i]};
+ const filas=ids.map(id=>({id,nombre:R[id].nombre,r:R[id].r,p:cats_.map(()=>0),tot:0}));
+ cats_.forEach((c,i)=>{const vs=filas.filter(f=>valida(f.id,i));vs.forEach(f=>{const n=norm(f.r[i]);const rep=vs.filter(g=>norm(g.r[i])==n).length;f.p[i]=vs.length==1?20:rep>1?5:10})});
+ filas.forEach(f=>f.tot=f.p.reduce((a,b)=>a+b,0));
+ const base=e.acumBase&&e.acumBase.ronda===e.ronda?e.acumBase.acum:JSON.parse(JSON.stringify(e.acum||{}));e.acumBase={ronda:e.ronda,acum:base};
+ const ac=JSON.parse(JSON.stringify(base));filas.forEach(f=>{ac[f.id]=ac[f.id]||{nombre:f.nombre,pts:0};ac[f.id].nombre=f.nombre;ac[f.id].pts+=f.tot});
+ e.acum=ac;e.res={filas,anul:Object.keys(O.anul)};e.fase='res';enviarEstado()}
+function pintaRes(){const e=O.est,res=e.res||{filas:[]},an=new Set(res.anul||[]);
+ $('oResTit').textContent=`Ronda ${e.ronda} · letra ${e.letra}`;
+ $('oResNota').innerHTML=(e.bastaPor?(e.bastaPor.startsWith('⏱')?'Se terminó el tiempo. ':`${esc(e.bastaPor)} cantó ¡BASTA! `):'')+'Única = 10 · Repetida = 5 · Solo uno = 20'+(O.host?' · Tocá una respuesta para anularla.':'');
+ $('oResCats').innerHTML=O.cfg.cats.map((c,i)=>`<div class="oc"><h3>${esc(c)}</h3>${res.filas.map(f=>{const w=f.r[i]||'',a=an.has(f.id+':'+i),mal=w&&ini(w)!=e.letra;
+   return`<div class="${f.id==O.id?'yo':''}">${O.host&&w?`<button class="w${a||mal?' anu':''}" data-a="${f.id}:${i}">${esc(w)}</button>`:`<span class="w${a||mal?' anu':''}">${w?esc(w):'—'}</span>`}<span class="who">${esc(f.nombre)}</span><span class="pt">${f.p[i]}</span></div>`}).join('')}</div>`).join('');
+ const tabla=Object.entries(e.acum||{}).sort((a,b)=>b[1].pts-a[1].pts);
+ $('oTabla').innerHTML=tabla.map(([id,v],k)=>`<div class="eqi${id==O.id?' yo':''}" style="display:flex"><b style="flex:1">${['🥇','🥈','🥉'][k]||'·'} ${esc(v.nombre)}</b><span class="pt">${v.pts}</span></div>`).join('');
+ $('oResHost').hidden=!O.host;const ult=e.ronda>=O.cfg.rondas;$('oSig').textContent=ult?'Ver ganador 🏆':'Siguiente ronda →';$('oSig').onclick=()=>{if(!O.host)return;if(ult){O.est.fase='fin';enviarEstado()}else nuevaRondaOnline()};
+ $('oResEspera').textContent=O.host?'':'⏳ El que creó la sala pasa a la siguiente ronda.'}
+$('oResCats').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!O.host)return;const k=b.dataset.a;if(O.anul[k])delete O.anul[k];else O.anul[k]=1;calcular()};
+function pintaFin(){const t=Object.entries(O.est.acum||{}).sort((a,b)=>b[1].pts-a[1].pts);const g=t[0];
+ $('oFinTit').textContent=g?`¡Ganó ${g[1].nombre}!`:'¡Fin del juego!';
+ $('oPodio').innerHTML=t.map(([id,v],k)=>`<div class="eqi${id==O.id?' yo':''}" style="display:flex"><b style="flex:1">${['🥇','🥈','🥉'][k]||'·'} ${esc(v.nombre)}</b><span class="pt">${v.pts}</span></div>`).join('');
+ $('oOtra').hidden=!O.host;if(g&&g[0]==O.id)sWin()}
+window.addEventListener('beforeunload',()=>{try{O.canal&&O.canal.untrack()}catch{}});
+
 /* ---------- pestañas ---------- */
-function tab(m){$('clase').hidden=m!='clase';$('compu').hidden=m!='compu';$('tClase').classList.toggle('on',m=='clase');$('tCompu').classList.toggle('on',m=='compu');store.set('tf-tab',m);
- if(m=='clase'&&V&&!V.basta&&!$('vJuego').hidden){} }
-$('tClase').onclick=()=>tab('clase');$('tCompu').onclick=()=>tab('compu');
-tab(new URLSearchParams(location.search).get('modo')=='compu'?'compu':store.get('tf-tab','clase'));
+function tab(m){['clase','compu','online'].forEach(x=>$(x).hidden=x!=m);$('tClase').classList.toggle('on',m=='clase');$('tCompu').classList.toggle('on',m=='compu');$('tOnline').classList.toggle('on',m=='online');if(m!='online')store.set('tf-tab',m)}
+$('tClase').onclick=()=>tab('clase');$('tCompu').onclick=()=>tab('compu');$('tOnline').onclick=()=>tab('online');
+{const q=new URLSearchParams(location.search),sala=(q.get('sala')||'').toUpperCase().replace(/[^A-Z]/g,'');
+ if(sala.length==4){tab('online');$('oCodigo').value=sala;$('oNota').textContent=`👋 Te invitaron a la sala ${sala}. Escribí tu nombre y tocá «Unirme».`;if(O.nombre)$('oUnirme').focus();else $('oNombre').focus()}
+ else tab(q.get('modo')=='compu'?'compu':q.get('modo')=='online'?'online':store.get('tf-tab','clase'))}
 </script>
 </body>
 </html>

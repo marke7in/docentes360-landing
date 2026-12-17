@@ -25,6 +25,10 @@
       "destination": "/oca.html"
     },
     {
+      "source": "/bingo-docente",
+      "destination": "/bingo-docente.html"
+    },
+    {
       "source": "/encuesta",
       "destination": "/encuesta.html"
     }
