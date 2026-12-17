@@ -173,6 +173,8 @@ td small{display:block;color:var(--soft);font-size:12px}
 .cantar button{min-height:50px}
 .enjuego header,.enjuego .tabs,.enjuego .topbar,.enjuego .promo{display:none!important}
 .enjuego main{padding-top:8px}
+#sacarO.pausado{background:var(--ok);animation:late .8s infinite alternate}
+.pausaJ{background:var(--o);color:var(--deep);border-radius:10px;padding:4px 8px;font-size:13px;font-weight:800;display:inline-block;margin-top:4px}
 </style>
 <script>if(/[?&]app=1/.test(location.search))document.documentElement.classList.add("enapp")</script>
 <style>.enapp .topbar,.enapp .promo{display:none!important}</style>
@@ -386,7 +388,7 @@ $('autoC').onchange=autoC;
 function pintaVelC(){$('velC').innerHTML=VELS.map(([s,t])=>`<button class="chip${s==C.vel?' on':''}" data-v="${s}">${t} · ${s}s</button>`).join('')}
 $('velC').onclick=e=>{const b=e.target.closest('[data-v]');if(b){C.vel=+b.dataset.v;pintaVelC();autoC()}};pintaVelC();
 $('reiniciarC').onclick=()=>{$('autoC').checked=false;autoC();C.sal=[];pintaC()};
-$('verifC').onclick=()=>{const v=prompt('Número del cartón (está arriba a la derecha):');const s=parseInt(v);if(!s)return;const ct=cartonPorCodigo(s);
+$('verifC').onclick=()=>{if($('autoC').checked){$('autoC').checked=false;autoC()}const v=prompt('Número del cartón (está arriba a la derecha):');const s=parseInt(v);if(!s)return;const ct=cartonPorCodigo(s);
  const Mv=numerosDe(ct).filter(n=>C.sal.includes(n)),T=ternoConMarcas(ct,Mv),L=lineaCompleta(ct,C.sal),B=bingoCompleto(ct,C.sal);const d=document.createElement('div');d.className='aviso';d.style.top='10%';d.style.width='min(560px,94vw)';
  d.innerHTML=`<div style="font-size:clamp(22px,6vw,32px);margin-bottom:10px">${B?'🏆 ¡Cartón lleno válido!':L?'✅ ¡Línea válida!':T?'✅ ¡Terno válido!':'❌ Todavía no'}</div><div class="carton">${htmlCarton(ct,numerosDe(ct).filter(n=>C.sal.includes(n)),C.sal)}</div><button class="btn" style="margin-top:12px">Cerrar</button>`;
  d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d);if(B||L||T){sGana();confeti()}else sNo()};
@@ -416,12 +418,12 @@ function pintaV(){$('cartonV').innerHTML=htmlCartones(V.cts,V.marcas,V.sal);pint
 function turnoV(){if(!V||V.pausa||V.bingo||V.girando)return;const q=[...Array(90)].map((_,i)=>i+1).filter(n=>!V.sal.includes(n));if(!q.length)return;const n=pick(q);V.girando=true;
  const yoV=V;animarBola($('bolaV'),$('numV'),n,()=>{if(V!==yoV)return;V.girando=false;V.sal.push(n);if($('autoMarcaV').checked&&numerosDeTodos(V.cts).includes(n))V.marcas.push(n);pintaV();
   V.cpu.forEach(c=>{['terno','linea','bingo'].forEach(t=>{if(!premioCerrado(V,t)&&c.cts.some(ct=>vale(t,ct,V.sal))){const r=V.sal.length;setTimeout(()=>{if(V&&!premioCerrado(V,t)&&V.sal.length<=r+1)ganaV(t,c.n)},c.reac*1000)}})})})}
-function ganaV(tipo,quien){V[tipo]=quien;if(tipo=='bingo')clearInterval(V.t);const yo=quien=='Vos';
+function ganaV(tipo,quien){V[tipo]=quien;if(tipo=='bingo')clearInterval(V.t);else{V.pausa=true;$('pausaV').textContent='▶ Seguir'}const yo=quien=='Vos';
  aviso(PREMIO[tipo].t,yo?'¡Cantaste vos! 🎉':`La cantó ${quien}`,tipo=='bingo'?4000:2600);if(yo){sGana();confeti()}else sNo();pintaV();
  if(tipo=='bingo')setTimeout(()=>{if(V&&V.bingo){$('pausaV').textContent='↺ Jugar otra vez'}},800)}
 $('cartonV').onclick=e=>{const c=e.target.closest('[data-n]');if(!c||!V)return;const n=+c.dataset.n;if(!V.sal.includes(n)){c.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:200});return}
  if(!V.marcas.includes(n)){V.marcas.push(n);sMarca();pintaV()}};
-function cantaV(tipo){if(!V)return;const M=V.marcas.filter(n=>V.sal.includes(n));const okReal=!premioCerrado(V,tipo)&&V.cts.some(ct=>vale(tipo,ct,M));
+function cantaV(tipo){if(!V)return;V.pausa=true;$('pausaV').textContent='▶ Seguir';const M=V.marcas.filter(n=>V.sal.includes(n));const okReal=!premioCerrado(V,tipo)&&V.cts.some(ct=>vale(tipo,ct,M));
  if(okReal)ganaV(tipo,'Vos');else{aviso('¡Todavía no!','Para '+PREMIO[tipo].n+' necesitás '+PREMIO[tipo].d+' marcado');sNo()}}
 $('ternoV').onclick=()=>cantaV('terno');$('lineaV').onclick=()=>cantaV('linea');$('bingoV').onclick=()=>cantaV('bingo');
 $('pausaV').onclick=()=>{if(!V)return;if(V.bingo){$('vEmpezar').click();return}V.pausa=!V.pausa;$('pausaV').textContent=V.pausa?'▶ Seguir':'⏸ Pausa'};
@@ -465,7 +467,7 @@ function recibir(m){if(!m||!m.t)return;
    if(m.aviso&&(!prev||m.aviso.k!==(prev.aviso||{}).k)){aviso(m.aviso.txt,m.aviso.sub,m.aviso.tipo=='bingo'?4200:2800);if(m.aviso.ok)mostrarRegalos(m.aviso.id,m.aviso.nombre,m.aviso.tipo);if(m.aviso.id==O.id&&m.aviso.ok){sGana();confeti()}else if(m.aviso.ok===false)sNo();else tone(500,.2,'triangle')}
    if(nuevaBola){const n=m.sal[m.sal.length-1];O.girando=true;animarBola($('bolaJ'),$('numJ'),n,()=>{O.girando=false;autoMarcarJ();pintaJ()})}else{autoMarcarJ();pintaJ()}}
  else if(m.t=='canto'&&O.host)verificarCanto(m)}
-function verificarCanto(m){const e=O.est,cts=(m.codigos||[m.seed]).slice(0,6).map(cartonPorCodigo),M=(m.marcas||[]).filter(n=>e.sal.includes(n));
+function verificarCanto(m){O.est.pausa=true;clearInterval(O.auto);O.auto=null;const e=O.est,cts=(m.codigos||[m.seed]).slice(0,6).map(cartonPorCodigo),M=(m.marcas||[]).filter(n=>e.sal.includes(n));
  if(!PREMIO[m.tipo])return;const ok=!premioCerrado(e,m.tipo)&&cts.some(ct=>vale(m.tipo,ct,M));
  const nom=O.jug[m.id]?O.jug[m.id].nombre:m.nombre;const tipoTxt=PREMIO[m.tipo].t;
  if(ok){e[m.tipo]=nom;if(m.tipo=='bingo'){clearInterval(O.auto);O.auto=null;$('autoO').checked=false}}
@@ -484,11 +486,11 @@ async function dibujarQR(){const box=$('oQR');box.innerHTML='<div style="display
 $('oCompartir').onclick=()=>{const t=`¡Vení a jugar al Bingo! 🎱 Sala ${O.sala}: ${linkSala()}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
 function pintaJugadores(){const js=Object.entries(O.jug).filter(([k,v])=>!v.host);$('oJugTit').textContent=`Jugadores (${js.length})`;$('oJugadores').innerHTML=js.map(([k,v])=>`<span class="chip">${esc(v.nombre||'?')}</span>`).join('')||'<span class="nota">Todavía no entró nadie</span>'}
 function pintaHost(){const e=O.est;pintaHJ();$('ctO').innerHTML=MODOS_CT.map(([k,t])=>`<button class="chip${k==(e.modoCt||'1')?' on':''}" data-c="${k}" ${e.sal.length?'disabled':''}>🎫 ${t}</button>`).join('');$('ctOtit').textContent=e.sal.length?'Cartones por jugador (ya empezó)':'Cartones por jugador';pintaTablero($('tabO'),e.sal);pintaUltimas($('ultO'),e.sal);if(!O.girando)$('numO').textContent=e.sal.length?e.sal[e.sal.length-1]:'🎱';$('premO').innerHTML=premiosHtml(e);$('sacarO').disabled=O.girando||!!e.bingo||e.sal.length>=90;
- $('sacarO').textContent=e.bingo?'🏆 ¡Hubo cartón lleno!':'🎱 Sacar bolilla'}
-function sacarO(){const e=O.est;if(O.girando||e.bingo||e.sal.length>=90)return;const q=[...Array(90)].map((_,i)=>i+1).filter(n=>!e.sal.includes(n));const n=pick(q);
+ $('sacarO').textContent=e.bingo?'🏆 ¡Hubo cartón lleno!':e.pausa?'▶ Continuar el juego':'🎱 Sacar bolilla';if(e.pausa&&!e.bingo)$('sacarO').disabled=false;$('sacarO').classList.toggle('pausado',!!e.pausa&&!e.bingo)}
+function sacarO(){const e=O.est;if(e.pausa){e.pausa=false;pintaHost();mandarEstado();if($('autoO').checked&&!O.auto)O.auto=setInterval(sacarO,6000);return}if(O.girando||e.bingo||e.sal.length>=90)return;const q=[...Array(90)].map((_,i)=>i+1).filter(n=>!e.sal.includes(n));const n=pick(q);
  O.girando=true;e.sal.push(n);mandarEstado();$('sacarO').disabled=true;animarBola($('bolaO'),$('numO'),n,()=>{O.girando=false;if($('autoMarcaH').checked&&O.hj&&numerosDeTodos(O.ctsH).includes(n)&&!O.marcasH.includes(n))O.marcasH.push(n);pintaHost();if($('vozO').checked)decir(cantarNum(n))})}
 $('sacarO').onclick=sacarO;
-$('autoO').onchange=()=>{clearInterval(O.auto);O.auto=$('autoO').checked?setInterval(sacarO,6000):null};
+$('autoO').onchange=()=>{clearInterval(O.auto);O.auto=$('autoO').checked&&!O.est.pausa?setInterval(sacarO,6000):null};
 $('ctO').onclick=ev=>{const b=ev.target.closest('[data-c]');if(!b||O.est.sal.length)return;O.est.modoCt=b.dataset.c;repartirHJ();store.set('bg-cth',O.est.modoCt);pintaHost();mandarEstado()};
 /* el que canta también puede jugar */
 O.hj=false;O.ctsH=[];O.marcasH=[];
@@ -509,7 +511,7 @@ function verRegalo(m,mio){const n=mio?3:5;for(let i=0;i<n;i++){const e=document.
  const t=document.createElement('div');t.className='toastR';t.textContent=m.paraId===O.id?`${m.de} te mandó ${m.r}`:`${m.de} → ${m.r} → ${m.para}`;document.querySelectorAll('.toastR').forEach(x=>x.remove());document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
  if(m.paraId===O.id){tone(880,.12,'triangle',.12);tone(1175,.18,'triangle',.12,.1)}}
 $('oNueva').onclick=()=>{clearInterval(O.auto);O.auto=null;$('autoO').checked=false;O.est={sal:[],terno:null,linea:null,bingo:null,partida:(O.est.partida||1)+1,modoCt:O.est.modoCt||'1'};repartirHJ();pintaHost();mandarEstado()};
-function pintaJ(){document.body.classList.toggle('enjuego',!$('oJug').hidden);const e=O.est||{sal:[]};$('cartonJ').innerHTML=htmlCartones(O.cts,O.marcas,e.sal);$('ctJ').innerHTML=`<span class="chip on">🎫 ${MODOS_CT.find(x=>x[0]==O.modoCt)[1]}</span>`;$('ctJ').hidden=!!(e.sal&&e.sal.length);pintaUltimas($('ultJ'),e.sal,5);if(!O.girando)$('numJ').textContent=e.sal.length?e.sal[e.sal.length-1]:'?';
+function pintaJ(){document.body.classList.toggle('enjuego',!$('oJug').hidden);const e=O.est||{sal:[]};{const t=$('oEstadoJ');const base=`Sala ${O.sala} · ${esc(O.nombre)}`;if(!t.textContent.startsWith('😕'))t.innerHTML=base+(e.pausa&&!e.bingo?'<br><span class="pausaJ">⏸ Pausa: revisando el canto</span>':'')}$('cartonJ').innerHTML=htmlCartones(O.cts,O.marcas,e.sal);$('ctJ').innerHTML=`<span class="chip on">🎫 ${MODOS_CT.find(x=>x[0]==O.modoCt)[1]}</span>`;$('ctJ').hidden=!!(e.sal&&e.sal.length);pintaUltimas($('ultJ'),e.sal,5);if(!O.girando)$('numJ').textContent=e.sal.length?e.sal[e.sal.length-1]:'?';
  $('premJ').innerHTML=premiosHtml(e);['terno','linea','bingo'].forEach(t=>$(t+'J').disabled=!O.est||premioCerrado(e,t));$('oCambiar').disabled=!!(e.sal&&e.sal.length)}
 
 $('cartonJ').onclick=ev=>{const c=ev.target.closest('[data-n]');if(!c||!O.est)return;const n=+c.dataset.n;if(!O.est.sal.includes(n)){c.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:200});return}
