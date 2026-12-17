@@ -108,7 +108,33 @@ textarea{width:100%;min-height:130px;border-radius:12px;border:2px solid transpa
 <h1>Globos<span>Adiviná la palabra antes de que la canasta toque el piso</span></h1>
 <div class="row"><button class="ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button class="ico" id="snd" aria-label="Sonido">🔊</button></div>
 </header>
-<div class="tabs" role="tablist"><button id="tClase" class="on">🏫 Modo clase</button><button id="tCompu">🤖 Vs la compu</button></div>
+<div class="tabs" role="tablist" style="grid-template-columns:1fr 1fr 1fr"><button id="tClase" class="on">🏫 Clase</button><button id="tCompu">🤖 Compu</button><button id="tOnline">📲 En línea</button></div>
+
+<!-- en línea -->
+<section class="card" id="confOnline" hidden>
+<div id="onInicio">
+<h2>Jugá en línea, cada uno con su celu</h2>
+<p style="margin:0 0 12px;color:var(--soft)">Uno crea la sala y elige las palabras. Los demás escanean el <b style="color:var(--ink)">QR</b> y entran. Por turno, cada uno adivina una palabra desde su celu y todos ven cómo se revientan los globos.</p>
+<p class="lbl" style="margin-top:0">Tu nombre</p>
+<div class="eqi"><input id="onNombre" maxlength="16" placeholder="Ej: Seño Lau"></div>
+<button class="btn big" id="onCrear">➕ Crear sala</button>
+<p class="lbl">¿Te pasaron un código?</p>
+<div class="eqi"><input id="onCodigo" maxlength="4" placeholder="ABCD" style="text-align:center;letter-spacing:.2em;text-transform:uppercase"><button class="btn" id="onUnirme" style="min-width:110px;background:var(--o);color:var(--deep)">Unirme</button></div>
+<p class="nota" id="onNota"></p>
+</div>
+<div id="onLobby" hidden style="text-align:center">
+<p class="lbl" style="margin:0 0 6px">Sala</p>
+<div style="font:700 48px/1 Fraunces,Georgia,serif;letter-spacing:.12em;color:var(--o)" id="onSala">····</div>
+<div id="onQRbox"><div id="onQR" style="background:#fff;border-radius:16px;padding:10px;width:min(220px,60vw);margin:12px auto 6px;aspect-ratio:1"></div>
+<p class="nota" style="margin:0">Escaneá con la cámara del celu para entrar</p>
+<button class="chip" id="onCompartir" style="margin-top:8px">📲 Mandar link</button></div>
+<p class="lbl" style="margin-top:14px" id="onJugTit">Jugadores</p>
+<div class="chips" id="onJugadores" style="justify-content:center"></div>
+<p class="nota" id="onEspera" style="font-size:16px"></p>
+<p class="nota" id="onHostNota" hidden style="text-align:left">Abajo elegí las palabras (o una categoría) y la cantidad de globos. Cada jugador adivina una palabra por turno.</p>
+<button class="btn alt big" id="onSalir" style="margin-top:10px">Salir de la sala</button>
+</div>
+</section>
 
 <!-- configuración modo clase -->
 <section class="card" id="confClase">
@@ -118,9 +144,9 @@ textarea{width:100%;min-height:130px;border-radius:12px;border:2px solid transpa
 <div class="row" style="margin-top:8px"><button class="chip" id="verPal">👁 Mostrar / ocultar</button><span class="nota" id="cuentaPal" style="margin:0"></span></div>
 <p class="lbl">…o usá una categoría lista</p>
 <div class="chips" id="catsClase"></div>
-<p class="lbl">Equipos (se turnan en cada palabra)</p>
+<div id="eqBox"><p class="lbl">Equipos (se turnan en cada palabra)</p>
 <div id="eqList"></div>
-<div class="row"><button class="btn alt" id="eqAdd">+ Equipo</button></div>
+<div class="row"><button class="btn alt" id="eqAdd">+ Equipo</button></div></div>
 <p class="lbl">Globos</p>
 <div class="chips" id="globosClase"></div>
 <button class="btn big" id="empClase" style="margin-top:16px">🎈 Empezar</button>
@@ -158,6 +184,7 @@ textarea{width:100%;min-height:130px;border-radius:12px;border:2px solid transpa
 <div>
 <div class="palabra" id="palabra"></div>
 <p class="pista" id="pista" hidden></p>
+<p class="pista" id="turnoOn" hidden></p>
 <div class="teclado" id="teclado"></div>
 <div class="card fin" id="fin" hidden style="margin-top:12px">
 <h2 id="finTit"></h2><p id="finTxt" style="color:var(--soft);margin:0 0 12px"></p>
@@ -202,6 +229,8 @@ const DIFS={'Fácil':{g:6,f:p=>p.length<=6},'Normal':{g:6,f:p=>p.length>=5&&p.le
 let modo=store.get('gl-modo','clase'),catClase=store.get('gl-catc',null),catCompu=store.get('gl-catv',CATS[0]),dif=store.get('gl-dif','Normal'),nGlob=store.get('gl-n',6);
 let equipos=store.get('gl-eq',['Equipo 1','Equipo 2']),verPal=false;
 let J=null;
+const R={host:false,cliente:false,canal:null,sb:null,id:Math.random().toString(36).slice(2,10),jug:{},ids:[],t:null,partida:0};
+function sync(){if(!R.host||!R.canal||!J||!J.online||R.t)return;R.t=setTimeout(()=>{R.t=null;mandar(foto())},50)}
 $('misPal').value=store.get('gl-pal','');
 function pintaConf(){
  $('catsClase').innerHTML=CATS.map(c=>`<button class="chip${c==catClase?' on':''}" data-c="${c}">${c}</button>`).join('');
@@ -225,9 +254,10 @@ $('eqList').oninput=e=>{const i=e.target.dataset.i;if(i!=null){equipos[+i]=e.tar
 $('eqList').onclick=e=>{const b=e.target.closest('[data-q]');if(b){equipos.splice(+b.dataset.q,1);pintaConf()}};
 $('eqAdd').onclick=()=>{if(equipos.length<6){equipos.push('Equipo '+(equipos.length+1));pintaConf()}};
 
-function tab(m){modo=m;store.set('gl-modo',m);$('tClase').classList.toggle('on',m=='clase');$('tCompu').classList.toggle('on',m=='compu');
- $('juego').hidden=true;$('confClase').hidden=m!='clase';$('confCompu').hidden=m!='compu';pintaConf()}
-$('tClase').onclick=()=>tab('clase');$('tCompu').onclick=()=>tab('compu');
+function tab(m){if(m!='online'&&R.canal)salirSala(true);modo=m;if(m!='online')store.set('gl-modo',m);$('tClase').classList.toggle('on',m=='clase');$('tCompu').classList.toggle('on',m=='compu');$('tOnline').classList.toggle('on',m=='online');
+ $('juego').hidden=true;$('confOnline').hidden=m!='online';$('confClase').hidden=!(m=='clase'||(m=='online'&&R.host));$('confCompu').hidden=m!='compu';$('eqBox').hidden=m=='online';
+ $('empClase').textContent=m=='online'?(Object.keys(R.jug).length<2?'Esperando jugadores…':'🎈 Empezar'):'🎈 Empezar';$('empClase').disabled=m=='online'&&Object.keys(R.jug).length<2;$('fin').querySelector('#sig').hidden=false;pintaConf()}
+$('tClase').onclick=()=>tab('clase');$('tCompu').onclick=()=>tab('compu');$('tOnline').onclick=()=>tab('online');
 
 /* ---- escena ---- */
 const COLS=['#F07A63','#E8B94A','#7FB89A','#6FA8DC','#C58BE0','#F29BC0','#FF9F43','#4ECDC4'];
@@ -243,27 +273,30 @@ function burbuja(t,ms=1400){const b=$('burbuja');b.textContent=t;b.hidden=false;
 /* ---- juego ---- */
 const FILAS=['qwertyuiop','asdfghjklñ','zxcvbnm'];
 function armarTeclado(){$('teclado').innerHTML=FILAS.map(f=>`<div>${f.split('').map(l=>`<button data-l="${l}" aria-label="Letra ${l.toUpperCase()}">${l.toUpperCase()}</button>`).join('')}</div>`).join('')}
-$('teclado').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!b.disabled)probar(b.dataset.l)};
-document.addEventListener('keydown',e=>{if($('juego').hidden||!J||J.estado!='juega'||e.ctrlKey||e.metaKey||e.altKey)return;if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;const l=base(e.key);if(/^[a-zñ]$/.test(l)){e.preventDefault();probar(l)}});
+$('teclado').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||b.disabled)return;if(R.cliente){pedirLetra(b.dataset.l);return}if(J&&J.online&&R.ids[J.turno]!==R.id){burbuja(`Le toca a ${equipos[J.turno]} 📲`);return}probar(b.dataset.l)};
+document.addEventListener('keydown',e=>{if($('juego').hidden||!J||(J.estado!='juega'&&!R.cliente)||e.ctrlKey||e.metaKey||e.altKey)return;if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;const l=base(e.key);if(/^[a-zñ]$/.test(l)){e.preventDefault();if(R.cliente)pedirLetra(l);else if(!(J.online&&R.ids[J.turno]!==R.id))probar(l)}});
 
 function empezar(){let lista;
- if(modo=='clase'){const pr=propias();lista=pr.length?pr:catClase?listaCat(catClase):null;if(!lista){$('misPal').focus();$('cuentaPal').textContent='✏️ Escribí al menos una palabra o elegí una categoría';return}
+ if(modo=='online'){if(!R.host)return;const js=jugadoresOrdenados();if(js.length<2)return;const pr=propias();lista=pr.length?pr:catClase?listaCat(catClase):null;if(!lista){$('misPal').focus();$('cuentaPal').textContent='✏️ Escribí al menos una palabra o elegí una categoría';return}
+  R.ids=js.map(([k])=>k);equipos=js.map(([k,v])=>v.nombre||'Jugador');R.partida++;J={modo:'clase',online:true,cola:shuffle(lista),g:nGlob,pts:equipos.map(()=>0),turno:-1,hechas:0,total:lista.length}}
+ else if(modo=='clase'){const pr=propias();lista=pr.length?pr:catClase?listaCat(catClase):null;if(!lista){$('misPal').focus();$('cuentaPal').textContent='✏️ Escribí al menos una palabra o elegí una categoría';return}
   equipos=equipos.map(e=>e.trim()||'Equipo').slice(0,6);J={modo,cola:shuffle(lista),g:nGlob,pts:equipos.map(()=>0),turno:-1,hechas:0,total:lista.length}}
  else{const pool=(catCompu=='*'?CATS.flatMap(listaCat):listaCat(catCompu)).filter(x=>DIFS[dif].f(base(x.p)));J={modo,cola:shuffle(pool),g:DIFS[dif].g,racha:0,total:pool.length,hechas:0}}
- $('confClase').hidden=$('confCompu').hidden=true;$('juego').hidden=false;armarTeclado();nueva()}
+ $('confClase').hidden=$('confCompu').hidden=true;$('confOnline').hidden=true;$('juego').hidden=false;armarTeclado();nueva()}
 $('empClase').onclick=empezar;$('empCompu').onclick=empezar;
 
 function nueva(){if(!J.cola.length){finJuego();return}
  const w=J.cola.shift();J.w=w.p;J.h=w.h;J.usadas=new Set();J.err=0;J.estado='juega';J.hechas++;
- if(J.modo=='clase')J.turno=(J.turno+1)%equipos.length;
- armarGlobos(J.g);$('pasajero').textContent=pick(['🧸','🐱','🐶','🐰','🐻','🦊']);$('burbuja').hidden=true;
+ if(J.modo=='clase'){J.turno=(J.turno+1)%equipos.length;if(J.online){let v=0;while(!R.jug[R.ids[J.turno]]&&v++<equipos.length)J.turno=(J.turno+1)%equipos.length}}
+ J.pas=pick(['🧸','🐱','🐶','🐰','🐻','🦊']);
+ armarGlobos(J.g);$('pasajero').textContent=J.pas;$('burbuja').hidden=true;
  const g=$('grupo');g.classList.remove('bajar','subir');g.style.transition='none';g.style.transform='translateY(330px)';void g.getBoundingClientRect();g.style.transition='';moverGrupo();
  armarTeclado();pintaPalabra();$('fin').hidden=true;$('teclado').hidden=false;
  const ph=J.modo=='clase'?(J.h||''):J.h;$('pista').hidden=!ph;$('pista').innerHTML=ph?`Pista: <b>${esc(ph)}</b>`:'';
  pintaEstado()}
 function letrasDe(w){return[...new Set(base(w).replace(/[^a-zñ]/g,'').split(''))]}
 function pintaPalabra(rev){$('palabra').innerHTML=J.w.split(' ').map(par=>`<div class="pal">${[...par].map(ch=>{const b=base(ch);if(!/[a-zñ]/.test(b))return`<b>${esc(ch)}</b>`;const ok=J.usadas.has(b);return`<b class="${ok&&J.ult==b?'ve':''}${!ok&&rev?' falta':''}">${ok||rev?esc(ch):''}</b>`}).join('')}</div>`).join('')}
-function pintaEstado(){
+function pintaEstado(){sync();
  if(J.modo=='clase'){$('eqsJuego').innerHTML=equipos.map((e,i)=>`<div class="eqp${i==J.turno&&J.estado=='juega'?' turno':''}">${esc(e)} <span>${J.pts[i]}</span></div>`).join('');$('info').innerHTML=`Palabra <b>${J.hechas}</b> de ${J.total}`}
  else{$('eqsJuego').innerHTML=`<div class="eqp">🔥 Racha <span>${J.racha}</span></div>`;$('info').innerHTML=`🎈 <b>${J.g-J.err}</b> de ${J.g}`}
  if(J.modo=='clase'&&J.estado=='juega')$('info').innerHTML+=` · 🎈 <b>${J.g-J.err}</b>`}
@@ -283,7 +316,7 @@ function perder(){sPierde();pintaPalabra(true);let tit,txt;
  if(J.modo=='clase'){tit='La canasta aterrizó';txt=`${esc(equipos[J.turno])} no suma esta vez. La palabra era «${esc(J.w)}».`}
  else{const r=store.get('gl-rec',{});tit='La canasta aterrizó 🧺';txt=`La palabra era «${esc(J.w)}». Racha final: ${J.racha}${r[dif]?` · tu mejor: ${r[dif]}`:''}.`;J.racha=0}
  mostrarFin(tit,txt)}
-function mostrarFin(tit,txt){$('teclado').hidden=true;$('finTit').innerHTML=tit;$('finTxt').innerHTML=txt;$('fin').hidden=false;
+function mostrarFin(tit,txt){setTimeout(sync,0);$('teclado').hidden=true;$('finTit').innerHTML=tit;$('finTxt').innerHTML=txt;$('fin').hidden=false;
  $('sig').textContent=J.cola.length?'Siguiente palabra →':J.modo=='clase'?'Ver resultado 🏁':'Jugar de nuevo ↺';$('share').hidden=J.modo!='compu';pintaEstado();
  setTimeout(()=>$('fin').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 function finJuego(){if(J.modo=='compu'){empezar();return}
@@ -291,12 +324,87 @@ function finJuego(){if(J.modo=='compu'){empezar();return}
  $('teclado').hidden=true;$('palabra').innerHTML='';$('pista').hidden=true;
  $('finTit').innerHTML=max==0?'¡Fin del juego!':gan.length>1?'¡Empate! 🤝':`🏆 ¡Ganó ${esc(gan[0])}!`;
  $('finTxt').innerHTML=equipos.map((e,i)=>`${esc(e)}: <b style="color:var(--o)">${J.pts[i]}</b>`).join(' · ');
- $('sig').textContent='Jugar de nuevo ↺';$('fin').hidden=false;J.estado='fin';J.cola=[];J.reinicio=true;if(max>0){sGana();confeti()}pintaEstado()}
+ $('sig').textContent='Jugar de nuevo ↺';$('fin').hidden=false;J.estado='fin';setTimeout(sync,0);J.cola=[];J.reinicio=true;if(max>0){sGana();confeti()}pintaEstado()}
 $('sig').onclick=()=>{if(J.reinicio){empezar();return}if(!J.cola.length&&J.modo=='clase'){finJuego();return}nueva()};
-$('salir').onclick=()=>tab(modo);
+$('salir').onclick=()=>{if(R.host&&J&&J.online){J.online=false;mandar({t:'est',juego:false,partida:R.partida})}if(R.cliente){salirSala()}tab(modo)};
 $('share').onclick=()=>{const t=`Jugué a Globos 🎈 y salvé ${J.racha||store.get('gl-rec',{})[dif]||0} palabras seguidas en nivel ${dif}. ¿Me ganás? https://docentes360.com.ar/globos`;
  if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
-tab(new URLSearchParams(location.search).get('modo')=='compu'?'compu':modo);
+
+/* =============== EN LÍNEA =============== */
+const SUPA_URL='https://tgfjjgffehkjgrlgfqnl.supabase.co';
+const SUPA_KEY='sb_publishable_lCLcocDDx9cpE8ov6onUHA_RAjpaAt1';
+const LETRAS_COD='ABCDEFGHJKLMNPQRSTUVWXYZ';
+function mandar(m){if(R.canal)R.canal.send({type:'broadcast',event:'m',payload:m}).catch(()=>{})}
+function foto(){const fin=!$('fin').hidden;const juega=J.estado=='juega';
+ return{t:'est',juego:true,partida:R.partida,eq:equipos,ids:R.ids,pts:J.pts,turno:J.turno,hechas:J.hechas,total:J.total,g:J.g,err:J.err,estado:J.estado,pas:J.pas,
+  mask:J.estado=='fin'?'':juega?[...J.w].map(ch=>{const b=base(ch);return/[a-zñ]/.test(b)&&!J.usadas.has(b)?'_':ch}).join(''):J.w,
+  usadas:[...(J.usadas||[])],buenas:[...(J.usadas||[])].filter(l=>letrasDe(J.w||'').includes(l)),pista:$('pista').hidden?'':$('pista').innerHTML,
+  fin,finTit:$('finTit').innerHTML,finTxt:$('finTxt').innerHTML}}
+function cargarLib(src,glob){return new Promise((ok,mal)=>{if(window[glob])return ok();const sc=document.createElement('script');sc.src=src;sc.onload=()=>ok();sc.onerror=()=>mal();document.head.appendChild(sc)})}
+async function conectar(){if(R.sb)return R.sb;$('onNota').textContent='Conectando…';
+ try{await cargarLib('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js','supabase');R.sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:false,autoRefreshToken:false}});$('onNota').textContent='';return R.sb}
+ catch(e){$('onNota').textContent='No se pudo conectar. Revisá tu internet y probá de nuevo.';return null}}
+$('onNombre').value=store.get('tf-nombre','');
+function nombreOk(){const n=$('onNombre').value.trim();if(!n){$('onNombre').focus();$('onNota').textContent='✏️ Escribí tu nombre para que los demás te reconozcan.';return null}store.set('tf-nombre',n.slice(0,16));return n.slice(0,16)}
+async function entrarSala(sala,host){const nombre=nombreOk();if(!nombre)return;const sb=await conectar();if(!sb)return;await salirSala(true);
+ R.sala=sala;R.host=host;R.cliente=!host;R.jug={};R.hostVisto=host;R.palabraVista=null;R.unido=Date.now();
+ const c=sb.channel('globos-'+sala,{config:{presence:{key:R.id},broadcast:{self:false}}});R.canal=c;
+ c.on('presence',{event:'sync'},()=>{const st=c.presenceState(),j={};for(const k in st){if(st[k][0])j[k]=st[k][0]}R.jug=j;const hh=Object.values(j).some(v=>v.host);if(hh)R.hostVisto=true;
+   if(R.host){const nuevos=Object.keys(j).filter(k=>!R.vistos||!R.vistos.has(k));R.vistos=new Set(Object.keys(j));if(nuevos.length&&J&&J.online)mandar(foto());if($('juego').hidden)tab('online')}
+   pintaLobbyOnline();if(R.cliente&&R.hostVisto&&!hh)$('onEspera').textContent='😕 El que creó la sala se desconectó.'});
+ c.on('broadcast',{event:'m'},({payload})=>recibir(payload));
+ c.subscribe(async st=>{if(st==='SUBSCRIBED'){await c.track({nombre,host,t:R.unido});if(!host)mandar({t:'hola'})}});
+ $('onSala').textContent=sala;$('onInicio').hidden=true;$('onLobby').hidden=false;$('onQRbox').hidden=!host;$('onHostNota').hidden=!host;if(host)dibujarQR();tab('online');pintaLobbyOnline();
+ try{history.replaceState(null,'',location.pathname+'?sala='+sala+(/[?&]app=1/.test(location.search)?'&app=1':''))}catch{}}
+async function salirSala(silencio){const c=R.canal;R.canal=null;R.host=false;R.cliente=false;if(c){try{await c.untrack()}catch{}try{await R.sb.removeChannel(c)}catch{}}
+ $('onInicio').hidden=false;$('onLobby').hidden=true;if(!silencio){try{history.replaceState(null,'',location.pathname+(/[?&]app=1/.test(location.search)?'?app=1':''))}catch{}tab('online')}}
+$('onCrear').onclick=()=>{let c='';for(let i=0;i<4;i++)c+=pick(LETRAS_COD.split(''));entrarSala(c,true)};
+$('onUnirme').onclick=()=>{const c=$('onCodigo').value.trim().toUpperCase().replace(/[^A-Z]/g,'');if(c.length!=4){$('onNota').textContent='El código tiene 4 letras.';return}entrarSala(c,false)};
+$('onCodigo').onkeydown=e=>{if(e.key=='Enter')$('onUnirme').click()};
+$('onSalir').onclick=()=>salirSala();
+const linkSala=()=>'https://docentes360.com.ar/globos?sala='+R.sala;
+async function dibujarQR(){const box=$('onQR');box.innerHTML='';try{await cargarLib('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js','qrcode');const q=qrcode(0,'M');q.addData(linkSala());q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});const sv=box.querySelector('svg');if(sv){sv.style.width='100%';sv.style.height='100%';sv.style.display='block'}}
+ catch{box.innerHTML='<div style="display:grid;place-items:center;height:100%;color:#1F332B;font-weight:700;text-align:center">docentes360.com.ar/globos<br>código '+R.sala+'</div>'}}
+$('onCompartir').onclick=()=>{const t=`¡Vení a jugar a Globos! 🎈 Sala ${R.sala}: ${linkSala()}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+function jugadoresOrdenados(){return Object.entries(R.jug).sort((a,b)=>(b[1].host?1:0)-(a[1].host?1:0)||(a[1].t||0)-(b[1].t||0)).slice(0,10)}
+function pintaLobbyOnline(){if(!R.canal)return;const js=jugadoresOrdenados();$('onJugTit').textContent=`Jugadores (${js.length})`;
+ $('onJugadores').innerHTML=js.map(([k,v])=>`<span class="chip${k==R.id?' on':''}">${v.host?'👑 ':''}${esc(v.nombre||'?')}</span>`).join('');
+ if(R.host){$('onEspera').textContent='';if(modo=='online'&&$('juego').hidden){$('empClase').disabled=js.length<2;$('empClase').textContent=js.length<2?'Esperando jugadores…':'🎈 Empezar'}}
+ else if(!$('onEspera').textContent.startsWith('😕')){const h=js.find(([k,v])=>v.host);$('onEspera').textContent=h?`⏳ Esperando que ${h[1].nombre} empiece…`:'Conectando con la sala…'}}
+function recibir(m){if(!m||!m.t)return;
+ if(R.host){if(m.t=='hola'&&J&&J.online)mandar(foto());else if(m.t=='letra'&&J&&J.online&&J.estado=='juega'&&R.ids[J.turno]===m.id&&/^[a-zñ]$/.test(m.l))probar(m.l);return}
+ if(m.t=='est')espejo(m)}
+/* ---- cliente ---- */
+function pedirLetra(l){if(!R.miTurno||!J||J.estado!='juega'||J.usadas.has(l))return;mandar({t:'letra',id:R.id,l})}
+function espejo(m){
+ if(!m.juego){$('juego').hidden=true;tab('online');return}
+ $('confOnline').hidden=true;$('confClase').hidden=true;$('confCompu').hidden=true;$('juego').hidden=false;
+ equipos=m.eq;R.ids=m.ids;
+ const clave=m.partida+'-'+m.hechas;const nuevaPal=R.palabraVista!==clave;
+ if(nuevaPal){R.palabraVista=clave;J={modo:'clase',online:true,g:m.g,err:0,estado:'juega',usadas:new Set(),pts:m.pts,turno:m.turno,hechas:m.hechas,total:m.total,w:'',pas:m.pas};
+  armarGlobos(m.g);$('pasajero').textContent=m.pas||'🧸';$('burbuja').hidden=true;const g=$('grupo');g.classList.remove('bajar','subir');g.style.transition='none';g.style.transform='translateY(330px)';void g.getBoundingClientRect();g.style.transition='';moverGrupo();armarTeclado()}
+ const antesErr=J.err,antesEst=J.estado;
+ for(let i=antesErr;i<m.err;i++){const gb=$('gb'+i);if(gb)gb.classList.add('pop');$('hl'+i)&&$('hl'+i).classList.add('off');sPop()}
+ Object.assign(J,{g:m.g,err:m.err,estado:m.estado,pts:m.pts,turno:m.turno,hechas:m.hechas,total:m.total,usadas:new Set(m.usadas)});
+ if(m.err>antesErr){if(m.estado=='pierde'){burbuja('¡Uy, aterrizamos!');moverGrupo('bajar')}else{burbuja(pick(['¡Pop!','¡Uy!','¡Ojo!']));moverGrupo()}}
+ if(m.estado=='gana'&&antesEst!='gana'){sGana();burbuja('¡Arriba! 🎉',2500);setTimeout(()=>moverGrupo('subir'),500);if(R.ids[m.turno]===R.id)confeti()}
+ if(m.estado=='pierde'&&antesEst!='pierde'&&m.err<=antesErr){moverGrupo('bajar')}
+ const nuevaBuena=m.buenas.some(l=>!(R.buenasVistas||[]).includes(l));R.buenasVistas=m.buenas;if(nuevaBuena&&!nuevaPal)sBien();
+ $('palabra').innerHTML=m.mask?m.mask.split(' ').map(par=>`<div class="pal">${[...par].map(ch=>ch=='_'?'<b></b>':`<b class="${m.estado=='pierde'&&!m.usadas.includes(base(ch))?'falta':''}">${esc(ch)}</b>`).join('')}</div>`).join(''):'';
+ $('pista').hidden=!m.pista;$('pista').innerHTML=m.pista;
+ document.querySelectorAll('#teclado [data-l]').forEach(b=>{const l=b.dataset.l;b.classList.toggle('bien',m.buenas.includes(l));b.classList.toggle('mal',m.usadas.includes(l)&&!m.buenas.includes(l));b.disabled=m.usadas.includes(l)});
+ R.miTurno=m.estado=='juega'&&R.ids[m.turno]===R.id;
+ $('turnoOn').hidden=m.estado!='juega';$('turnoOn').innerHTML=R.miTurno?'<b>¡Te toca! Elegí una letra</b>':`Está adivinando <b>${esc(equipos[m.turno]||'')}</b>…`;
+ $('teclado').hidden=m.fin;$('teclado').style.opacity=R.miTurno?1:.45;
+ if(R.miTurno&&!R.avisado){R.avisado=true;tone(880,.15,'triangle',.14);try{navigator.vibrate&&navigator.vibrate(120)}catch{}}if(!R.miTurno)R.avisado=false;
+ $('fin').hidden=!m.fin;$('finTit').innerHTML=m.finTit;$('finTxt').innerHTML=m.finTxt+(m.fin?'<br><small>El que creó la sala pasa a la siguiente.</small>':'');$('sig').hidden=true;$('share').hidden=true;$('salir').textContent='Salir de la sala';
+ pintaEstado()}
+/* host: mostrar de quién es el turno */
+const nuevaOrig=nueva;nueva=function(){nuevaOrig();if(J&&J.online){$('turnoOn').hidden=false;$('turnoOn').innerHTML=R.ids[J.turno]===R.id?'<b>¡Te toca! Elegí una letra</b>':`Adivina <b>${esc(equipos[J.turno])}</b> desde su celu 📲`;sync()}else $('turnoOn').hidden=true};
+window.addEventListener('beforeunload',()=>{try{R.canal&&R.canal.untrack()}catch{}});
+{const q=new URLSearchParams(location.search),sala=(q.get('sala')||'').toUpperCase().replace(/[^A-Z]/g,'');
+ if(sala.length==4){$('onCodigo').value=sala;$('onNota').textContent=`👋 Te invitaron a la sala ${sala}. Escribí tu nombre y tocá «Unirme».`;tab('online')}
+ else tab(q.get('modo')=='compu'?'compu':q.get('modo')=='online'?'online':(modo=='online'?'clase':modo))}
 </script>
 </body>
 </html>
