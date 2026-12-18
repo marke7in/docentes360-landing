@@ -29,6 +29,10 @@
       "destination": "/bingo-docente.html"
     },
     {
+      "source": "/puntos",
+      "destination": "/puntos.html"
+    },
+    {
       "source": "/encuesta",
       "destination": "/encuesta.html"
     }

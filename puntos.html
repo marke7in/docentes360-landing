@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabla de puntos · Juegos Docentes360</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317233F'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23E8B94A'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2B4339;--deep:#1F332B;--panel:#365447;--ink:#F2EFE6;--soft:#BFCFC5;--x:#F07A63;--o:#E8B94A;--ok:#7FB89A}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Public Sans',system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+.topbar{background:var(--deep)}.topbar div{max-width:820px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.marca{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 20px/1 Fraunces,Georgia,serif}
+.marca i{width:36px;height:36px;border-radius:10px;background:#17233F;display:grid;place-items:center;color:#E8B94A;font-style:normal}
+.volver{color:var(--soft);text-decoration:none;font-weight:600;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font:700 clamp(28px,7vw,40px)/1.1 Fraunces,Georgia,serif}h1 span{display:block;font:400 15px 'Public Sans',sans-serif;color:var(--soft);margin-top:4px}
+.card{background:var(--panel);border-radius:18px;padding:16px}.card h2{margin:0 0 10px;font:700 20px Fraunces,Georgia,serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:40px;padding:0 14px;border-radius:20px;background:var(--deep);font-weight:600;font-size:15px}.chip.on{background:var(--ok);color:var(--deep)}
+.btn{min-height:46px;padding:0 16px;border-radius:12px;background:var(--o);color:var(--deep);font-weight:800}.btn.alt{background:var(--deep);color:var(--ink)}
+.rk{display:flex;align-items:center;gap:10px;background:var(--deep);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.rk b{flex:1}.rk .p{font:700 24px Fraunces,Georgia,serif;color:var(--o)}.rk small{color:var(--soft);font-weight:600}
+.pt{background:var(--deep);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.pt .cab{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--soft);font-weight:700}
+.pt .js{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pt .js span{background:var(--panel);border-radius:10px;padding:3px 9px;font-size:14px;font-weight:600}
+.pt .js span.g{background:var(--o);color:var(--deep)}
+.pt .del{background:none;color:var(--soft);font-size:13px;text-decoration:underline;padding:0}
+.vacio{color:var(--soft);text-align:center;padding:20px}
+.nota{color:var(--soft);font-size:13px}
+@media print{body{background:#fff;color:#000}.topbar,.noimp{display:none!important}.card,.rk,.pt{background:#fff!important;color:#000;border:1px solid #bbb}.pt .js span{background:#eee!important;color:#000!important}.rk .p{color:#000}}
+.enapp .topbar{display:none!important}
+</style>
+<script>if(/[?&]app=1/.test(location.search))document.documentElement.classList.add("enapp")</script>
+<script src="/puntos.js"></script>
+</head>
+<body>
+<nav class="topbar"><div><a class="marca" href="/"><i>D</i>Docentes360</a><a class="volver" href="/#juegos">← Juegos</a></div></nav>
+<main>
+<h1>🏆 Tabla de puntos<span>Las partidas que jugaste en este dispositivo</span></h1>
+<div class="chips noimp" id="filtros"></div>
+<div class="card"><h2 id="rkTit">Ranking</h2><div id="ranking"></div><p class="nota" id="rkNota"></p></div>
+<div class="card"><h2>Historial de partidas</h2><div id="hist"></div></div>
+<div class="row noimp" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="csv">⬇️ Descargar (Excel)</button><button class="btn alt" id="imp">🖨️ Imprimir</button><button class="btn alt" id="borrarTodo">🗑️ Borrar todo</button></div>
+<p class="nota noimp">Los puntos se guardan solo en este celu o compu. Si borrás los datos del navegador, se pierden: descargalos antes.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const JUEGOS={oca:'🦢 Oca',tutifruti:'🍓 Tutti Frutti',globos:'🎈 Globos',bingo:'🎱 Bingo',tateti:'❌ Ta Te Ti'};
+const COMO={oca:'casilla en la que terminó',bingo:'terno 1 · línea 2 · cartón lleno 3',tateti:'campeón 3 · subcampeón 2 · semifinal 1',globos:'globos salvados',tutifruti:'puntos de la partida'};
+let filtro='todos',confirmar=false;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+function pinta(){const todos=D360P.todos().slice().reverse();const L=filtro=='todos'?todos:todos.filter(x=>x.juego==filtro);
+ $('filtros').innerHTML=[['todos','Todos'],...Object.entries(JUEGOS)].map(([k,t])=>`<button class="chip${k==filtro?' on':''}" data-f="${k}">${t}</button>`).join('');
+ // ranking: suma de puntos (en la Oca no se suman casillas: cuenta partidas ganadas)
+ const R={};for(const p of L){for(const j of p.jugadores){const k=norm(j.n);if(!k)continue;R[k]=R[k]||{n:j.n,pts:0,pg:0,pj:0};R[k].pj++;if(p.juego!='oca')R[k].pts+=j.pts;if(p.ganador&&norm(p.ganador)==k)R[k].pg++}}
+ const rk=Object.values(R).sort((a,b)=>(filtro=='oca'?b.pg-a.pg:b.pts-a.pts)||b.pg-a.pg);const med=['🥇','🥈','🥉'];
+ $('rkTit').textContent=filtro=='todos'?'Ranking general':'Ranking · '+JUEGOS[filtro];
+ $('ranking').innerHTML=rk.length?rk.slice(0,30).map((r,i)=>`<div class="rk"><span>${med[i]||'·'}</span><b>${esc(r.n)}<br><small>${r.pg} ganada${r.pg==1?'':'s'} · ${r.pj} jugada${r.pj==1?'':'s'}</small></b><span class="p">${filtro=='oca'?r.pg:r.pts}</span></div>`).join(''):'<p class="vacio">Todavía no hay partidas guardadas. ¡A jugar! 🎲</p>';
+ $('rkNota').textContent=filtro=='todos'?'Suma los puntos de todos los juegos (la Oca cuenta partidas ganadas).':filtro=='oca'?'En la Oca cuenta las partidas ganadas.':'Puntos: '+COMO[filtro]+'.';
+ $('hist').innerHTML=L.length?L.map(p=>{const d=new Date(p.fecha);return`<div class="pt"><div class="cab"><span>${JUEGOS[p.juego]||p.juego}${p.modo?' · '+esc(p.modo):''}</span><span>${d.toLocaleDateString('es-AR')} ${d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}</span></div>
+  <div class="js">${p.jugadores.slice().sort((a,b)=>b.pts-a.pts).map(j=>`<span class="${p.ganador&&norm(p.ganador)==norm(j.n)?'g':''}">${p.ganador&&norm(p.ganador)==norm(j.n)?'🏆 ':''}${esc(j.n)}: ${j.pts}</span>`).join('')}</div>
+  ${p.detalle?`<div class="nota" style="margin-top:4px">${esc(p.detalle)}</div>`:''}<button class="del noimp" data-d="${p.id}">borrar</button></div>`}).join(''):'<p class="vacio">Sin partidas.</p>';
+ $('borrarTodo').textContent=confirmar?'⚠️ Tocá de nuevo para borrar todo':'🗑️ Borrar todo'}
+$('filtros').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filtro=b.dataset.f;pinta()}};
+$('hist').onclick=e=>{const b=e.target.closest('[data-d]');if(b){D360P.borrar(b.dataset.d);pinta()}};
+$('borrarTodo').onclick=()=>{if(!confirmar){confirmar=true;pinta();setTimeout(()=>{confirmar=false;pinta()},4000);return}D360P.limpiar();confirmar=false;pinta()};
+$('imp').onclick=()=>window.print();
+$('csv').onclick=()=>{const L=D360P.todos();const filas=[['Fecha','Juego','Modo','Jugador','Puntos','Ganador','Detalle']];
+ for(const p of L)for(const j of p.jugadores)filas.push([new Date(p.fecha).toLocaleString('es-AR'),(JUEGOS[p.juego]||p.juego).replace(/^\S+\s/,''),p.modo,j.n,j.pts,p.ganador&&norm(p.ganador)==norm(j.n)?'Sí':'',p.detalle]);
+ const csv='\ufeff'+filas.map(f=>f.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='puntos-juegos-docentes360.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+{const f=new URLSearchParams(location.search).get('juego');if(JUEGOS[f])filtro=f}
+pinta();
+</script>
+</body>
+</html>

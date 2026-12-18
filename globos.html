@@ -100,13 +100,14 @@ textarea{width:100%;min-height:130px;border-radius:12px;border:2px solid transpa
 </style>
 <script>if(/[?&]app=1/.test(location.search))document.documentElement.classList.add("enapp")</script>
 <style>.enapp .topbar,.enapp .promo,.enapp #opromo{display:none!important}</style>
+<script src="/puntos.js"></script>
 </head>
 <body>
 <nav class="topbar"><div><a class="marca" href="/"><i>D</i>Docentes360</a><a class="volver" href="/#juegos">← Más juegos</a></div></nav>
 <main>
 <header>
 <h1>Globos<span>Adiviná la palabra antes de que la canasta toque el piso</span></h1>
-<div class="row"><button class="ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button class="ico" id="snd" aria-label="Sonido">🔊</button></div>
+<div class="row"><button class="ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button class="ico" id="snd" aria-label="Sonido">🔊</button><a class="ico" href="/puntos?juego=globos" title="Tabla de puntos" aria-label="Tabla de puntos" style="text-decoration:none">🏆</a></div>
 </header>
 <div class="tabs" role="tablist" style="grid-template-columns:1fr 1fr 1fr"><button id="tClase" class="on">🏫 Clase</button><button id="tCompu">🤖 Compu</button><button id="tOnline">📲 En línea</button></div>
 
@@ -314,13 +315,13 @@ function ganar(){J.estado='gana';sGana();burbuja('¡Arriba! 🎉',2500);setTimeo
  mostrarFin(tit,txt)}
 function perder(){sPierde();pintaPalabra(true);let tit,txt;
  if(J.modo=='clase'){tit='La canasta aterrizó';txt=`${esc(equipos[J.turno])} no suma esta vez. La palabra era «${esc(J.w)}».`}
- else{const r=store.get('gl-rec',{});tit='La canasta aterrizó 🧺';txt=`La palabra era «${esc(J.w)}». Racha final: ${J.racha}${r[dif]?` · tu mejor: ${r[dif]}`:''}.`;J.racha=0}
+ else{if(J.racha>0)window.D360P&&D360P.guardar({juego:'globos',modo:'vs compu · '+dif,jugadores:[{n:'Vos',pts:J.racha}],ganador:'',detalle:'Racha de '+J.racha+' palabra'+(J.racha>1?'s':'')+' seguidas'});const r=store.get('gl-rec',{});tit='La canasta aterrizó 🧺';txt=`La palabra era «${esc(J.w)}». Racha final: ${J.racha}${r[dif]?` · tu mejor: ${r[dif]}`:''}.`;J.racha=0}
  mostrarFin(tit,txt)}
 function mostrarFin(tit,txt){setTimeout(sync,0);$('teclado').hidden=true;$('finTit').innerHTML=tit;$('finTxt').innerHTML=txt;$('fin').hidden=false;
  $('sig').textContent=J.cola.length?'Siguiente palabra →':J.modo=='clase'?'Ver resultado 🏁':'Jugar de nuevo ↺';$('share').hidden=J.modo!='compu';pintaEstado();
  setTimeout(()=>$('fin').scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
 function finJuego(){if(J.modo=='compu'){empezar();return}
- const max=Math.max(...J.pts),gan=equipos.filter((e,i)=>J.pts[i]==max);
+ const max=Math.max(...J.pts),gan=equipos.filter((e,i)=>J.pts[i]==max);window.D360P&&D360P.guardar({juego:'globos',modo:J.online?'en línea':'clase',jugadores:equipos.map((e,i)=>({n:e,pts:J.pts[i]}))});
  $('teclado').hidden=true;$('palabra').innerHTML='';$('pista').hidden=true;
  $('finTit').innerHTML=max==0?'¡Fin del juego!':gan.length>1?'¡Empate! 🤝':`🏆 ¡Ganó ${esc(gan[0])}!`;
  $('finTxt').innerHTML=equipos.map((e,i)=>`${esc(e)}: <b style="color:var(--o)">${J.pts[i]}</b>`).join(' · ');
@@ -397,6 +398,7 @@ function espejo(m){
  $('turnoOn').hidden=m.estado!='juega';$('turnoOn').innerHTML=R.miTurno?'<b>¡Te toca! Elegí una letra</b>':`Está adivinando <b>${esc(equipos[m.turno]||'')}</b>…`;
  $('teclado').hidden=m.fin;$('teclado').style.opacity=R.miTurno?1:.45;
  if(R.miTurno&&!R.avisado){R.avisado=true;tone(880,.15,'triangle',.14);try{navigator.vibrate&&navigator.vibrate(120)}catch{}}if(!R.miTurno)R.avisado=false;
+ if(m.estado=='fin')window.D360P&&D360P.guardar({juego:'globos',modo:'en línea',clave:'gl-'+R.sala+'-'+m.partida,jugadores:m.eq.map((e,i)=>({n:e,pts:m.pts[i]}))});
  $('fin').hidden=!m.fin;$('finTit').innerHTML=m.finTit;$('finTxt').innerHTML=m.finTxt+(m.fin?'<br><small>El que creó la sala pasa a la siguiente.</small>':'');$('sig').hidden=true;$('share').hidden=true;$('salir').textContent='Salir de la sala';
  pintaEstado()}
 /* host: mostrar de quién es el turno */

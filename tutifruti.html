@@ -117,13 +117,14 @@ td small{display:block;color:var(--soft);font-size:12px}
 .oc button.w{background:none;text-align:left;padding:0;font:inherit;color:inherit}
 .yo{outline:2px solid var(--o)}
 </style>
+<script src="/puntos.js"></script>
 </head>
 <body>
 <nav class="topbar"><div><a class="marca" href="/"><i>D</i>Docentes360</a><a class="volver" href="/#juegos">← Más juegos</a></div></nav>
 <main>
 <header>
 <h1>Tutti Frutti<span>Letra, categorías y… ¡BASTA!</span></h1>
-<div class="row"><button class="ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button class="ico" id="snd" aria-label="Sonido">🔊</button></div>
+<div class="row"><button class="ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button class="ico" id="snd" aria-label="Sonido">🔊</button><a class="ico" href="/puntos?juego=tutifruti" title="Tabla de puntos" aria-label="Tabla de puntos" style="text-decoration:none">🏆</a></div>
 </header>
 <div class="tabs" role="tablist" style="grid-template-columns:1fr 1fr 1fr"><button id="tClase" class="on" role="tab">🏫 Clase</button><button id="tCompu" role="tab">🤖 Compu</button><button id="tOnline" role="tab">📲 En línea</button></div>
 
@@ -156,7 +157,7 @@ td small{display:block;color:var(--soft);font-size:12px}
 <h2>Puntos por equipo</h2>
 <p class="nota" style="margin:0 0 10px">Única = 10 · Repetida = 5 · Solo uno la tiene = 20</p>
 <div class="eq" id="equipos"></div>
-<div class="row" style="margin-top:10px"><button class="btn alt" id="eqAdd">+ Equipo</button><button class="btn alt" id="eqCero">Poner en 0</button></div>
+<div class="row" style="margin-top:10px"><button class="btn alt" id="eqAdd">+ Equipo</button><button class="btn alt" id="eqCero">Poner en 0</button><button class="btn" id="eqGuardar">💾 Guardar en la tabla</button></div>
 </div>
 </section>
 
@@ -322,6 +323,7 @@ $('equipos').onclick=e=>{const a=e.target.closest('[data-a]'),d=e.target.closest
 $('equipos').oninput=e=>{const n=e.target.dataset.n;if(n!=null){equipos[+n].n=e.target.value;store.set('tf-eq',equipos)}};
 $('eqAdd').onclick=()=>{if(equipos.length<8){equipos.push({n:'Equipo '+(equipos.length+1),p:0});pintaEq()}};
 $('eqCero').onclick=()=>{equipos.forEach(q=>q.p=0);pintaEq()};
+$('eqGuardar').onclick=()=>{if(!equipos.some(q=>q.p>0))return;window.D360P&&D360P.guardar({juego:'tutifruti',modo:'clase',jugadores:equipos.map(q=>({n:q.n,pts:q.p})),detalle:'Letras: '+usadas.join(' ')})};
 pintaConf();pintaUsadas();pintaEq();
 
 /* =============== VS LA COMPU =============== */
@@ -366,7 +368,7 @@ function mostrarRes(quien){V.ultimo=quien;let tv=0,tc=0;
  $('vSig').textContent=V.ronda>=5?'Ver resultado final 🏁':'Siguiente ronda →';ver('vRes');$('vRes').scrollIntoView({behavior:'smooth',block:'start'})}
 $('resBody').onclick=e=>{const b=e.target.closest('.anular');if(!b)return;if(b.dataset.g)V.res[+b.dataset.g].igual=true;else if(b.dataset.q)V.res[+b.dataset.q].igual=false;else if(b.dataset.i)V.res[+b.dataset.i].anul=true;mostrarRes(V.ultimo||'vos')};
 $('vSig').onclick=()=>{V.pv+=V.rv;V.pc+=V.rc;if(V.ronda>=5)final();else nuevaRonda()};
-function final(){const w=V.pv>V.pc,e=V.pv==V.pc;$('finEmo').textContent=w?'🏆':e?'🤝':'🤖';$('finTit').textContent=w?'¡Le ganaste a la compu!':e?'¡Empate!':'Ganó la compu';
+function final(){window.D360P&&D360P.guardar({juego:'tutifruti',modo:'vs compu · '+dif,jugadores:[{n:'Vos',pts:V.pv},{n:'La compu',pts:V.pc}]});const w=V.pv>V.pc,e=V.pv==V.pc;$('finEmo').textContent=w?'🏆':e?'🤝':'🤖';$('finTit').textContent=w?'¡Le ganaste a la compu!':e?'¡Empate!':'Ganó la compu';
  $('finTxt').textContent=`Vos ${V.pv} · Compu ${V.pc} (nivel ${dif}).`;ver('vFin');if(w)sWin();else tone(330,.3)}
 $('vEmpezar').onclick=nuevaPartida;$('vOtra').onclick=()=>ver('vInicio');
 $('vShare').onclick=()=>{const t=`Jugué al Tutti Frutti contra la compu (nivel ${dif}) y saqué ${V.pv} puntos 🍓 ¿Me ganás? https://docentes360.com.ar/tutifruti`;
@@ -480,7 +482,7 @@ function pintaRes(){const e=O.est,res=e.res||{filas:[]},an=new Set(res.anul||[])
  $('oResEspera').textContent=O.host?'':'⏳ El que creó la sala pasa a la siguiente ronda.'}
 $('oResCats').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!O.host)return;const k=b.dataset.a;const[id,i]=k.split(':');const w=((O.resps[O.est.ronda]||{})[id]||{r:[]}).r[+i]||'';
  if(conoce(O.cfg.cats[+i],w)===false){if(O.aprob[k])delete O.aprob[k];else O.aprob[k]=1}else{if(O.anul[k])delete O.anul[k];else O.anul[k]=1}calcular()};
-function pintaFin(){const t=Object.entries(O.est.acum||{}).sort((a,b)=>b[1].pts-a[1].pts);const g=t[0];
+function pintaFin(){const t=Object.entries(O.est.acum||{}).sort((a,b)=>b[1].pts-a[1].pts);const g=t[0];if(t.length)window.D360P&&D360P.guardar({juego:'tutifruti',modo:'en línea',clave:'tf-'+O.sala+'-'+O.est.ronda+'-'+t.map(([k,v])=>v.pts).join('.'),jugadores:t.map(([k,v])=>({n:v.nombre,pts:v.pts}))});
  $('oFinTit').textContent=g?`¡Ganó ${g[1].nombre}!`:'¡Fin del juego!';
  $('oPodio').innerHTML=t.map(([id,v],k)=>`<div class="eqi${id==O.id?' yo':''}" style="display:flex"><b style="flex:1">${['🥇','🥈','🥉'][k]||'·'} ${esc(v.nombre)}</b><span class="pt">${v.pts}</span></div>`).join('');
  $('oOtra').hidden=!O.host;if(g&&g[0]==O.id)sWin()}
