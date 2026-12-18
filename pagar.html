@@ -84,12 +84,16 @@
   var DESTINOS = ["https://app.docentes360.com.ar", "https://prueba.docentes360.com.ar"];
 
   var q = new URLSearchParams(location.search);
-  var plan = q.get("plan") === "anual" ? "anual" : "normal";
+  // Plan Full: cuando estén creados sus precios en Paddle, agregar en
+  // "precios" de arriba full: "pri_..." y full_anual: "pri_...".
+  var planPedido = q.get("plan");
+  var plan = ["anual", "full", "full_anual"].indexOf(planPedido) >= 0 ? planPedido : "normal";
   var teacherId = q.get("t") || "";
   var email = q.get("e") || "";
   var modo = q.get("modo") === "prueba" ? "prueba" : "real";
   var volver = DESTINOS.indexOf(q.get("volver")) >= 0 ? q.get("volver") : DESTINOS[0];
   var cfg = CONFIG[modo];
+  var planSinPrecio = !cfg.precios[plan];
 
   function mostrar(id) {
     ["vistaPago", "vistaOk", "vistaError"].forEach(function (v) {
@@ -99,10 +103,16 @@
 
   document.getElementById("linkVolver").href = volver;
   if (modo === "prueba") document.getElementById("modoPrueba").classList.remove("oculto");
-  if (plan === "anual") {
-    document.getElementById("nombrePlan").textContent = "Plan Anual";
-    document.getElementById("precio").textContent = "US$35,99/año";
+  var TEXTOS = {
+    anual: ["Plan Anual", "US$35,99/año"],
+    full: ["Plan Full", "US$5,99/mes"],
+    full_anual: ["Plan Full anual", "US$53,99/año"],
+  };
+  if (TEXTOS[plan]) {
+    document.getElementById("nombrePlan").textContent = TEXTOS[plan][0];
+    document.getElementById("precio").textContent = TEXTOS[plan][1];
   }
+
 
   // Links que arma Paddle (por ejemplo, el mail para actualizar la tarjeta
   // cuando falla un cobro) traen "_ptxn": Paddle.js abre solo ese pago.
@@ -123,7 +133,8 @@
         },
       });
     } catch (e) {}
-  } else if (!/^[0-9a-f-]{36}$/i.test(teacherId)) {
+  } else if (planSinPrecio || !/^[0-9a-f-]{36}$/i.test(teacherId)) {
+    // Nunca cobrar otro plan del que eligió: si falta su precio, no se abre el pago.
     mostrar("vistaError");
   } else {
     try {
