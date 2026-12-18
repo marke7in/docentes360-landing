@@ -1094,7 +1094,7 @@
       <h2>Empezá gratis, seguí si te sirve</h2>
       <p>Probá todas las funciones 15 días sin tarjeta. Después, elegís si seguís con el plan gratuito o el pago.</p>
     </div>
-    <div class="plans">
+    <div class="plans" id="planesPrecios">
       <div class="plan-card">
         <h3>Plan Gratis</h3>
         <div class="plan-price">$0 <span>/ siempre</span></div>
@@ -1112,11 +1112,24 @@
         <div class="plan-price">$3.000 <span>/ mes</span></div>
         <ul>
           <li>Estudiantes sin límite y hasta 6 escuelas</li>
-          <li>Todas las funciones, con archivos adjuntos (PDF, Word o Excel, hasta 5 MB cada uno y 30 MB en total)</li>
+          <li id="espacioNormal">Todas las funciones, con archivos adjuntos (PDF, Word o Excel, hasta 5 MB cada uno y 30 MB en total)</li>
           <li>Plan Anual: $30.000 por año (12 meses al precio de 10)</li>
           <li>Precio fijo si te registrás antes del 31/12/2026</li>
         </ul>
         <a href="https://app.docentes360.com.ar/" class="btn btn-primary">Elegir Plan Normal</a>
+      </div>
+      <!-- Plan Full: escondido hasta que se prenda plan_full_activo en Supabase (config_app). -->
+      <div class="plan-card" id="planFull" hidden>
+        <span class="plan-tag">✨ Nuevo</span>
+        <h3>Plan Full</h3>
+        <div class="plan-price">$7.000 <span>/ mes</span></div>
+        <ul>
+          <li>Todo lo del Plan Normal, hasta 10 escuelas</li>
+          <li>Informes de tus estudiantes redactados con ayuda</li>
+          <li>Más espacio: archivos de hasta 15 MB y 200 MB en total</li>
+          <li>Plan Full anual: $70.000 por año (12 meses al precio de 10)</li>
+        </ul>
+        <a href="https://app.docentes360.com.ar/" class="btn btn-ghost">Elegir Plan Full</a>
       </div>
     </div>
     <p style="margin-top: 32px; font-size: 0.95rem; opacity: 0.9; max-width: 60ch;">Pagás con <strong>Mercado Pago</strong> desde la web, o con <strong>Google Play</strong> desde la app de Android. Podés cancelar cuando quieras.</p>
@@ -1583,6 +1596,23 @@
     }
     contar();
     if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) timer = setTimeout(demo, 900);
+  })();
+</script>
+<script>
+  // Muestra el Plan Full solo cuando está lanzado (interruptor en Supabase).
+  (function () {
+    fetch("https://tgfjjgffehkjgrlgfqnl.supabase.co/rest/v1/config_app?clave=eq.plan_full_activo&select=valor", {
+      headers: { apikey: "sb_publishable_lCLcocDDx9cpE8ov6onUHA_RAjpaAt1" },
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (filas) {
+        if (!filas || !filas[0] || filas[0].valor !== true) return;
+        document.getElementById("planFull").hidden = false;
+        document.getElementById("planesPrecios").classList.add("plans-3");
+        var esp = document.getElementById("espacioNormal");
+        if (esp) esp.textContent = "Todas las funciones, con archivos adjuntos (PDF, Word o Excel, hasta 5 MB cada uno y 50 MB en total)";
+      })
+      .catch(function () {});
   })();
 </script>
 </body>
