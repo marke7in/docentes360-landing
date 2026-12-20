@@ -392,9 +392,12 @@ $('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():do
    Cada uno puede elegir la que más le guste de las que tiene su celu o compu. */
 let vozES=null,VOCES=[];
 function puntajeVoz(v){const l=v.lang.replace('_','-'),n=v.name||'';return(/es-AR|argentin/i.test(l+' '+n)?100:0)+(/es-(UY|PY|CL)/i.test(l)?60:0)+(/es-(419|US|MX|CO|PE|VE)/i.test(l)?40:0)+(/natural|online|neural|google/i.test(n)?10:0)-(/es-ES/i.test(l)?20:0)}
-function elegirVoz(){try{VOCES=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>puntajeVoz(b)-puntajeVoz(a));
- const guardada=store.get('bl-vozn','');vozES=VOCES.find(v=>v.name==guardada)||VOCES[0]||null;pintaVoces()}catch{}}
-function pintaVoces(){document.querySelectorAll('.vozSel').forEach(sel=>{sel.innerHTML=VOCES.length?VOCES.map(v=>`<option value="${esc(v.name)}"${vozES&&v.name==vozES.name?' selected':''}>${esc(v.name.replace(/Microsoft |Google |\(Natural\)|Online/g,'').trim())} · ${v.lang}</option>`).join(''):'<option>Voz del sistema</option>'})}
+function elegirVoz(){try{VOCES=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^es/i.test(v.lang)).sort((a,b)=>puntajeVoz(b)-puntajeVoz(a));
+ const guardada=store.get('bl-vozn','');vozES=VOCES.find(v=>v.name==guardada)||VOCES[0]||null}catch{}pintaVoces()}
+// algunos celus cargan las voces tarde: reintentamos y también al tocar el menú
+[300,1000,2500,5000].forEach(ms=>setTimeout(()=>{if(!VOCES.length)elegirVoz()},ms));
+document.addEventListener('pointerdown',e=>{if(e.target.classList&&e.target.classList.contains('vozSel')&&!VOCES.length)elegirVoz()});
+function pintaVoces(){document.querySelectorAll('.vozSel').forEach(sel=>{sel.innerHTML=VOCES.length?VOCES.map(v=>`<option value="${esc(v.name)}"${vozES&&v.name==vozES.name?' selected':''}>${esc(v.name.replace(/Microsoft |Google |\(Natural\)|Online/g,'').trim())} · ${v.lang}</option>`).join(''):'<option>🗣️ Voz del celu/compu</option>'})}
 document.addEventListener('change',e=>{if(!e.target.classList.contains('vozSel'))return;vozES=VOCES.find(v=>v.name==e.target.value)||vozES;store.set('bl-vozn',vozES?vozES.name:'');pintaVoces();decir(canto('M'))});
 // frases para cantar, bien de acá
 const FRASES=['¡Ahí va la {n}… {n} de {p}!','¡Salió la {n}! ¡{n} de {p}!','¡Atenti! La {n}, de {p}.','¡Y ahora… la {n}, de {p}!','¡Ojo al cartón! La {n}, de {p}.','¡Cantamos la {n}, de {p}!'];
