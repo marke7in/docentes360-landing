@@ -216,6 +216,7 @@ td small{display:block;color:var(--soft);font-size:12px}
 .cL.lleno .pr{background:var(--ok)}
 .tin{min-height:46px;border-radius:12px;border:0;background:var(--deep);color:var(--ink);padding:0 14px;font:700 18px 'Public Sans',sans-serif;width:110px}
 .revision{margin-top:12px}
+.vozSel{min-height:40px;border-radius:12px;border:0;background:var(--deep);color:var(--ink);padding:0 10px;font:600 14px 'Public Sans',sans-serif;max-width:100%}
 .cL.gb .g{gap:3px}
 .cL.gb .g i{aspect-ratio:1/1.1;font-size:clamp(15px,4.4vw,24px);border-radius:7px}
 .cL.gb .g i.vacio{cursor:default;font-size:clamp(13px,3.8vw,22px);box-shadow:none;opacity:.9}
@@ -266,6 +267,7 @@ td small{display:block;color:var(--soft);font-size:12px}
 <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="sacar" style="min-width:200px">🎱 Sacar letra</button><button class="btn alt" id="cantaron">✋ ¡Cantaron!</button></div>
 <div class="row" style="justify-content:center;margin-top:6px">
 <label class="sw"><input type="checkbox" id="voz" checked> 🗣️ Cantar en voz alta</label>
+<select class="vozSel" aria-label="Elegir voz"></select>
 <label class="sw"><input type="checkbox" id="auto"> ⏩ Automático</label>
 </div>
 <div class="chips velAuto" id="velC" style="justify-content:center" hidden></div>
@@ -308,6 +310,7 @@ td small{display:block;color:var(--soft);font-size:12px}
 <p class="lbl" style="margin-top:12px">Motivo de tu cartón</p><div class="chips temaChips"></div>
 <p class="lbl" style="margin-top:12px">Velocidad</p><div class="chips" id="velV"></div>
 <label class="sw" style="margin-top:8px"><input type="checkbox" id="vozV" checked> 🗣️ Cantar en voz alta</label>
+<select class="vozSel" aria-label="Elegir voz"></select>
 <label class="sw"><input type="checkbox" id="autoMarcaV"> ✨ Marcar mis letras solas (más fácil)</label>
 <button class="btn big" id="vEmpezar" style="margin-top:14px">▶ Empezar</button>
 </div>
@@ -350,7 +353,7 @@ td small{display:block;color:var(--soft);font-size:12px}
 <div class="premios" id="premO" style="justify-content:center"></div>
 <p class="lbl" style="margin-top:12px" id="tamOtit">Tamaño del cartón</p><div class="chips" id="tamO" style="justify-content:center"></div>
 <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="sacarO" style="min-width:200px">🎱 Sacar letra</button></div>
-<div class="row" style="justify-content:center;margin-top:8px"><label class="sw"><input type="checkbox" id="vozO" checked> 🗣️ Voz</label><label class="sw"><input type="checkbox" id="autoO"> ⏩ Automático</label></div>
+<div class="row" style="justify-content:center;margin-top:8px"><label class="sw"><input type="checkbox" id="vozO" checked> 🗣️ Voz</label><select class="vozSel" aria-label="Elegir voz"></select><label class="sw"><input type="checkbox" id="autoO"> ⏩ Automático</label></div>
 <div class="chips velAuto" id="velO" style="justify-content:center" hidden></div>
 <div class="tablero27" id="tabO" style="margin-top:12px"></div>
 <div class="row" style="margin-top:12px"><button class="btn alt" id="oNueva" style="flex:1">↺ Nueva partida</button><button class="btn alt" id="oSalirH">Salir</button></div>
@@ -372,10 +375,12 @@ td small{display:block;color:var(--soft);font-size:12px}
 
 <script>
 const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const LETRAS="ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("");
 const EJ={A:["abeja","🐝"],B:["ballena","🐋"],C:["casa","🏠"],D:["dado","🎲"],E:["elefante","🐘"],F:["foca","🦭"],G:["gato","🐱"],H:["helado","🍦"],I:["isla","🏝️"],J:["jirafa","🦒"],K:["kiwi","🥝"],L:["luna","🌙"],M:["mariposa","🦋"],N:["nube","☁️"],"Ñ":["ñandú","🐦"],O:["oso","🐻"],P:["pato","🦆"],Q:["queso","🧀"],R:["ratón","🐭"],S:["sol","☀️"],T:["tomate","🍅"],U:["uvas","🍇"],V:["vaca","🐮"],W:["wafle","🧇"],X:["xilófono","🎼"],Y:["yoyó","🪀"],Z:["zorro","🦊"]};
-const NOM={A:"a",B:"be",C:"ce",D:"de",E:"e",F:"efe",G:"ge",H:"hache",I:"i",J:"jota",K:"ka",L:"ele",M:"eme",N:"ene","Ñ":"eñe",O:"o",P:"pe",Q:"cu",R:"erre",S:"ese",T:"te",U:"u",V:"ve",W:"doble ve",X:"equis",Y:"ye",Z:"zeta"};
+const NOM={A:"a",B:"be larga",C:"ce",D:"de",E:"e",F:"efe",G:"ge",H:"hache",I:"i",J:"jota",K:"ka",L:"ele",M:"eme",N:"ene","Ñ":"eñe",O:"o",P:"pe",Q:"cu",R:"erre",S:"ese",T:"te",U:"u",V:"ve corta",W:"doble ve",X:"equis",Y:"i griega",Z:"zeta"};
 
 /* sonido y voz */
 let sound=store.get('bl-snd',true),ac=null;
@@ -383,9 +388,18 @@ function tone(f,d=.12,v=.12){if(!sound)return;try{ac=ac||new(window.AudioContext
 function pintaSnd(){$('snd').textContent=sound?'🔊':'🔇'}
 $('snd').onclick=()=>{sound=!sound;store.set('bl-snd',sound);pintaSnd()};pintaSnd();
 $('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch{}};
-let vozES=null;function elegirVoz(){try{const vs=speechSynthesis.getVoices();vozES=vs.find(v=>/es[-_]AR/i.test(v.lang))||vs.find(v=>/es[-_](419|MX|US)/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null}catch{}}
-try{elegirVoz();speechSynthesis.onvoiceschanged=elegirVoz}catch{}
-function decir(t){if(!$('voz').checked||!sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-AR';if(vozES)u.voice=vozES;u.rate=.9;speechSynthesis.speak(u)}catch{}}
+/* voz: primero una argentina (es-AR), después latinoamericanas, y la de España al final.
+   Cada uno puede elegir la que más le guste de las que tiene su celu o compu. */
+let vozES=null,VOCES=[];
+function puntajeVoz(v){const l=v.lang.replace('_','-'),n=v.name||'';return(/es-AR|argentin/i.test(l+' '+n)?100:0)+(/es-(UY|PY|CL)/i.test(l)?60:0)+(/es-(419|US|MX|CO|PE|VE)/i.test(l)?40:0)+(/natural|online|neural|google/i.test(n)?10:0)-(/es-ES/i.test(l)?20:0)}
+function elegirVoz(){try{VOCES=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>puntajeVoz(b)-puntajeVoz(a));
+ const guardada=store.get('bl-vozn','');vozES=VOCES.find(v=>v.name==guardada)||VOCES[0]||null;pintaVoces()}catch{}}
+function pintaVoces(){document.querySelectorAll('.vozSel').forEach(sel=>{sel.innerHTML=VOCES.length?VOCES.map(v=>`<option value="${esc(v.name)}"${vozES&&v.name==vozES.name?' selected':''}>${esc(v.name.replace(/Microsoft |Google |\(Natural\)|Online/g,'').trim())} · ${v.lang}</option>`).join(''):'<option>Voz del sistema</option>'})}
+document.addEventListener('change',e=>{if(!e.target.classList.contains('vozSel'))return;vozES=VOCES.find(v=>v.name==e.target.value)||vozES;store.set('bl-vozn',vozES?vozES.name:'');pintaVoces();decir(canto('M'))});
+// frases para cantar, bien de acá
+const FRASES=['¡Ahí va la {n}… {n} de {p}!','¡Salió la {n}! ¡{n} de {p}!','¡Atenti! La {n}, de {p}.','¡Y ahora… la {n}, de {p}!','¡Ojo al cartón! La {n}, de {p}.','¡Cantamos la {n}, de {p}!'];
+function canto(l){return pick(FRASES).replaceAll('{n}',NOM[l]).replaceAll('{p}',EJ[l][0])}
+function decir(t){if(!sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vozES?vozES.lang:'es-AR';if(vozES)u.voice=vozES;u.rate=.95;u.pitch=1.05;speechSynthesis.speak(u)}catch{}}
 
 /* cartones: salen siempre iguales para la misma partida (semilla), así se pueden revisar */
 function rng(seed){let a=seed>>>0||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -459,7 +473,7 @@ function pinta(){const u=J.sal[J.sal.length-1],S=new Set(J.sal);
 function sacar(){if(J.girando)return;const q=bolsa();if(!q.length)return;J.girando=true;$('bola').classList.add('gira');let k=0;
  (function p(){if(k<12){$('letra').textContent=q[Math.floor(Math.random()*q.length)];tone(400+k*40,.05,.06);k++;setTimeout(p,70)}else{
   const l=q[Math.floor(Math.random()*q.length)];J.sal.push(l);store.set('bl-sal',J.sal);J.girando=false;$('bola').classList.remove('gira');$('bola').classList.add('pum');setTimeout(()=>$('bola').classList.remove('pum'),500);
-  tone(880,.15);pinta();decir(`${NOM[l]}, de ${EJ[l][0]}`);pintaCartones()}})()}
+  tone(880,.15);pinta();if($('voz').checked)decir(canto(l));pintaCartones()}})()}
 $('sacar').onclick=sacar;
 $('cantaron').onclick=()=>{pausaClase();$('revision').hidden=false;$('revNum').value='';$('revRes').innerHTML='';aviso('✋ ¡Alguien cantó!','Pausa para controlar el cartón',2000);$('revision').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('revNum').focus(),400)};
 /* cada cuántos segundos sale una letra en automático */
@@ -492,8 +506,6 @@ $('imprimir').onclick=()=>{const porHoja=CF.tam==3?9:CF.tam=='b'?8:6;let h='';fo
 
 
 /* ---------- avisos ---------- */
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const pick=a=>a[Math.floor(Math.random()*a.length)];
 function aviso(txt,sub,ms=2600){const d=document.createElement('div');d.className='aviso';d.innerHTML=esc(txt)+(sub?`<small>${esc(sub)}</small>`:'');document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
 function confeti(){const c=document.createElement('div');c.className='confe';const cols=['#FFD166','#FF6B6B','#C77DFF','#4CC9F0','#80ED99','#F48FB1'];for(let i=0;i<90;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=pick(cols);s.style.animationDelay=Math.random()*.8+'s';s.style.animationDuration=2+Math.random()*1.5+'s';c.appendChild(s)}document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}
 
@@ -539,7 +551,7 @@ function pintaV(){const S=new Set(V.sal),u=V.sal[V.sal.length-1];
  $('rivV').innerHTML=V.cpu.map(c=>{const f=Math.min(...c.cts.map(ct=>letrasDe(ct).filter(x=>!c.m.has(x)).length));return`<div class="rival">${c.n}<small>${f?`Le faltan ${f}`:'¡Completo!'}</small></div>`}).join('')}
 function turnoV(){if(!V||V.pausa||V.lleno||V.girando)return;const q=LETRAS.filter(l=>!V.sal.includes(l));if(!q.length){clearInterval(V.t);return}
  const l=pick(q),yo=V;V.girando=true;girar($('bolaV'),$('letraV'),l,()=>{if(V!==yo)return;V.girando=false;caeV(l)})}
-function caeV(l){V.sal.push(l);if($('vozV').checked)decir(`${NOM[l]}, de ${EJ[l][0]}`);
+function caeV(l){V.sal.push(l);if($('vozV').checked)decir(canto(l));
  if($('autoMarcaV').checked&&V.cts.some(ct=>ct.includes(l)))V.marcas.add(l);
  // los rivales marcan; según la dificultad, a veces se les escapa alguna letra (la pueden marcar después)
  const D=DIF[VC.dif]||DIF.normal;
@@ -632,7 +644,7 @@ function pintaHost(){const e=O.est,u=e.sal[e.sal.length-1],S=new Set(e.sal);
 function sacarO(){const e=O.est;if(e.pausa){e.pausa=false;pintaHost();mandarEstado();if($('autoO').checked&&!O.auto)O.auto=setInterval(sacarO,VEL*1000);return}
  if(e.lleno||O.girando)return;const q=LETRAS.filter(l=>!e.sal.includes(l));if(!q.length)return;const l=pick(q);
  O.girando=true;$('sacarO').disabled=true;mandar({t:'gira'});
- girar($('bolaO'),$('letraO'),l,()=>{O.girando=false;e.sal.push(l);if($('vozO').checked)decir(`${NOM[l]}, de ${EJ[l][0]}`);pintaHost();mandarEstado()})}
+ girar($('bolaO'),$('letraO'),l,()=>{O.girando=false;e.sal.push(l);if($('vozO').checked)decir(canto(l));pintaHost();mandarEstado()})}
 $('sacarO').onclick=sacarO;
 $('autoO').onchange=()=>{clearInterval(O.auto);O.auto=$('autoO').checked&&!O.est.pausa?setInterval(sacarO,VEL*1000):null;pintaVel()};
 $('tamO').onclick=ev=>{const b=ev.target.closest('[data-t]');if(!b||O.est.sal.length)return;O.est.tam=parseTam(b.dataset.t);store.set('bl-tamO',O.est.tam);pintaHost();mandarEstado()};
