@@ -216,6 +216,13 @@ td small{display:block;color:var(--soft);font-size:12px}
 .cL.lleno .pr{background:var(--ok)}
 .tin{min-height:46px;border-radius:12px;border:0;background:var(--deep);color:var(--ink);padding:0 14px;font:700 18px 'Public Sans',sans-serif;width:110px}
 .revision{margin-top:12px}
+.misCartones{display:grid;gap:14px;margin:0 auto;max-width:480px}
+.misCartones.dos{max-width:980px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cL.grande{padding:16px 14px 10px}
+.cL.grande .g{gap:7px}
+.cL.grande .g i{font-size:clamp(34px,11vw,58px);border-radius:14px}
+.cL.grande.g4 .g i{font-size:clamp(26px,8vw,44px)}
+.cL.grande .cab{font-size:14px}
 .bola.chica.letras span{font-size:clamp(30px,8vw,44px)}
 .cL.grande .g i{font-size:clamp(28px,9vw,44px)}.cL.grande.g4 .g i{font-size:clamp(22px,7vw,34px)}
 .cL .g i.no{animation:none}
@@ -287,6 +294,8 @@ td small{display:block;color:var(--soft);font-size:12px}
 <h2>Vos contra la compu</h2>
 <p style="margin:0 0 12px;color:var(--soft)">La compu canta las letras. Tocá las de tu cartón que van saliendo y cantá <b style="color:var(--ink)">¡LÍNEA!</b> (una fila o columna completa) o <b style="color:var(--ink)">¡CARTÓN LLENO!</b> antes que los rivales.</p>
 <p class="lbl">Rivales</p><div class="chips" id="nRiv"></div>
+<p class="lbl" style="margin-top:12px">Dificultad</p><div class="chips" id="difV"></div>
+<p class="lbl" style="margin-top:12px">Tus cartones</p><div class="chips" id="ctV"></div>
 <p class="lbl" style="margin-top:12px">Tamaño del cartón</p><div class="chips" id="tamV"></div>
 <p class="lbl" style="margin-top:12px">Motivo de tu cartón</p><div class="chips temaChips"></div>
 <p class="lbl" style="margin-top:12px">Velocidad</p><div class="chips" id="velV"></div>
@@ -296,7 +305,7 @@ td small{display:block;color:var(--soft);font-size:12px}
 </div>
 <div id="vJuego" hidden>
 <div class="estado"><div class="bola chica letras" id="bolaV"><span id="letraV">?</span></div><div style="flex:1"><div style="font-weight:700" id="cantoV"></div><div class="ultL" id="ultV" style="justify-content:flex-start;margin:6px 0 0"></div><div class="premios" id="premV"></div></div></div>
-<div id="cartonV" style="margin:12px auto 0;max-width:340px"></div>
+<div id="cartonV" class="misCartones" style="margin-top:12px"></div>
 <div class="cantar" style="grid-template-columns:1fr 1.25fr"><button class="bl" id="lineaV">¡LÍNEA!</button><button class="bb" id="llenoV">¡CARTÓN LLENO!</button></div>
 <div class="rivales" id="rivV" style="margin-top:12px"></div>
 <div class="row" style="margin-top:10px"><button class="btn alt" id="pausaV" style="flex:1">⏸ Pausa</button><button class="btn alt" id="salirV">Salir</button></div>
@@ -479,41 +488,51 @@ $('tClase').onclick=()=>tab('clase');$('tCompu').onclick=()=>tab('compu');$('tOn
 
 /* =============== VS COMPU =============== */
 const NOMBRES_CPU=['🐸 Pepa','🐷 Rulo','🐰 Tina','🦁 Leo'];
-const VC=store.get('bl-v',{riv:2,tam:3,vel:5});
+const VC=Object.assign({riv:2,tam:3,vel:5,dif:'normal',ct:1},store.get('bl-v',{}));
+/* dificultad: cuánto tardan los rivales en cantar y cuánto se les "escapan" letras */
+const DIF={facil:{n:'😊 Fácil',espera:5000,olvido:.45},normal:{n:'🙂 Normal',espera:2500,olvido:.15},dificil:{n:'😈 Difícil',espera:1000,olvido:0}};
 let V=null;
 function pintaConfV(){
  $('nRiv').innerHTML=[1,2,3,4].map(n=>`<button class="chip${n==VC.riv?' on':''}" data-r="${n}">${n}</button>`).join('');
+ $('difV').innerHTML=Object.entries(DIF).map(([k,v])=>`<button class="chip${k==VC.dif?' on':''}" data-d="${k}">${v.n}</button>`).join('');
+ $('ctV').innerHTML=[[1,'🎫 1 cartón'],[2,'🎫🎫 2 cartones']].map(([v,t])=>`<button class="chip${v==VC.ct?' on':''}" data-k="${v}">${t}</button>`).join('');
  $('tamV').innerHTML=[[3,'3×3'],[4,'4×4']].map(([v,t])=>`<button class="chip${v==VC.tam?' on':''}" data-t="${v}">${t}</button>`).join('');
  $('velV').innerHTML=[[10,'Muy lento'],[7,'Lento'],[5,'Normal'],[3,'Rápido']].map(([v,t])=>`<button class="chip${v==VC.vel?' on':''}" data-v="${v}">${t} · ${v}s</button>`).join('')}
 $('nRiv').onclick=e=>{const b=e.target.closest('[data-r]');if(b){VC.riv=+b.dataset.r;store.set('bl-v',VC);pintaConfV()}};
+$('difV').onclick=e=>{const b=e.target.closest('[data-d]');if(b){VC.dif=b.dataset.d;store.set('bl-v',VC);pintaConfV()}};
+$('ctV').onclick=e=>{const b=e.target.closest('[data-k]');if(b){VC.ct=+b.dataset.k;store.set('bl-v',VC);pintaConfV()}};
 $('tamV').onclick=e=>{const b=e.target.closest('[data-t]');if(b){VC.tam=+b.dataset.t;store.set('bl-v',VC);pintaConfV()}};
 $('velV').onclick=e=>{const b=e.target.closest('[data-v]');if(b){VC.vel=+b.dataset.v;store.set('bl-v',VC);pintaConfV()}};
 function pintaV(){const S=new Set(V.sal),u=V.sal[V.sal.length-1];
  if(!V.girando)$('letraV').textContent=letraBola(u);$('cantoV').innerHTML=u?`¡<b style="color:var(--o)">${u}</b> de ${EJ[u][0]}! ${EJ[u][1]}`:'¡Atentos!';
  $('ultV').innerHTML=ultHtml(V.sal);$('premV').innerHTML=premiosHtml(V);
- $('cartonV').innerHTML=htmlCarton(V.ct,0,V.marcas,true,'Tu cartón','grande');
+ $('cartonV').classList.toggle('dos',V.cts.length>1);
+ $('cartonV').innerHTML=V.cts.map((ct,i)=>htmlCarton(ct,i,V.marcas,true,V.cts.length>1?`Cartón ${i+1}`:'Tu cartón','grande')).join('');
  $('lineaV').disabled=!!V.linea||!!V.lleno;$('llenoV').disabled=!!V.lleno;
- $('rivV').innerHTML=V.cpu.map(c=>{const f=c.ct.filter(x=>!S.has(x)).length;return`<div class="rival">${c.n}<small>${f?`Le faltan ${f}`:'¡Completo!'}</small></div>`}).join('')}
+ $('rivV').innerHTML=V.cpu.map(c=>{const f=Math.min(...c.cts.map(ct=>ct.filter(x=>!c.m.has(x)).length));return`<div class="rival">${c.n}<small>${f?`Le faltan ${f}`:'¡Completo!'}</small></div>`}).join('')}
 function turnoV(){if(!V||V.pausa||V.lleno||V.girando)return;const q=LETRAS.filter(l=>!V.sal.includes(l));if(!q.length){clearInterval(V.t);return}
  const l=pick(q),yo=V;V.girando=true;girar($('bolaV'),$('letraV'),l,()=>{if(V!==yo)return;V.girando=false;caeV(l)})}
 function caeV(l){V.sal.push(l);if($('vozV').checked)decir(`${NOM[l]}, de ${EJ[l][0]}`);
- if($('autoMarcaV').checked&&V.ct.includes(l))V.marcas.add(l);
- V.cpu.forEach(c=>{if(c.ct.includes(l))c.m.add(l)});pintaV();
- // los rivales cantan solos, con un ratito para que vos llegues primero
- const cand=t=>V.cpu.find(c=>vale(t,c.ct,c.m));
- setTimeout(()=>{if(!V||V.lleno)return;const cl=cand('lleno');if(cl){ganaV('lleno',cl.n);return}if(!V.linea){const c=cand('linea');if(c)ganaV('linea',c.n)}},2500)}
+ if($('autoMarcaV').checked&&V.cts.some(ct=>ct.includes(l)))V.marcas.add(l);
+ // los rivales marcan; según la dificultad, a veces se les escapa alguna letra (la pueden marcar después)
+ const D=DIF[VC.dif]||DIF.normal;
+ V.cpu.forEach(c=>V.sal.forEach(x=>{if(!c.m.has(x)&&c.cts.some(ct=>ct.includes(x))&&Math.random()>=D.olvido)c.m.add(x)}));pintaV();
+ // cantan solos, con un ratito para que vos llegues primero
+ const cand=t=>V.cpu.find(c=>c.cts.some(ct=>vale(t,ct,c.m)));
+ setTimeout(()=>{if(!V||V.lleno)return;const cl=cand('lleno');if(cl){ganaV('lleno',cl.n);return}if(!V.linea){const c=cand('linea');if(c)ganaV('linea',c.n)}},D.espera)}
 function ganaV(tipo,quien){V[tipo]=quien;const yo=quien=='Vos';aviso(`${TXT[tipo]} ${yo?'¡Ganaste!':quien}`,tipo=='lleno'?(yo?'🏆 ¡Bien ahí!':'Ganó la compu esta vez'):'⏸ Pausa para controlar · tocá «Seguir»',3000);
  if(tipo=='linea'){V.pausa=true;$('pausaV').textContent='▶ Seguir'}
  if(yo){tone(660,.15);tone(990,.25,.12);confeti()}else tone(300,.25);
  if(tipo=='lleno'){clearInterval(V.t);guardarPts(V,['Vos',...V.cpu.map(c=>c.n)],'vs compu');$('pausaV').textContent='↺ Otra partida'}pintaV()}
 $('vEmpezar').onclick=()=>{if(V)clearInterval(V.t);
- V={sal:[],ct:cartaDe(azar(),VC.tam),marcas:new Set(),cpu:shuffleN(NOMBRES_CPU).slice(0,VC.riv).map(n=>({n,ct:cartaDe(azar(),VC.tam),m:new Set()})),linea:null,lleno:null,pausa:false};
+ const cartones=()=>{const a=cartaDe(azar(),VC.tam);if(VC.ct<2)return[a];let b;do{b=cartaDe(azar(),VC.tam)}while(b.slice().sort().join()==a.slice().sort().join());return[a,b]};
+ V={sal:[],cts:cartones(),marcas:new Set(),cpu:shuffleN(NOMBRES_CPU).slice(0,VC.riv).map(n=>({n,cts:cartones(),m:new Set()})),linea:null,lleno:null,pausa:false};
  $('vInicio').hidden=true;$('vJuego').hidden=false;document.body.classList.add('enjuego');$('pausaV').textContent='⏸ Pausa';pintaV();
  setTimeout(turnoV,1200);V.t=setInterval(turnoV,VC.vel*1000)};
 function shuffleN(a){return mezclar(a)}
 $('cartonV').onclick=e=>{const c=e.target.closest('[data-l]');if(!c||!V)return;const l=c.dataset.l;if(!V.sal.includes(l)){c.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:200});return}V.marcas.add(l);tone(520,.06);pintaV()};
 function cantaV(tipo){if(!V||V[tipo]||V.lleno)return;const M=new Set([...V.marcas].filter(x=>V.sal.includes(x)));
- if(vale(tipo,V.ct,M))ganaV(tipo,'Vos');else{aviso(TXT[tipo],'¡Todavía no! Revisá tu cartón 😅',2000);tone(200,.3)}}
+ if(V.cts.some(ct=>vale(tipo,ct,M)))ganaV(tipo,'Vos');else{aviso(TXT[tipo],'¡Todavía no! Revisá tu cartón 😅',2000);tone(200,.3)}}
 $('lineaV').onclick=()=>cantaV('linea');$('llenoV').onclick=()=>cantaV('lleno');
 $('pausaV').onclick=()=>{if(!V)return;if(V.lleno){$('vEmpezar').click();return}V.pausa=!V.pausa;$('pausaV').textContent=V.pausa?'▶ Seguir':'⏸ Pausa'};
 $('salirV').onclick=()=>{document.body.classList.remove('enjuego');if(V)clearInterval(V.t);V=null;$('vJuego').hidden=true;$('vInicio').hidden=false};
