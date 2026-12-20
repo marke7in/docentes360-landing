@@ -210,6 +210,13 @@ td small{display:block;color:var(--soft);font-size:12px}
 .cL.lleno .pr{background:var(--ok)}
 .tin{min-height:46px;border-radius:12px;border:0;background:var(--deep);color:var(--ink);padding:0 14px;font:700 18px 'Public Sans',sans-serif;width:110px}
 .revision{margin-top:12px}
+.bola.chica.letras span{font-size:clamp(30px,8vw,44px)}
+.cL.grande .g i{font-size:clamp(28px,9vw,44px)}.cL.grande.g4 .g i{font-size:clamp(22px,7vw,34px)}
+.cL .g i.no{animation:none}
+.ultL b small,.tablero27 b small{font-size:.6em}
+.add{display:flex;gap:8px;margin-top:8px}.add input{flex:1;min-height:50px;border-radius:14px;border:0;background:var(--deep);color:var(--ink);padding:0 14px;font-size:20px}
+.enjuego header,.enjuego .tabs,.enjuego .tipoBingo,.enjuego .topbar,.enjuego .promo{display:none!important}
+.aviso{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:35}
 @media print{body{background:#fff!important;color:#000}main>*:not(#imprimible){display:none!important}.topbar{display:none!important}#imprimible{display:block!important}
  .hojaL{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm 6mm;page-break-after:always}
  .cL{box-shadow:none;border:1.5px solid #333;break-inside:avoid;background:#fff}
@@ -225,7 +232,9 @@ td small{display:block;color:var(--soft);font-size:12px}
 <div class="row"><button class="ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button class="ico" id="snd" aria-label="Sonido">🔊</button></div>
 </header>
 <div class="tipoBingo"><a id="aNumeros" href="/bingo">🔢 Números</a><b>🔤 Letras</b></div>
+<div class="tabs" role="tablist" style="grid-template-columns:1fr 1fr 1fr"><button id="tClase" class="on">🏫 Clase</button><button id="tCompu">🤖 Compu</button><button id="tOnline">📲 En línea</button></div>
 
+<div id="clase">
 <section class="lado">
 <div class="card" style="text-align:center">
 <div class="bola letras" id="bola"><span id="letra">🔤</span></div>
@@ -261,6 +270,72 @@ td small{display:block;color:var(--soft);font-size:12px}
 <p class="nota">Cada cartón tiene su número. Si alguien canta, tocá «Revisar un cartón» y poné su número. Si cambiás la cantidad o el tamaño, salen cartones nuevos: imprimilos de nuevo.</p>
 <div id="enPantalla" style="margin-top:14px" hidden><div class="cartonesL" id="cartones"></div></div>
 </div>
+</div>
+
+<!-- ============ VS COMPU ============ -->
+<section id="compu" hidden>
+<div class="card" id="vInicio">
+<h2>Vos contra la compu</h2>
+<p style="margin:0 0 12px;color:var(--soft)">La compu canta las letras. Tocá las de tu cartón que van saliendo y cantá <b style="color:var(--ink)">¡LÍNEA!</b> (una fila o columna completa) o <b style="color:var(--ink)">¡CARTÓN LLENO!</b> antes que los rivales.</p>
+<p class="lbl">Rivales</p><div class="chips" id="nRiv"></div>
+<p class="lbl" style="margin-top:12px">Tamaño del cartón</p><div class="chips" id="tamV"></div>
+<p class="lbl" style="margin-top:12px">Velocidad</p><div class="chips" id="velV"></div>
+<label class="sw" style="margin-top:8px"><input type="checkbox" id="vozV" checked> 🗣️ Cantar en voz alta</label>
+<label class="sw"><input type="checkbox" id="autoMarcaV"> ✨ Marcar mis letras solas (más fácil)</label>
+<button class="btn big" id="vEmpezar" style="margin-top:14px">▶ Empezar</button>
+</div>
+<div id="vJuego" hidden>
+<div class="estado"><div class="bola chica letras" id="bolaV"><span id="letraV">?</span></div><div style="flex:1"><div style="font-weight:700" id="cantoV"></div><div class="ultL" id="ultV" style="justify-content:flex-start;margin:6px 0 0"></div><div class="premios" id="premV"></div></div></div>
+<div id="cartonV" style="margin:12px auto 0;max-width:340px"></div>
+<div class="cantar" style="grid-template-columns:1fr 1.25fr"><button class="bl" id="lineaV">¡LÍNEA!</button><button class="bb" id="llenoV">¡CARTÓN LLENO!</button></div>
+<div class="rivales" id="rivV" style="margin-top:12px"></div>
+<div class="row" style="margin-top:10px"><button class="btn alt" id="pausaV" style="flex:1">⏸ Pausa</button><button class="btn alt" id="salirV">Salir</button></div>
+</div>
+</section>
+
+<!-- ============ EN LÍNEA ============ -->
+<section id="online" hidden>
+<div class="card" id="oInicio">
+<h2>Bingo de letras en línea</h2>
+<p style="margin:0 0 12px;color:var(--soft)">Uno crea la sala y <b style="color:var(--ink)">canta las letras</b>. Los demás escanean el <b style="color:var(--ink)">QR</b> y les toca un cartón en el celu. Sin cuentas.</p>
+<p class="lbl">Tu nombre</p>
+<input class="tin" id="oNombre" maxlength="16" placeholder="Ej: Seño Lau" style="width:100%">
+<button class="btn big" id="oCrear" style="margin-top:14px">➕ Crear sala (yo canto)</button>
+<p class="lbl" style="margin-top:18px">¿Te pasaron un código?</p>
+<div class="add" style="margin-top:0"><input id="oCodigo" maxlength="4" placeholder="ABCD" style="text-transform:uppercase;letter-spacing:.2em;font-weight:800;text-align:center"><button class="btn" id="oUnirme">Unirme</button></div>
+<p class="nota" id="oNota"></p>
+</div>
+<div id="oHost" hidden>
+<div class="lado">
+<div class="card" style="text-align:center">
+<p class="lbl" style="margin:0 0 6px">Sala</p>
+<div style="font:700 48px/1 Fraunces,Georgia,serif;letter-spacing:.12em;color:var(--o)" id="oSala">····</div>
+<div id="oQR" class="qrimg" style="background:#fff;border-radius:16px;padding:10px;width:min(210px,58vw);margin:12px auto 6px;aspect-ratio:1"></div>
+<p class="nota" style="margin:0">Escaneá con la cámara para entrar</p>
+<div class="row" style="justify-content:center;margin-top:8px"><button class="chip" id="oCompartir">📲 Mandar link</button></div>
+<p class="lbl" style="margin-top:14px" id="oJugTit">Jugadores</p>
+<div class="chips" id="oJugadores" style="justify-content:center"></div>
+</div>
+<div class="card" style="text-align:center">
+<div class="bola letras" id="bolaO"><span id="letraO">🔤</span></div>
+<div class="dibu" id="dibuO"></div>
+<div class="canto" id="cantoO"></div>
+<div class="premios" id="premO" style="justify-content:center"></div>
+<p class="lbl" style="margin-top:12px" id="tamOtit">Tamaño del cartón</p><div class="chips" id="tamO" style="justify-content:center"></div>
+<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="sacarO" style="min-width:200px">🎱 Sacar letra</button></div>
+<div class="row" style="justify-content:center;margin-top:8px"><label class="sw"><input type="checkbox" id="vozO" checked> 🗣️ Voz</label><label class="sw"><input type="checkbox" id="autoO"> ⏩ Automático</label></div>
+<div class="tablero27" id="tabO" style="margin-top:12px"></div>
+<div class="row" style="margin-top:12px"><button class="btn alt" id="oNueva" style="flex:1">↺ Nueva partida</button><button class="btn alt" id="oSalirH">Salir</button></div>
+</div>
+</div>
+</div>
+<div id="oJug" hidden>
+<div class="estado"><div class="bola chica letras" id="bolaJ"><span id="letraJ">?</span></div><div style="flex:1"><div style="font-weight:700" id="oEstadoJ">Sala ····</div><div class="ultL" id="ultJ" style="justify-content:flex-start;margin:6px 0 0"></div><div class="premios" id="premJ"></div></div></div>
+<div id="cartonJ" style="margin:12px auto 0;max-width:340px"></div>
+<div class="cantar" style="grid-template-columns:1fr 1.25fr"><button class="bl" id="lineaJ">¡LÍNEA!</button><button class="bb" id="llenoJ">¡CARTÓN LLENO!</button></div>
+<div class="row" style="margin-top:10px"><label class="sw" style="flex:1"><input type="checkbox" id="autoMarcaJ"> ✨ Marcar solas</label><button class="btn alt" id="oSalirJ">Salir</button></div>
+</div>
+</section>
 
 <div id="imprimible"></div>
 <div class="promo"><p><b>¿Sos docente?</b> Docentes360 es tu agenda: asistencia, notas e informes. Vos registrás, Docentes360 te lo ordena.</p><a href="https://docentes360.com.ar/">Conocela</a></div>
@@ -291,10 +366,10 @@ let CARTONES=[];
 function armarCartones(){const r=rng(CF.seed),k=CF.tam*CF.tam,vistos=new Set();CARTONES=[];let i=0;
  while(CARTONES.length<CF.n&&i<20000){i++;const l=mezclar(LETRAS,r).slice(0,k),cl=l.slice().sort().join('');if(vistos.has(cl))continue;vistos.add(cl);CARTONES.push(l)}}
 function ver(l){return CF.tipo=='m'?l.toLowerCase():CF.tipo=='Mm'?`${l}<small>${l.toLowerCase()}</small>`:l}
-function estado(l,marc){const m=l.map(x=>marc.has(x)),t=CF.tam;if(m.every(Boolean))return'lleno';
+function estado(l,marc){const m=l.map(x=>marc.has(x)),t=Math.round(Math.sqrt(l.length));if(m.every(Boolean))return'lleno';
  for(let f=0;f<t;f++){let fi=true,co=true;for(let j=0;j<t;j++){fi=fi&&m[f*t+j];co=co&&m[j*t+f]}if(fi||co)return'linea'}return null}
-function htmlCarton(l,i,marc,clic){const e=marc?estado(l,marc):null;
- return `<div class="cL g${CF.tam}${e?' '+(e=='lleno'?'lleno':'linea'):''}"><div class="cab"><span>Bingo de letras</span><span>N.º ${i+1}</span></div><div class="g" style="grid-template-columns:repeat(${CF.tam},1fr)">${l.map(x=>`<i${marc&&marc.has(x)?' class="m"':''}${clic?` data-c="${i}" data-l="${x}"`:''}>${ver(x)}</i>`).join('')}</div>${e?`<div class="pr">${e=='lleno'?'🏆 ¡Cartón lleno!':'⭐ ¡Línea!'}</div>`:''}</div>`}
+function htmlCarton(l,i,marc,clic,titulo,extra){const e=marc&&extra!='grande'?estado(l,marc):null,t=Math.round(Math.sqrt(l.length));
+ return `<div class="cL g${t}${extra?' '+extra:''}${e?' '+(e=='lleno'?'lleno':'linea'):''}"><div class="cab"><span>Bingo de letras</span><span>${titulo||'N.º '+(i+1)}</span></div><div class="g" style="grid-template-columns:repeat(${t},1fr)">${l.map(x=>`<i${marc&&marc.has(x)?' class="m"':''}${clic?` data-c="${i}" data-l="${x}"`:''}>${ver(x)}</i>`).join('')}</div>${e?`<div class="pr">${e=='lleno'?'🏆 ¡Cartón lleno!':'⭐ ¡Línea!'}</div>`:''}</div>`}
 
 /* opciones */
 function pintaOpc(){
@@ -340,6 +415,153 @@ $('revNum').onkeydown=e=>{if(e.key=='Enter')$('revOk').click()};
 
 /* imprimir: 3 por fila, 9 por hoja (3×3) o 6 por hoja (4×4) */
 $('imprimir').onclick=()=>{const porHoja=CF.tam==3?9:6;let h='';for(let i=0;i<CARTONES.length;i+=porHoja)h+=`<div class="hojaL">${CARTONES.slice(i,i+porHoja).map((l,k)=>htmlCarton(l,i+k,null,false)).join('')}</div>`;$('imprimible').innerHTML=h;setTimeout(()=>window.print(),100)};
+
+
+/* ---------- avisos ---------- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function aviso(txt,sub,ms=2600){const d=document.createElement('div');d.className='aviso';d.innerHTML=esc(txt)+(sub?`<small>${esc(sub)}</small>`:'');document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
+function confeti(){const c=document.createElement('div');c.className='confe';const cols=['#FFD166','#FF6B6B','#C77DFF','#4CC9F0','#80ED99','#F48FB1'];for(let i=0;i<90;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=pick(cols);s.style.animationDelay=Math.random()*.8+'s';s.style.animationDuration=2+Math.random()*1.5+'s';c.appendChild(s)}document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}
+
+const azar=()=>Math.floor(Math.random()*2e9)+1;
+function cartaDe(seed,tam){return mezclar(LETRAS,rng(seed)).slice(0,tam*tam)}
+const TXT={linea:'¡LÍNEA!',lleno:'¡CARTÓN LLENO!'};
+function vale(tipo,l,M){const e=estado(l,M);return tipo=='lleno'?e=='lleno':!!e}
+function premiosHtml(st){return`<span class="${st.linea?'ya':''}">⭐ Línea${st.linea?': '+esc(st.linea):''}</span><span class="${st.lleno?'ya':''}">🏆 Cartón${st.lleno?': '+esc(st.lleno):''}</span>`}
+function ultHtml(sal){return sal.slice(-6,-1).reverse().map(l=>`<b>${CF.tipo=='m'?l.toLowerCase():l}</b>`).join('')}
+function letraBola(u){return u?(CF.tipo=='m'?u.toLowerCase():u):'?'}
+function guardarPts(st,nombres,modo,clave){if(!window.D360P)return;const pts={};[...new Set(nombres.filter(Boolean))].forEach(n=>pts[n]=0);if(st.linea)pts[st.linea]=(pts[st.linea]||0)+2;if(st.lleno)pts[st.lleno]=(pts[st.lleno]||0)+3;
+ D360P.guardar({juego:'bingo-letras',modo,clave,ganador:st.lleno||'',jugadores:Object.entries(pts).map(([n,p])=>({n,pts:p})),detalle:[st.linea?'Línea: '+st.linea:'',st.lleno?'Cartón: '+st.lleno:''].filter(Boolean).join(' · ')})}
+
+/* ---------- pestañas ---------- */
+function tab(m){['clase','compu','online'].forEach(x=>$(x).hidden=x!=m);$('tClase').classList.toggle('on',m=='clase');$('tCompu').classList.toggle('on',m=='compu');$('tOnline').classList.toggle('on',m=='online');if(m!='online')store.set('bl-tab',m)}
+$('tClase').onclick=()=>tab('clase');$('tCompu').onclick=()=>tab('compu');$('tOnline').onclick=()=>tab('online');
+
+/* =============== VS COMPU =============== */
+const NOMBRES_CPU=['🐸 Pepa','🐷 Rulo','🐰 Tina','🦁 Leo'];
+const VC=store.get('bl-v',{riv:2,tam:3,vel:5});
+let V=null;
+function pintaConfV(){
+ $('nRiv').innerHTML=[1,2,3,4].map(n=>`<button class="chip${n==VC.riv?' on':''}" data-r="${n}">${n}</button>`).join('');
+ $('tamV').innerHTML=[[3,'3×3'],[4,'4×4']].map(([v,t])=>`<button class="chip${v==VC.tam?' on':''}" data-t="${v}">${t}</button>`).join('');
+ $('velV').innerHTML=[[8,'Lento'],[5,'Normal'],[3,'Rápido']].map(([v,t])=>`<button class="chip${v==VC.vel?' on':''}" data-v="${v}">${t} · ${v}s</button>`).join('')}
+$('nRiv').onclick=e=>{const b=e.target.closest('[data-r]');if(b){VC.riv=+b.dataset.r;store.set('bl-v',VC);pintaConfV()}};
+$('tamV').onclick=e=>{const b=e.target.closest('[data-t]');if(b){VC.tam=+b.dataset.t;store.set('bl-v',VC);pintaConfV()}};
+$('velV').onclick=e=>{const b=e.target.closest('[data-v]');if(b){VC.vel=+b.dataset.v;store.set('bl-v',VC);pintaConfV()}};
+function pintaV(){const S=new Set(V.sal),u=V.sal[V.sal.length-1];
+ $('letraV').textContent=letraBola(u);$('cantoV').innerHTML=u?`¡<b style="color:var(--o)">${u}</b> de ${EJ[u][0]}! ${EJ[u][1]}`:'¡Atentos!';
+ $('ultV').innerHTML=ultHtml(V.sal);$('premV').innerHTML=premiosHtml(V);
+ $('cartonV').innerHTML=htmlCarton(V.ct,0,V.marcas,true,'Tu cartón','grande');
+ $('lineaV').disabled=!!V.linea||!!V.lleno;$('llenoV').disabled=!!V.lleno;
+ $('rivV').innerHTML=V.cpu.map(c=>{const f=c.ct.filter(x=>!S.has(x)).length;return`<div class="rival">${c.n}<small>${f?`Le faltan ${f}`:'¡Completo!'}</small></div>`}).join('')}
+function turnoV(){if(!V||V.pausa||V.lleno)return;const q=LETRAS.filter(l=>!V.sal.includes(l));if(!q.length){clearInterval(V.t);return}
+ const l=pick(q);V.sal.push(l);tone(880,.12);if($('vozV').checked)decir(`${NOM[l]}, de ${EJ[l][0]}`);
+ if($('autoMarcaV').checked&&V.ct.includes(l))V.marcas.add(l);
+ V.cpu.forEach(c=>{if(c.ct.includes(l))c.m.add(l)});pintaV();
+ // los rivales cantan solos, con un ratito para que vos llegues primero
+ const cand=t=>V.cpu.find(c=>vale(t,c.ct,c.m));
+ setTimeout(()=>{if(!V||V.lleno)return;const cl=cand('lleno');if(cl){ganaV('lleno',cl.n);return}if(!V.linea){const c=cand('linea');if(c)ganaV('linea',c.n)}},2500)}
+function ganaV(tipo,quien){V[tipo]=quien;const yo=quien=='Vos';aviso(`${TXT[tipo]} ${yo?'¡Ganaste!':quien}`,tipo=='lleno'?(yo?'🏆 ¡Bien ahí!':'Ganó la compu esta vez'):'Seguimos por el cartón lleno',3000);
+ if(yo){tone(660,.15);tone(990,.25,.12);confeti()}else tone(300,.25);
+ if(tipo=='lleno'){clearInterval(V.t);guardarPts(V,['Vos',...V.cpu.map(c=>c.n)],'vs compu');$('pausaV').textContent='↺ Otra partida'}pintaV()}
+$('vEmpezar').onclick=()=>{if(V)clearInterval(V.t);
+ V={sal:[],ct:cartaDe(azar(),VC.tam),marcas:new Set(),cpu:shuffleN(NOMBRES_CPU).slice(0,VC.riv).map(n=>({n,ct:cartaDe(azar(),VC.tam),m:new Set()})),linea:null,lleno:null,pausa:false};
+ $('vInicio').hidden=true;$('vJuego').hidden=false;document.body.classList.add('enjuego');$('pausaV').textContent='⏸ Pausa';pintaV();
+ setTimeout(turnoV,1200);V.t=setInterval(turnoV,VC.vel*1000)};
+function shuffleN(a){return mezclar(a)}
+$('cartonV').onclick=e=>{const c=e.target.closest('[data-l]');if(!c||!V)return;const l=c.dataset.l;if(!V.sal.includes(l)){c.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:200});return}V.marcas.add(l);tone(520,.06);pintaV()};
+function cantaV(tipo){if(!V||V[tipo]||V.lleno)return;const M=new Set([...V.marcas].filter(x=>V.sal.includes(x)));
+ if(vale(tipo,V.ct,M))ganaV(tipo,'Vos');else{aviso(TXT[tipo],'¡Todavía no! Revisá tu cartón 😅',2000);tone(200,.3)}}
+$('lineaV').onclick=()=>cantaV('linea');$('llenoV').onclick=()=>cantaV('lleno');
+$('pausaV').onclick=()=>{if(!V)return;if(V.lleno){$('vEmpezar').click();return}V.pausa=!V.pausa;$('pausaV').textContent=V.pausa?'▶ Seguir':'⏸ Pausa'};
+$('salirV').onclick=()=>{document.body.classList.remove('enjuego');if(V)clearInterval(V.t);V=null;$('vJuego').hidden=true;$('vInicio').hidden=false};
+pintaConfV();
+
+/* =============== EN LÍNEA =============== */
+const SUPA_URL='https://tgfjjgffehkjgrlgfqnl.supabase.co';
+const SUPA_KEY='sb_publishable_lCLcocDDx9cpE8ov6onUHA_RAjpaAt1';
+const BASE_URL='https://docentes360.com.ar/bingo-letras';
+const LETRAS_COD='ABCDEFGHJKLMNPQRSTUVWXYZ';
+const O={sb:null,canal:null,sala:'',host:false,id:Math.random().toString(36).slice(2,10),nombre:store.get('tf-nombre',''),jug:{},est:null,seed:0,ct:[],marcas:new Set(),auto:null,hostVisto:false};
+$('oNombre').value=O.nombre;
+function cargarLib(src,glob){return new Promise((ok,mal)=>{if(window[glob])return ok();const sc=document.createElement('script');sc.src=src;sc.onload=()=>ok();sc.onerror=()=>mal();document.head.appendChild(sc)})}
+async function conectar(){if(O.sb)return O.sb;$('oNota').textContent='Conectando…';
+ try{await cargarLib('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js','supabase');O.sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:false,autoRefreshToken:false}});$('oNota').textContent='';return O.sb}
+ catch(e){$('oNota').textContent='No se pudo conectar. Revisá tu internet y probá de nuevo.';return null}}
+function nombreOk(){const n=$('oNombre').value.trim();if(!n){$('oNombre').focus();$('oNota').textContent='✏️ Escribí tu nombre para que los demás te reconozcan.';return null}O.nombre=n.slice(0,16);store.set('tf-nombre',O.nombre);return O.nombre}
+function oVer(id){['oInicio','oHost','oJug'].forEach(x=>$(x).hidden=x!=id);document.body.classList.toggle('enjuego',id=='oJug')}
+function mandar(m){if(O.canal)O.canal.send({type:'broadcast',event:'m',payload:m}).catch(()=>{})}
+function mandarEstado(){if(O.host)mandar({t:'estado',...O.est})}
+function nuevoCartonJ(){O.seed=azar();O.ct=cartaDe(O.seed,O.est?O.est.tam:3);O.marcas=new Set()}
+async function entrar(sala,host){const sb=await conectar();if(!sb)return;await salirSala(true);
+ O.sala=sala;O.host=host;O.jug={};O.hostVisto=host;O.est=host?{sal:[],linea:null,lleno:null,partida:1,tam:store.get('bl-tamO',3),tipo:CF.tipo,pausa:false}:null;
+ const c=sb.channel('bingol-'+sala,{config:{presence:{key:O.id},broadcast:{self:false}}});O.canal=c;
+ c.on('presence',{event:'sync'},()=>{const st=c.presenceState(),j={};for(const k in st){if(st[k][0])j[k]=st[k][0]}O.jug=j;const hh=Object.values(j).some(v=>v.host);if(hh)O.hostVisto=true;
+   if(O.host){const nuevos=Object.keys(j).filter(k=>!O.vistos||!O.vistos.has(k));O.vistos=new Set(Object.keys(j));if(nuevos.length)mandarEstado();pintaJugadores()}
+   else $('oEstadoJ').textContent=O.hostVisto&&!hh?'😕 El que canta se desconectó':`Sala ${O.sala} · ${O.nombre}`});
+ c.on('broadcast',{event:'m'},({payload})=>recibir(payload));
+ c.subscribe(async st=>{if(st==='SUBSCRIBED'){await c.track({nombre:O.nombre,host:O.host});if(!O.host)mandar({t:'hola'})}});
+ if(host){$('oSala').textContent=sala;dibujarQR();oVer('oHost');pintaHost()}else{oVer('oJug');$('oEstadoJ').textContent=`Sala ${sala} · ${O.nombre}`;pintaJ()}
+ try{history.replaceState(null,'',location.pathname+'?sala='+sala+(/[?&]app=1/.test(location.search)?'&app=1':''))}catch{}}
+async function salirSala(silencio){clearInterval(O.auto);O.auto=null;$('autoO').checked=false;const c=O.canal;O.canal=null;if(c){try{await c.untrack()}catch{}try{await O.sb.removeChannel(c)}catch{}}
+ if(!silencio){O.sala='';oVer('oInicio');try{history.replaceState(null,'',location.pathname+(/[?&]app=1/.test(location.search)?'?app=1':''))}catch{}}}
+function recibir(m){if(!m||!m.t)return;
+ if(m.t=='hola'&&O.host)mandarEstado();
+ else if(m.t=='estado'&&!O.host){const prev=O.est;O.est=m;CF.tipo=m.tipo||CF.tipo;
+   if(!prev||m.partida!==prev.partida||(m.tam!==prev.tam&&!m.sal.length)){nuevoCartonJ();if(prev)aviso('🔤 ¡Nueva partida!','Te tocó un cartón nuevo',1800)}
+   const nueva=prev&&m.partida===prev.partida&&m.sal.length>prev.sal.length;
+   if(nueva){const l=m.sal[m.sal.length-1];tone(880,.12);if($('autoMarcaJ').checked&&O.ct.includes(l))O.marcas.add(l)}
+   if(m.aviso&&(!prev||!prev.aviso||m.aviso.k!==prev.aviso.k)){aviso(m.aviso.txt,m.aviso.sub,3000);if(m.aviso.ok&&m.aviso.id==O.id){confeti();tone(990,.25,.12)}else if(m.aviso.ok===false)tone(200,.3);if(m.aviso.ok&&m.aviso.tipo=='lleno')guardarPts(m,[O.nombre,m.linea,m.lleno],'en línea','bl-'+O.sala+'-'+m.partida)}
+   pintaJ()}
+ else if(m.t=='canto'&&O.host)verificarCanto(m)}
+function verificarCanto(m){const e=O.est;if(!TXT[m.tipo]||e[m.tipo]||e.lleno)return;e.pausa=true;clearInterval(O.auto);O.auto=null;
+ const l=cartaDe(+m.seed,e.tam),M=new Set((m.marcas||[]).filter(x=>e.sal.includes(x))),ok=vale(m.tipo,l,M);
+ const nom=O.jug[m.id]?O.jug[m.id].nombre:m.nombre;
+ if(ok){e[m.tipo]=nom;if(m.tipo=='lleno'){$('autoO').checked=false;guardarPts(e,[...Object.values(O.jug).filter(v=>!v.host).map(v=>v.nombre)],'en línea','bl-'+O.sala+'-'+e.partida)}}
+ e.aviso={k:Date.now(),id:m.id,ok,tipo:m.tipo,txt:ok?`${TXT[m.tipo]} ${nom}`:`${nom} cantó ${m.tipo=='lleno'?'cartón lleno':'línea'}…`,sub:ok?(m.tipo=='lleno'?'¡Ganó el cartón lleno! 🏆':'¡Línea válida! Seguimos por el cartón lleno'):'¡pero todavía no! 😅'};
+ aviso(e.aviso.txt,e.aviso.sub,3000);if(ok){tone(660,.15);tone(990,.25,.12);if(m.tipo=='lleno')confeti()}else tone(200,.3);
+ if($('vozO').checked)decir(ok?`${m.tipo=='lleno'?'cartón lleno':'línea'} de ${nom}`:`${nom}, todavía no`);
+ pintaHost();mandarEstado()}
+$('oCrear').onclick=()=>{if(!nombreOk())return;let c='';for(let i=0;i<4;i++)c+=pick(LETRAS_COD.split(''));entrar(c,true)};
+$('oUnirme').onclick=()=>{if(!nombreOk())return;const c=$('oCodigo').value.trim().toUpperCase().replace(/[^A-Z]/g,'');if(c.length!=4){$('oNota').textContent='El código tiene 4 letras.';$('oCodigo').focus();return}entrar(c,false)};
+$('oCodigo').onkeydown=e=>{if(e.key=='Enter')$('oUnirme').click()};
+$('oSalirH').onclick=()=>salirSala();$('oSalirJ').onclick=()=>salirSala();
+function linkSala(){return BASE_URL+'?sala='+O.sala}
+async function dibujarQR(){const box=$('oQR');box.innerHTML='<div style="display:grid;place-items:center;height:100%;color:#1F332B;font-weight:700">Cargando QR…</div>';
+ try{await cargarLib('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js','qrcode');const q=qrcode(0,'M');q.addData(linkSala());q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}
+ catch{box.innerHTML='<div style="display:grid;place-items:center;height:100%;color:#1F332B;font-weight:700;text-align:center;padding:10px">Entrá a<br>docentes360.com.ar/bingo-letras<br>y poné el código</div>'}}
+$('oCompartir').onclick=()=>{const t=`¡Vení a jugar al Bingo de letras! 🔤 Sala ${O.sala}: ${linkSala()}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+function pintaJugadores(){const js=Object.values(O.jug).filter(v=>!v.host);$('oJugTit').textContent=`Jugadores (${js.length})`;$('oJugadores').innerHTML=js.map(v=>`<span class="chip">${esc(v.nombre||'?')}</span>`).join('')||'<span class="nota">Todavía no entró nadie</span>'}
+function pintaHost(){const e=O.est,u=e.sal[e.sal.length-1],S=new Set(e.sal);
+ $('letraO').textContent=u?letraBola(u):'🔤';$('dibuO').textContent=u?EJ[u][1]:'';$('cantoO').innerHTML=u?`¡<b>${u}</b> de ${EJ[u][0]}!`:'';
+ $('premO').innerHTML=premiosHtml(e);
+ $('tamO').innerHTML=[[3,'3×3'],[4,'4×4']].map(([v,t])=>`<button class="chip${v==e.tam?' on':''}" data-t="${v}" ${e.sal.length?'disabled':''}>${t}</button>`).join('');
+ $('tamOtit').textContent=e.sal.length?'Tamaño del cartón (ya empezó)':'Tamaño del cartón';
+ $('tabO').innerHTML=LETRAS.map(l=>`<b class="${l==u?'s u':S.has(l)?'s':''}">${CF.tipo=='m'?l.toLowerCase():l}</b>`).join('');
+ const fin=!!e.lleno||e.sal.length>=LETRAS.length;$('sacarO').disabled=fin&&!e.pausa;
+ $('sacarO').textContent=e.lleno?'🏆 ¡Hubo cartón lleno!':e.pausa?'▶ Continuar el juego':'🎱 Sacar letra';if(e.lleno)$('sacarO').disabled=true}
+function sacarO(){const e=O.est;if(e.pausa){e.pausa=false;pintaHost();mandarEstado();if($('autoO').checked&&!O.auto)O.auto=setInterval(sacarO,7000);return}
+ if(e.lleno)return;const q=LETRAS.filter(l=>!e.sal.includes(l));if(!q.length)return;const l=pick(q);e.sal.push(l);tone(880,.12);
+ if($('vozO').checked)decir(`${NOM[l]}, de ${EJ[l][0]}`);pintaHost();mandarEstado()}
+$('sacarO').onclick=sacarO;
+$('autoO').onchange=()=>{clearInterval(O.auto);O.auto=$('autoO').checked&&!O.est.pausa?setInterval(sacarO,7000):null};
+$('tamO').onclick=ev=>{const b=ev.target.closest('[data-t]');if(!b||O.est.sal.length)return;O.est.tam=+b.dataset.t;store.set('bl-tamO',O.est.tam);pintaHost();mandarEstado()};
+$('oNueva').onclick=()=>{clearInterval(O.auto);O.auto=null;$('autoO').checked=false;O.est={sal:[],linea:null,lleno:null,partida:(O.est.partida||1)+1,tam:O.est.tam,tipo:CF.tipo,pausa:false};pintaHost();mandarEstado()};
+function pintaJ(){const e=O.est||{sal:[]},u=e.sal[e.sal.length-1];
+ $('letraJ').textContent=letraBola(u);
+ const t=$('oEstadoJ');if(!t.textContent.startsWith('😕'))t.innerHTML=`Sala ${O.sala} · ${esc(O.nombre)}`+(u?` · ¡${u} de ${EJ[u][0]}! ${EJ[u][1]}`:'')+(e.pausa&&!e.lleno?'<br><span class="pausaJ">⏸ Pausa: revisando el canto</span>':'');
+ $('ultJ').innerHTML=ultHtml(e.sal);$('premJ').innerHTML=premiosHtml(e);
+ $('cartonJ').innerHTML=O.ct.length?htmlCarton(O.ct,0,O.marcas,true,'Tu cartón','grande'):'<p class="nota">Esperando al que canta…</p>';
+ $('lineaJ').disabled=!O.est||!!e.linea||!!e.lleno;$('llenoJ').disabled=!O.est||!!e.lleno}
+$('cartonJ').onclick=ev=>{const c=ev.target.closest('[data-l]');if(!c||!O.est)return;const l=c.dataset.l;if(!O.est.sal.includes(l)){c.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:200});return}O.marcas.add(l);tone(520,.06);pintaJ()};
+function cantoJ(tipo){mandar({t:'canto',tipo,id:O.id,nombre:O.nombre,seed:O.seed,marcas:[...O.marcas]});aviso(TXT[tipo],'Revisando tu cartón…',1500)}
+$('lineaJ').onclick=()=>cantoJ('linea');$('llenoJ').onclick=()=>cantoJ('lleno');
+$('autoMarcaJ').onchange=()=>{if($('autoMarcaJ').checked&&O.est)O.ct.forEach(l=>{if(O.est.sal.includes(l))O.marcas.add(l)});pintaJ()};
+
+/* al abrir: link con sala, o la última pestaña usada */
+{const q=new URLSearchParams(location.search),sala=(q.get('sala')||'').toUpperCase().replace(/[^A-Z]/g,'');
+ if(sala.length==4){tab('online');$('oCodigo').value=sala;$('oNota').textContent=`👋 Te invitaron a la sala ${sala}. Escribí tu nombre y tocá «Unirme».`;if(O.nombre)$('oUnirme').focus();else $('oNombre').focus()}
+ else tab(q.get('modo')=='compu'?'compu':q.get('modo')=='online'?'online':store.get('bl-tab','clase'))}
 
 /* en la app: mantener ?app=1 al pasar a números */
 if(/[?&]app=1/.test(location.search))$('aNumeros').href='/bingo?app=1';
