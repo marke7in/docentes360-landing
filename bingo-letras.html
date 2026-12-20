@@ -423,6 +423,10 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 function aviso(txt,sub,ms=2600){const d=document.createElement('div');d.className='aviso';d.innerHTML=esc(txt)+(sub?`<small>${esc(sub)}</small>`:'');document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
 function confeti(){const c=document.createElement('div');c.className='confe';const cols=['#FFD166','#FF6B6B','#C77DFF','#4CC9F0','#80ED99','#F48FB1'];for(let i=0;i<90;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=pick(cols);s.style.animationDelay=Math.random()*.8+'s';s.style.animationDuration=2+Math.random()*1.5+'s';c.appendChild(s)}document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}
 
+/* la bolilla gira mostrando letras al azar y después cae la que salió */
+function girar(bola,span,final,cb){bola.classList.add('gira');let k=0;
+ (function p(){if(k<12){span.textContent=letraBola(pick(LETRAS));tone(400+k*40,.05,.06);k++;setTimeout(p,70)}
+  else{bola.classList.remove('gira');span.textContent=letraBola(final);bola.classList.add('pum');setTimeout(()=>bola.classList.remove('pum'),500);tone(880,.15);cb&&cb()}})()}
 const azar=()=>Math.floor(Math.random()*2e9)+1;
 function cartaDe(seed,tam){return mezclar(LETRAS,rng(seed)).slice(0,tam*tam)}
 const TXT={linea:'¡LÍNEA!',lleno:'¡CARTÓN LLENO!'};
@@ -449,13 +453,14 @@ $('nRiv').onclick=e=>{const b=e.target.closest('[data-r]');if(b){VC.riv=+b.datas
 $('tamV').onclick=e=>{const b=e.target.closest('[data-t]');if(b){VC.tam=+b.dataset.t;store.set('bl-v',VC);pintaConfV()}};
 $('velV').onclick=e=>{const b=e.target.closest('[data-v]');if(b){VC.vel=+b.dataset.v;store.set('bl-v',VC);pintaConfV()}};
 function pintaV(){const S=new Set(V.sal),u=V.sal[V.sal.length-1];
- $('letraV').textContent=letraBola(u);$('cantoV').innerHTML=u?`¡<b style="color:var(--o)">${u}</b> de ${EJ[u][0]}! ${EJ[u][1]}`:'¡Atentos!';
+ if(!V.girando)$('letraV').textContent=letraBola(u);$('cantoV').innerHTML=u?`¡<b style="color:var(--o)">${u}</b> de ${EJ[u][0]}! ${EJ[u][1]}`:'¡Atentos!';
  $('ultV').innerHTML=ultHtml(V.sal);$('premV').innerHTML=premiosHtml(V);
  $('cartonV').innerHTML=htmlCarton(V.ct,0,V.marcas,true,'Tu cartón','grande');
  $('lineaV').disabled=!!V.linea||!!V.lleno;$('llenoV').disabled=!!V.lleno;
  $('rivV').innerHTML=V.cpu.map(c=>{const f=c.ct.filter(x=>!S.has(x)).length;return`<div class="rival">${c.n}<small>${f?`Le faltan ${f}`:'¡Completo!'}</small></div>`}).join('')}
-function turnoV(){if(!V||V.pausa||V.lleno)return;const q=LETRAS.filter(l=>!V.sal.includes(l));if(!q.length){clearInterval(V.t);return}
- const l=pick(q);V.sal.push(l);tone(880,.12);if($('vozV').checked)decir(`${NOM[l]}, de ${EJ[l][0]}`);
+function turnoV(){if(!V||V.pausa||V.lleno||V.girando)return;const q=LETRAS.filter(l=>!V.sal.includes(l));if(!q.length){clearInterval(V.t);return}
+ const l=pick(q),yo=V;V.girando=true;girar($('bolaV'),$('letraV'),l,()=>{if(V!==yo)return;V.girando=false;caeV(l)})}
+function caeV(l){V.sal.push(l);if($('vozV').checked)decir(`${NOM[l]}, de ${EJ[l][0]}`);
  if($('autoMarcaV').checked&&V.ct.includes(l))V.marcas.add(l);
  V.cpu.forEach(c=>{if(c.ct.includes(l))c.m.add(l)});pintaV();
  // los rivales cantan solos, con un ratito para que vos llegues primero
@@ -507,10 +512,11 @@ async function salirSala(silencio){clearInterval(O.auto);O.auto=null;$('autoO').
  if(!silencio){O.sala='';oVer('oInicio');try{history.replaceState(null,'',location.pathname+(/[?&]app=1/.test(location.search)?'?app=1':''))}catch{}}}
 function recibir(m){if(!m||!m.t)return;
  if(m.t=='hola'&&O.host)mandarEstado();
+ else if(m.t=='gira'&&!O.host){$('bolaJ').classList.add('gira');O.girandoJ=true;let k=0;clearInterval(O.tg);O.tg=setInterval(()=>{$('letraJ').textContent=letraBola(pick(LETRAS));if(++k>30){clearInterval(O.tg);O.girandoJ=false;$('bolaJ').classList.remove('gira');pintaJ()}},70)}
  else if(m.t=='estado'&&!O.host){const prev=O.est;O.est=m;CF.tipo=m.tipo||CF.tipo;
    if(!prev||m.partida!==prev.partida||(m.tam!==prev.tam&&!m.sal.length)){nuevoCartonJ();if(prev)aviso('🔤 ¡Nueva partida!','Te tocó un cartón nuevo',1800)}
    const nueva=prev&&m.partida===prev.partida&&m.sal.length>prev.sal.length;
-   if(nueva){const l=m.sal[m.sal.length-1];tone(880,.12);if($('autoMarcaJ').checked&&O.ct.includes(l))O.marcas.add(l)}
+   if(nueva){const l=m.sal[m.sal.length-1];tone(880,.12);clearInterval(O.tg);O.girandoJ=false;$('bolaJ').classList.remove('gira');$('bolaJ').classList.add('pum');setTimeout(()=>$('bolaJ').classList.remove('pum'),500);if($('autoMarcaJ').checked&&O.ct.includes(l))O.marcas.add(l)}
    if(m.aviso&&(!prev||!prev.aviso||m.aviso.k!==prev.aviso.k)){aviso(m.aviso.txt,m.aviso.sub,3000);if(m.aviso.ok&&m.aviso.id==O.id){confeti();tone(990,.25,.12)}else if(m.aviso.ok===false)tone(200,.3);if(m.aviso.ok&&m.aviso.tipo=='lleno')guardarPts(m,[O.nombre,m.linea,m.lleno],'en línea','bl-'+O.sala+'-'+m.partida)}
    pintaJ()}
  else if(m.t=='canto'&&O.host)verificarCanto(m)}
@@ -533,22 +539,23 @@ async function dibujarQR(){const box=$('oQR');box.innerHTML='<div style="display
 $('oCompartir').onclick=()=>{const t=`¡Vení a jugar al Bingo de letras! 🔤 Sala ${O.sala}: ${linkSala()}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
 function pintaJugadores(){const js=Object.values(O.jug).filter(v=>!v.host);$('oJugTit').textContent=`Jugadores (${js.length})`;$('oJugadores').innerHTML=js.map(v=>`<span class="chip">${esc(v.nombre||'?')}</span>`).join('')||'<span class="nota">Todavía no entró nadie</span>'}
 function pintaHost(){const e=O.est,u=e.sal[e.sal.length-1],S=new Set(e.sal);
- $('letraO').textContent=u?letraBola(u):'🔤';$('dibuO').textContent=u?EJ[u][1]:'';$('cantoO').innerHTML=u?`¡<b>${u}</b> de ${EJ[u][0]}!`:'';
+ if(!O.girando)$('letraO').textContent=u?letraBola(u):'🔤';$('dibuO').textContent=u?EJ[u][1]:'';$('cantoO').innerHTML=u?`¡<b>${u}</b> de ${EJ[u][0]}!`:'';
  $('premO').innerHTML=premiosHtml(e);
  $('tamO').innerHTML=[[3,'3×3'],[4,'4×4']].map(([v,t])=>`<button class="chip${v==e.tam?' on':''}" data-t="${v}" ${e.sal.length?'disabled':''}>${t}</button>`).join('');
  $('tamOtit').textContent=e.sal.length?'Tamaño del cartón (ya empezó)':'Tamaño del cartón';
  $('tabO').innerHTML=LETRAS.map(l=>`<b class="${l==u?'s u':S.has(l)?'s':''}">${CF.tipo=='m'?l.toLowerCase():l}</b>`).join('');
- const fin=!!e.lleno||e.sal.length>=LETRAS.length;$('sacarO').disabled=fin&&!e.pausa;
+ const fin=!!e.lleno||e.sal.length>=LETRAS.length;$('sacarO').disabled=(fin&&!e.pausa)||!!O.girando;
  $('sacarO').textContent=e.lleno?'🏆 ¡Hubo cartón lleno!':e.pausa?'▶ Continuar el juego':'🎱 Sacar letra';if(e.lleno)$('sacarO').disabled=true}
 function sacarO(){const e=O.est;if(e.pausa){e.pausa=false;pintaHost();mandarEstado();if($('autoO').checked&&!O.auto)O.auto=setInterval(sacarO,7000);return}
- if(e.lleno)return;const q=LETRAS.filter(l=>!e.sal.includes(l));if(!q.length)return;const l=pick(q);e.sal.push(l);tone(880,.12);
- if($('vozO').checked)decir(`${NOM[l]}, de ${EJ[l][0]}`);pintaHost();mandarEstado()}
+ if(e.lleno||O.girando)return;const q=LETRAS.filter(l=>!e.sal.includes(l));if(!q.length)return;const l=pick(q);
+ O.girando=true;$('sacarO').disabled=true;mandar({t:'gira'});
+ girar($('bolaO'),$('letraO'),l,()=>{O.girando=false;e.sal.push(l);if($('vozO').checked)decir(`${NOM[l]}, de ${EJ[l][0]}`);pintaHost();mandarEstado()})}
 $('sacarO').onclick=sacarO;
 $('autoO').onchange=()=>{clearInterval(O.auto);O.auto=$('autoO').checked&&!O.est.pausa?setInterval(sacarO,7000):null};
 $('tamO').onclick=ev=>{const b=ev.target.closest('[data-t]');if(!b||O.est.sal.length)return;O.est.tam=+b.dataset.t;store.set('bl-tamO',O.est.tam);pintaHost();mandarEstado()};
 $('oNueva').onclick=()=>{clearInterval(O.auto);O.auto=null;$('autoO').checked=false;O.est={sal:[],linea:null,lleno:null,partida:(O.est.partida||1)+1,tam:O.est.tam,tipo:CF.tipo,pausa:false};pintaHost();mandarEstado()};
 function pintaJ(){const e=O.est||{sal:[]},u=e.sal[e.sal.length-1];
- $('letraJ').textContent=letraBola(u);
+ if(!O.girandoJ)$('letraJ').textContent=letraBola(u);
  const t=$('oEstadoJ');if(!t.textContent.startsWith('😕'))t.innerHTML=`Sala ${O.sala} · ${esc(O.nombre)}`+(u?` · ¡${u} de ${EJ[u][0]}! ${EJ[u][1]}`:'')+(e.pausa&&!e.lleno?'<br><span class="pausaJ">⏸ Pausa: revisando el canto</span>':'');
  $('ultJ').innerHTML=ultHtml(e.sal);$('premJ').innerHTML=premiosHtml(e);
  $('cartonJ').innerHTML=O.ct.length?htmlCarton(O.ct,0,O.marcas,true,'Tu cartón','grande'):'<p class="nota">Esperando al que canta…</p>';
