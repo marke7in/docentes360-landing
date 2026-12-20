@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bingo de letras de Docentes360: bolillero del abecedario con voz y dibujitos, un cartón distinto para cada alumno, para imprimir o jugar en pantalla. Gratis.">
+<meta property="og:title" content="Bingo de letras · Docentes360">
+<meta property="og:description" content="¡M de mariposa! Bingo del abecedario con voz, un cartón para cada alumno. ¡Gratis!">
+<meta property="og:image" content="https://docentes360.com.ar/recursos/bingo-og.png">
+<meta property="og:url" content="https://docentes360.com.ar/bingo-letras">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317233F'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23E8B94A'%3ED%3C/text%3E%3C/svg%3E">
+<title>Bingo de letras · Juegos Docentes360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2B4339;--deep:#1F332B;--panel:#365447;--ink:#F2EFE6;--soft:#BFCFC5;--x:#F07A63;--o:#E8B94A;--ok:#7FB89A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 70% at 15% 0%,rgba(255,255,255,.08),transparent 55%),radial-gradient(90% 60% at 100% 100%,rgba(217,105,90,.28),transparent 60%),var(--bg) fixed;color:var(--ink);font:16px/1.45 'Public Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.topbar{background:var(--deep);border-bottom:1px solid rgba(242,239,230,.08)}
+.topbar div{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.marca{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 20px/1 Fraunces,Georgia,serif}
+.marca i{width:36px;height:36px;border-radius:10px;background:#17233F;display:grid;place-items:center;font:700 20px/1 Fraunces,Georgia,serif;color:#E8B94A;font-style:normal}
+.volver{color:var(--soft);text-decoration:none;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+main{max-width:760px;margin:0 auto;padding:16px 16px 32px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font:700 clamp(30px,8vw,44px)/1.05 Fraunces,Georgia,serif}
+h1 span{display:block;font:400 .4em/1.3 'Public Sans',sans-serif;color:var(--soft);margin-top:4px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--panel);font-size:20px;display:grid;place-items:center;flex:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:16px;padding:5px}
+.tabs button{min-height:48px;border-radius:12px;font-weight:700;font-size:16px;color:var(--soft)}
+.tabs button.on{background:var(--o);color:var(--deep)}
+.card{background:var(--panel);border-radius:18px;padding:16px}
+.card h2{margin:0 0 10px;font:700 20px/1.2 Fraunces,Georgia,serif}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;background:var(--deep);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.chip.on{background:var(--ok);color:var(--deep)}
+.chip .x{opacity:.7;font-weight:800}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input,.tin{flex:1;min-height:46px;border-radius:12px;border:2px solid transparent;background:var(--deep);color:var(--ink);font:600 16px 'Public Sans',sans-serif;padding:0 12px}
+.btn{min-height:50px;padding:0 20px;border-radius:14px;background:var(--o);color:var(--deep);font-weight:800;font-size:17px}
+.btn.alt{background:var(--deep);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.big{width:100%;min-height:60px;font-size:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px}
+.sw input{width:22px;height:22px;accent-color:var(--o)}
+/* letra */
+.letra{display:grid;place-items:center;width:min(220px,52vw);aspect-ratio:1;margin:0 auto;border-radius:28px;background:var(--ink);color:var(--deep);font:700 clamp(96px,30vw,170px)/1 Fraunces,Georgia,serif;box-shadow:0 14px 30px rgba(0,0,0,.3);transition:transform .2s}
+.letra.gira{animation:sacude .12s infinite alternate}
+.letra.pum{animation:pum .45s}
+@keyframes sacude{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes pum{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+.usadas{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:12px}
+.usadas b{width:28px;height:28px;border-radius:8px;background:var(--deep);display:grid;place-items:center;font-size:14px;color:var(--soft)}
+.reloj{font:700 clamp(54px,16vw,96px)/1 Fraunces,Georgia,serif;text-align:center;font-variant-numeric:tabular-nums}
+.reloj.poco{color:var(--x);animation:late .5s infinite alternate}
+@keyframes late{to{opacity:.45}}
+.basta{width:100%;min-height:84px;border-radius:20px;background:var(--x);color:#fff;font:800 clamp(28px,7vw,40px)/1 'Public Sans',sans-serif;letter-spacing:.04em;box-shadow:0 8px 0 #B5503F}
+.basta:active{transform:translateY(4px);box-shadow:0 4px 0 #B5503F}
+.flash{position:fixed;inset:0;display:grid;place-items:center;background:rgba(217,105,90,.94);z-index:30;font:800 clamp(64px,20vw,160px)/1 'Public Sans',sans-serif;color:#fff;letter-spacing:.04em;animation:fl .9s forwards;pointer-events:none}
+@keyframes fl{0%{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1.05)}75%{opacity:1}100%{opacity:0}}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cats div{background:var(--deep);border-radius:12px;padding:12px;font-weight:700;font-size:clamp(16px,3.4vw,22px);text-align:center}
+.cats div::first-letter{color:var(--o)}
+/* equipos */
+.eq{display:flex;flex-direction:column;gap:8px}
+.eqi{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 8px;background:var(--deep);border-radius:14px;padding:8px 10px}
+.eqi .bs{grid-column:1/-1;display:flex;gap:6px}.eqi .bs button{flex:1}
+.eqi input{width:100%;background:transparent;border:0;color:var(--ink);font:700 17px 'Public Sans',sans-serif;min-height:40px}
+.eqi .pt{font:700 28px/1 Fraunces,Georgia,serif;min-width:58px;text-align:right;color:var(--o)}
+.eqi button{min-width:46px;min-height:40px;border-radius:10px;background:var(--panel);font-weight:800;font-size:14px}
+.eqi button.del{background:transparent;color:var(--soft);min-width:34px}
+/* compu */
+.planilla{display:flex;flex-direction:column;gap:8px}
+.campo{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center}
+.campo label{font-weight:700;font-size:15px}
+.campo input{min-height:48px;border-radius:12px;border:2px solid transparent;background:var(--deep);color:var(--ink);font:600 17px 'Public Sans',sans-serif;padding:0 12px}
+.campo input.mal{border-color:var(--x)}
+.estado{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--deep);border-radius:14px;padding:10px 14px;font-weight:600}
+.estado .mini{font:700 40px/1 Fraunces,Georgia,serif;background:var(--ink);color:var(--deep);border-radius:12px;width:58px;height:58px;display:grid;place-items:center;flex:none}
+.barra{height:8px;border-radius:5px;background:var(--panel);overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;width:0;background:var(--x);transition:width .4s}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;text-align:left;border-bottom:1px solid rgba(242,239,230,.1);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+td.p{text-align:right;font-weight:800;white-space:nowrap}
+td small{display:block;color:var(--soft);font-size:12px}
+.nop{text-decoration:line-through;opacity:.5}
+.anular{background:none;color:var(--soft);font-size:12px;text-decoration:underline;padding:4px 0;min-height:30px}
+.marcador{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.marcador div{background:var(--deep);border-radius:14px;padding:10px 12px}
+.marcador b{display:block;font:700 34px/1.1 Fraunces,Georgia,serif}
+.marcador .v b{color:var(--o)}.marcador .c b{color:var(--x)}
+.marcador small{color:var(--soft);font-weight:600}
+.nota{color:var(--soft);font-size:14px;margin:8px 0 0}
+.promo{background:var(--deep);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.promo p{margin:0;flex:1;font-size:14px;color:var(--soft)}.promo b{color:var(--ink)}
+.promo a{background:var(--o);color:var(--deep);font-weight:800;text-decoration:none;border-radius:12px;padding:10px 14px;white-space:nowrap}
+.full main{max-width:1100px}
+@media (max-width:420px){.campo{grid-template-columns:1fr}.campo label{font-size:13px;color:var(--soft)}}
+/* ---- bingo ---- */
+.bola{width:min(190px,46vw);aspect-ratio:1;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#fff 0 8%,#FFE7A3 9%,#E8B94A 55%,#B8862A);box-shadow:inset -10px -14px 24px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.35)}
+.bola span{width:58%;aspect-ratio:1;border-radius:50%;background:#FFF8EA;display:grid;place-items:center;font:700 clamp(46px,14vw,78px)/1 Fraunces,Georgia,serif;color:#1F332B}
+.bola.gira{animation:gira .5s linear infinite}
+@keyframes gira{25%{transform:rotate(14deg) translate(4px,-6px)}75%{transform:rotate(-14deg) translate(-4px,-3px)}}
+.bola.pum{animation:pum .45s}
+.bola.chica{width:min(110px,28vw)}.bola.chica span{font-size:clamp(30px,8vw,44px)}
+.ultimas{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.ultimas b{width:38px;height:38px;border-radius:50%;background:var(--deep);display:grid;place-items:center;font-weight:800;color:var(--o)}
+.tablero90{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.tablero90 b{aspect-ratio:1;border-radius:8px;background:var(--deep);display:grid;place-items:center;font-weight:800;font-size:clamp(11px,3vw,17px);color:#56706A;transition:background .3s,color .3s}
+.tablero90 b.s{background:var(--o);color:var(--deep)}
+.tablero90 b.u{background:var(--x);color:#fff;animation:pum .5s}
+.carton{background:#FFF8EA;border-radius:16px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.carton .cab{display:flex;justify-content:space-between;color:#7A6A50;font:700 12px 'Public Sans',sans-serif;padding:0 4px 6px}
+.carton .g{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+.carton .g i{aspect-ratio:1/1.08;border-radius:7px;background:#EFE6D2;display:grid;place-items:center;font:700 clamp(14px,4.4vw,24px)/1 Fraunces,Georgia,serif;color:#1F332B;font-style:normal;position:relative;user-select:none}
+.carton .g i.v{background:#D9CFB8}
+.carton .g i.n{background:#fff;cursor:pointer;box-shadow:inset 0 -2px 0 #E5DCC8}
+.carton .g i.m::after{content:"";position:absolute;inset:12%;border-radius:50%;background:rgba(240,122,99,.75);animation:pum .3s}
+.carton .g i.m{color:#fff;z-index:0}
+.carton .g i.m b{position:relative;z-index:1}
+.carton .g i.ok{box-shadow:0 0 0 3px #7FB89A inset}
+.cantar{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px;margin-top:10px;position:sticky;bottom:8px;z-index:4}
+.cantar button{box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#vJuego .estado,#oJug .estado{position:sticky;top:0;z-index:4;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.cantar button{min-height:58px;border-radius:16px;font:800 clamp(13px,4vw,19px)/1.1 'Public Sans',sans-serif;padding:0 4px}
+.bt{background:#C9A0F0;color:#2B1840}
+.bl{background:var(--ok);color:var(--deep)}.bb{background:var(--x);color:#fff}
+.cantar button:disabled{opacity:.35}
+.rivales{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.rival{background:var(--deep);border-radius:14px;padding:8px 10px;font-size:14px;font-weight:700}
+.rival small{display:block;color:var(--soft);font-weight:600}
+.premios{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.premios span{background:var(--deep);border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px}
+.premios span.ya{background:var(--o);color:var(--deep)}
+.aviso{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:35;background:#FFF8EA;color:#1F332B;border-radius:20px;padding:18px 24px;font:800 clamp(24px,7vw,40px)/1.15 'Public Sans',sans-serif;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:pum .4s;max-width:92vw}
+.aviso small{display:block;font:600 16px 'Public Sans',sans-serif;color:#7A6A50;margin-top:6px}
+.lado{display:grid;gap:14px}
+@media (min-width:900px){.full .lado{grid-template-columns:1fr 1.3fr;align-items:start}}
+.qrimg svg{width:100%;height:100%;display:block}
+.confe{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confe i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:cae 2.6s linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
+@media print{body{background:#fff!important;color:#000}main>*:not(#imprimible){display:none!important}.topbar{display:none!important}#imprimible{display:block!important}
+ .hoja{display:grid;grid-template-columns:1fr 1fr;gap:10mm 8mm;page-break-after:always}.carton{box-shadow:none;border:1.5px solid #333;break-inside:avoid}.carton .g i{background:#fff!important;border:1px solid #999;font-size:20px}.carton .g i.v{background:#e6e6e6!important}}
+#imprimible{display:none}
+.regalos{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:36;background:#FFF8EA;color:#1F332B;border-radius:20px;padding:10px 12px;box-shadow:0 14px 34px rgba(0,0,0,.45);width:min(440px,94vw);animation:pum .35s}
+.regalos p{margin:0 0 8px;font-weight:800;font-size:15px;text-align:center}
+.regalos div{display:flex;gap:6px;justify-content:center}
+.regalos button{font-size:30px;width:52px;height:52px;border-radius:14px;background:#F2E9D6}
+.regalos button:active{transform:scale(.9)}
+.vuela{position:fixed;z-index:60;font-size:44px;pointer-events:none;animation:vuela 2.4s ease-out forwards}
+@keyframes vuela{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-40px) scale(1.2)}100%{transform:translateY(-70vh) scale(1);opacity:0}}
+.toastR{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:61;background:#1F332B;color:#F2EFE6;border:2px solid #E8B94A;border-radius:14px;padding:8px 14px;font-weight:700;font-size:15px;animation:pum .3s;max-width:92vw;text-align:center}
+/* ---- vista compacta en el celu del jugador ---- */
+.bola.chica{width:min(76px,21vw)}.bola.chica span{font-size:clamp(24px,7vw,34px)}
+#vJuego .estado,#oJug .estado{padding:8px 10px;gap:10px;align-items:center}
+#vJuego .ultimas b,#oJug .ultimas b{width:30px;height:30px;font-size:13px}
+#vJuego .ultimas,#oJug .ultimas{flex-wrap:nowrap;overflow:hidden;gap:4px}
+#vJuego .premios,#oJug .premios{margin-top:6px;gap:4px}
+#vJuego .premios span,#oJug .premios span{font-size:12px;padding:3px 7px;border-radius:9px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.varios .carton{padding:5px 6px}.varios .carton+.carton{margin-top:6px!important}
+.varios .carton .cab{font-size:11px;padding:0 2px 3px}
+.varios .carton .g{gap:2px}
+.varios .carton .g i{aspect-ratio:auto;height:clamp(27px,8.2vw,40px);border-radius:6px;font-size:clamp(13px,4.1vw,20px)}
+.cantar button:disabled{opacity:1;background:#33493F;color:#7F958B;box-shadow:none}
+.cantar button{min-height:50px}
+.enjuego header,.enjuego .tabs,.enjuego .topbar,.enjuego .promo{display:none!important}
+.enjuego main{padding-top:8px}
+#sacarO.pausado{background:var(--ok);animation:late .8s infinite alternate}
+.pausaJ{background:var(--o);color:var(--deep);border-radius:10px;padding:4px 8px;font-size:13px;font-weight:800;display:inline-block;margin-top:4px}
+.premEd{display:grid;gap:6px;text-align:left}
+.premEd label{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.premEd input{min-height:40px;border-radius:10px;border:0;background:var(--deep);color:var(--ink);font:600 15px 'Public Sans',sans-serif;padding:0 10px}
+.premios span small{font-weight:600;opacity:.85}
+</style>
+<script>if(/[?&]app=1/.test(location.search))document.documentElement.classList.add("enapp")</script>
+<style>.enapp .topbar,.enapp .promo{display:none!important}</style>
+<script src="/puntos.js"></script>
+<style>
+.tipoBingo{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:16px;padding:5px}
+.tipoBingo a,.tipoBingo b{min-height:44px;border-radius:12px;font-weight:700;font-size:15px;display:grid;place-items:center;text-decoration:none;color:var(--soft)}
+.tipoBingo b{background:var(--ok);color:var(--deep)}
+.bola.letras span{font-size:clamp(56px,17vw,92px)}
+.dibu{font-size:44px;line-height:1;margin-top:10px;min-height:44px}
+.canto{font:700 22px/1.3 Fraunces,Georgia,serif;margin-top:4px;min-height:30px}
+.canto b{color:var(--o)}
+.tablero27{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.tablero27 b{aspect-ratio:1;border-radius:9px;background:var(--deep);display:grid;place-items:center;font:800 clamp(14px,4vw,22px)/1 'Public Sans',sans-serif;color:#56706A;transition:background .3s,color .3s}
+.tablero27 b.s{background:var(--o);color:var(--deep)}
+.tablero27 b.u{background:var(--x);color:#fff;animation:pum .5s}
+.ultL{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.ultL b{background:var(--deep);border-radius:10px;padding:4px 10px;font-weight:800}
+.cartonesL{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cL{background:#FFF8EA;border-radius:16px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.25);color:#1F332B;position:relative}
+.cL .cab{display:flex;justify-content:space-between;color:#7A6A50;font:700 12px 'Public Sans',sans-serif;padding:0 4px 6px}
+.cL .g{display:grid;gap:4px}
+.cL .g i{font-style:normal;aspect-ratio:1;border-radius:9px;background:#F1E6CC;display:grid;place-items:center;font:800 26px/1 'Public Sans',sans-serif;cursor:pointer;position:relative;user-select:none}
+.cL.g4 .g i{font-size:20px}
+.cL .g i small{font-size:.62em;opacity:.7;margin-left:1px}
+.cL .g i.m::after{content:"";position:absolute;inset:12%;border-radius:50%;background:rgba(240,122,99,.55)}
+.cL.linea{outline:4px solid var(--o)}.cL.lleno{outline:4px solid var(--ok)}
+.cL .pr{position:absolute;top:-10px;right:-6px;background:var(--o);color:var(--deep);font:800 11px 'Public Sans',sans-serif;padding:3px 8px;border-radius:999px}
+.cL.lleno .pr{background:var(--ok)}
+.tin{min-height:46px;border-radius:12px;border:0;background:var(--deep);color:var(--ink);padding:0 14px;font:700 18px 'Public Sans',sans-serif;width:110px}
+.revision{margin-top:12px}
+@media print{body{background:#fff!important;color:#000}main>*:not(#imprimible){display:none!important}.topbar{display:none!important}#imprimible{display:block!important}
+ .hojaL{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm 6mm;page-break-after:always}
+ .cL{box-shadow:none;border:1.5px solid #333;break-inside:avoid;background:#fff}
+ .cL .g i{background:#fff!important;border:1.5px solid #555;color:#000}
+ .cL .g i.m::after,.cL .pr{display:none}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div><a class="marca" href="/"><i>D</i>Docentes360</a><a class="volver" href="/#juegos">← Más juegos</a></div></nav>
+<main>
+<header>
+<h1>Bingo de letras<span>¡M de mariposa! El abecedario cantado, con dibujitos</span></h1>
+<div class="row"><button class="ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button class="ico" id="snd" aria-label="Sonido">🔊</button></div>
+</header>
+<div class="tipoBingo"><a id="aNumeros" href="/bingo">🔢 Números</a><b>🔤 Letras</b></div>
+
+<section class="lado">
+<div class="card" style="text-align:center">
+<div class="bola letras" id="bola"><span id="letra">🔤</span></div>
+<div class="dibu" id="dibu"></div>
+<div class="canto" id="canto">Tocá «Sacar letra»</div>
+<div class="ultL" id="ult"></div>
+<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="sacar" style="min-width:200px">🎱 Sacar letra</button></div>
+<div class="row" style="justify-content:center;margin-top:6px">
+<label class="sw"><input type="checkbox" id="voz" checked> 🗣️ Cantar en voz alta</label>
+<label class="sw"><input type="checkbox" id="auto"> ⏩ Automático</label>
+</div>
+<p class="nota" id="cuenta">Quedan 27 letras</p>
+</div>
+<div class="card">
+<div class="tablero27" id="tab"></div>
+<div class="row" style="margin-top:12px"><button class="btn alt" id="nueva" style="flex:1">↺ Nueva partida</button><button class="btn alt" id="verif">🔎 Revisar un cartón</button></div>
+<div class="revision" id="revision" hidden>
+<div class="row"><span>Cartón N.º</span><input class="tin" id="revNum" inputmode="numeric" placeholder="7"><button class="chip" id="revOk">Revisar</button></div>
+<div id="revRes" style="margin-top:10px;max-width:260px"></div>
+</div>
+</div>
+</section>
+
+<div class="card">
+<h2>🎫 Cartones</h2>
+<p class="lbl">¿Cuántos alumnos juegan? (un cartón distinto para cada uno)</p>
+<div class="row"><input class="tin" id="cant" inputmode="numeric" value="25"><div class="chips" id="cantChips"></div></div>
+<p class="lbl" style="margin-top:14px">Tamaño del cartón</p>
+<div class="chips" id="tamChips"></div>
+<p class="lbl" style="margin-top:14px">Tipo de letra</p>
+<div class="chips" id="tipoChips"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="imprimir">🖨️ Imprimir cartones</button><button class="btn alt" id="pantalla">📱 Ver en pantalla</button></div>
+<p class="nota">Cada cartón tiene su número. Si alguien canta, tocá «Revisar un cartón» y poné su número. Si cambiás la cantidad o el tamaño, salen cartones nuevos: imprimilos de nuevo.</p>
+<div id="enPantalla" style="margin-top:14px" hidden><div class="cartonesL" id="cartones"></div></div>
+</div>
+
+<div id="imprimible"></div>
+<div class="promo"><p><b>¿Sos docente?</b> Docentes360 es tu agenda: asistencia, notas e informes. Vos registrás, Docentes360 te lo ordena.</p><a href="https://docentes360.com.ar/">Conocela</a></div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const LETRAS="ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("");
+const EJ={A:["abeja","🐝"],B:["ballena","🐋"],C:["casa","🏠"],D:["dado","🎲"],E:["elefante","🐘"],F:["foca","🦭"],G:["gato","🐱"],H:["helado","🍦"],I:["isla","🏝️"],J:["jirafa","🦒"],K:["kiwi","🥝"],L:["luna","🌙"],M:["mariposa","🦋"],N:["nube","☁️"],"Ñ":["ñandú","🐦"],O:["oso","🐻"],P:["pato","🦆"],Q:["queso","🧀"],R:["ratón","🐭"],S:["sol","☀️"],T:["tomate","🍅"],U:["uvas","🍇"],V:["vaca","🐮"],W:["wafle","🧇"],X:["xilófono","🎼"],Y:["yoyó","🪀"],Z:["zorro","🦊"]};
+const NOM={A:"a",B:"be",C:"ce",D:"de",E:"e",F:"efe",G:"ge",H:"hache",I:"i",J:"jota",K:"ka",L:"ele",M:"eme",N:"ene","Ñ":"eñe",O:"o",P:"pe",Q:"cu",R:"erre",S:"ese",T:"te",U:"u",V:"ve",W:"doble ve",X:"equis",Y:"ye",Z:"zeta"};
+
+/* sonido y voz */
+let sound=store.get('bl-snd',true),ac=null;
+function tone(f,d=.12,v=.12){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch{}}
+function pintaSnd(){$('snd').textContent=sound?'🔊':'🔇'}
+$('snd').onclick=()=>{sound=!sound;store.set('bl-snd',sound);pintaSnd()};pintaSnd();
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch{}};
+let vozES=null;function elegirVoz(){try{const vs=speechSynthesis.getVoices();vozES=vs.find(v=>/es[-_]AR/i.test(v.lang))||vs.find(v=>/es[-_](419|MX|US)/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null}catch{}}
+try{elegirVoz();speechSynthesis.onvoiceschanged=elegirVoz}catch{}
+function decir(t){if(!$('voz').checked||!sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-AR';if(vozES)u.voice=vozES;u.rate=.9;speechSynthesis.speak(u)}catch{}}
+
+/* cartones: salen siempre iguales para la misma partida (semilla), así se pueden revisar */
+function rng(seed){let a=seed>>>0||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const mezclar=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CF=store.get('bl-conf',{n:25,tam:3,tipo:'M',seed:Math.floor(Math.random()*1e9)});
+let CARTONES=[];
+function armarCartones(){const r=rng(CF.seed),k=CF.tam*CF.tam,vistos=new Set();CARTONES=[];let i=0;
+ while(CARTONES.length<CF.n&&i<20000){i++;const l=mezclar(LETRAS,r).slice(0,k),cl=l.slice().sort().join('');if(vistos.has(cl))continue;vistos.add(cl);CARTONES.push(l)}}
+function ver(l){return CF.tipo=='m'?l.toLowerCase():CF.tipo=='Mm'?`${l}<small>${l.toLowerCase()}</small>`:l}
+function estado(l,marc){const m=l.map(x=>marc.has(x)),t=CF.tam;if(m.every(Boolean))return'lleno';
+ for(let f=0;f<t;f++){let fi=true,co=true;for(let j=0;j<t;j++){fi=fi&&m[f*t+j];co=co&&m[j*t+f]}if(fi||co)return'linea'}return null}
+function htmlCarton(l,i,marc,clic){const e=marc?estado(l,marc):null;
+ return `<div class="cL g${CF.tam}${e?' '+(e=='lleno'?'lleno':'linea'):''}"><div class="cab"><span>Bingo de letras</span><span>N.º ${i+1}</span></div><div class="g" style="grid-template-columns:repeat(${CF.tam},1fr)">${l.map(x=>`<i${marc&&marc.has(x)?' class="m"':''}${clic?` data-c="${i}" data-l="${x}"`:''}>${ver(x)}</i>`).join('')}</div>${e?`<div class="pr">${e=='lleno'?'🏆 ¡Cartón lleno!':'⭐ ¡Línea!'}</div>`:''}</div>`}
+
+/* opciones */
+function pintaOpc(){
+ $('cantChips').innerHTML=[10,20,30].map(n=>`<button class="chip${n==CF.n?' on':''}" data-n="${n}">${n}</button>`).join('');
+ $('tamChips').innerHTML=[[3,'3×3 · 9 letras (jardín, 1.º)'],[4,'4×4 · 16 letras (2.º y 3.º)']].map(([v,t])=>`<button class="chip${v==CF.tam?' on':''}" data-t="${v}">${t}</button>`).join('');
+ $('tipoChips').innerHTML=[['M','MAYÚSCULA'],['m','minúscula'],['Mm','Las dos (A a)']].map(([v,t])=>`<button class="chip${v==CF.tipo?' on':''}" data-p="${v}">${t}</button>`).join('');
+ $('cant').value=CF.n}
+function nuevaConf(cambio){Object.assign(CF,cambio);if(cambio.n!=null||cambio.tam!=null)CF.seed=Math.floor(Math.random()*1e9);store.set('bl-conf',CF);armarCartones();pintaOpc();pintaCartones();pinta()}
+$('cantChips').onclick=e=>{const b=e.target.closest('[data-n]');if(b)nuevaConf({n:+b.dataset.n})};
+$('cant').onchange=()=>{const n=Math.max(1,Math.min(60,parseInt($('cant').value)||1));nuevaConf({n})};
+$('tamChips').onclick=e=>{const b=e.target.closest('[data-t]');if(b)nuevaConf({tam:+b.dataset.t})};
+$('tipoChips').onclick=e=>{const b=e.target.closest('[data-p]');if(b)nuevaConf({tipo:b.dataset.p})};
+
+/* juego */
+const J={sal:store.get('bl-sal',[]),girando:false,auto:null,marcas:{}};
+function bolsa(){return LETRAS.filter(l=>!J.sal.includes(l))}
+function pinta(){const u=J.sal[J.sal.length-1],S=new Set(J.sal);
+ $('tab').innerHTML=LETRAS.map(l=>`<b class="${l==u?'s u':S.has(l)?'s':''}">${CF.tipo=='m'?l.toLowerCase():l}</b>`).join('');
+ $('ult').innerHTML=J.sal.slice(-7,-1).reverse().map(l=>`<b>${CF.tipo=='m'?l.toLowerCase():l} ${EJ[l][1]}</b>`).join('');
+ if(!J.girando){$('letra').innerHTML=u?(CF.tipo=='m'?u.toLowerCase():CF.tipo=='Mm'?`${u}<small style="font-size:.5em">${u.toLowerCase()}</small>`:u):'🔤';$('dibu').textContent=u?EJ[u][1]:'';$('canto').innerHTML=u?`¡<b>${u}</b> de ${EJ[u][0]}!`:'Tocá «Sacar letra»'}
+ const q=bolsa().length;$('cuenta').textContent=q?`Quedan ${q} letras`:'¡Salieron todas las letras!';$('sacar').disabled=!q}
+function sacar(){if(J.girando)return;const q=bolsa();if(!q.length)return;J.girando=true;$('bola').classList.add('gira');let k=0;
+ (function p(){if(k<12){$('letra').textContent=q[Math.floor(Math.random()*q.length)];tone(400+k*40,.05,.06);k++;setTimeout(p,70)}else{
+  const l=q[Math.floor(Math.random()*q.length)];J.sal.push(l);store.set('bl-sal',J.sal);J.girando=false;$('bola').classList.remove('gira');$('bola').classList.add('pum');setTimeout(()=>$('bola').classList.remove('pum'),500);
+  tone(880,.15);pinta();decir(`${NOM[l]}, de ${EJ[l][0]}`);pintaCartones()}})()}
+$('sacar').onclick=sacar;
+$('auto').onchange=()=>{clearInterval(J.auto);J.auto=null;if($('auto').checked)J.auto=setInterval(()=>{if(!bolsa().length){$('auto').checked=false;clearInterval(J.auto);return}sacar()},7000)};
+$('nueva').onclick=()=>{J.sal=[];J.marcas={};store.set('bl-sal',[]);$('revRes').innerHTML='';pinta();pintaCartones()};
+
+/* cartones en pantalla: se marcan tocando */
+function pintaCartones(){if($('enPantalla').hidden)return;
+ $('cartones').innerHTML=CARTONES.map((l,i)=>htmlCarton(l,i,new Set(J.marcas[i]||[]),true)).join('')}
+$('cartones').onclick=e=>{const c=e.target.closest('[data-l]');if(!c)return;const i=+c.dataset.c,l=c.dataset.l,m=new Set(J.marcas[i]||[]);m.has(l)?m.delete(l):m.add(l);J.marcas[i]=[...m];pintaCartones()};
+$('pantalla').onclick=()=>{$('enPantalla').hidden=!$('enPantalla').hidden;$('pantalla').textContent=$('enPantalla').hidden?'📱 Ver en pantalla':'🙈 Ocultar cartones';pintaCartones()};
+
+/* revisar un cartón */
+$('verif').onclick=()=>{$('revision').hidden=!$('revision').hidden;if(!$('revision').hidden)$('revNum').focus()};
+$('revOk').onclick=()=>{const n=parseInt($('revNum').value);if(!n||n<1||n>CARTONES.length){$('revRes').innerHTML=`<p class="nota">Ese número no está: los cartones van del 1 al ${CARTONES.length}.</p>`;return}
+ const l=CARTONES[n-1],S=new Set(J.sal.filter(x=>l.includes(x))),e=estado(l,S);
+ $('revRes').innerHTML=htmlCarton(l,n-1,S,false)+`<p class="nota" style="font-weight:700;color:var(--ink)">${e=='lleno'?'🏆 ¡Cartón lleno! Ganó.':e=='linea'?'⭐ ¡Tiene línea!':'Todavía no: le faltan letras.'}</p>`;
+ if(e)tone(660,.2)};
+$('revNum').onkeydown=e=>{if(e.key=='Enter')$('revOk').click()};
+
+/* imprimir: 3 por fila, 9 por hoja (3×3) o 6 por hoja (4×4) */
+$('imprimir').onclick=()=>{const porHoja=CF.tam==3?9:6;let h='';for(let i=0;i<CARTONES.length;i+=porHoja)h+=`<div class="hojaL">${CARTONES.slice(i,i+porHoja).map((l,k)=>htmlCarton(l,i+k,null,false)).join('')}</div>`;$('imprimible').innerHTML=h;setTimeout(()=>window.print(),100)};
+
+/* en la app: mantener ?app=1 al pasar a números */
+if(/[?&]app=1/.test(location.search))$('aNumeros').href='/bingo?app=1';
+armarCartones();pintaOpc();pinta();
+</script>
+</body>
+</html>

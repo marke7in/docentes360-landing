@@ -179,6 +179,10 @@ td small{display:block;color:var(--soft);font-size:12px}
 .premEd label{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:8px;font-weight:700;font-size:14px}
 .premEd input{min-height:40px;border-radius:10px;border:0;background:var(--deep);color:var(--ink);font:600 15px 'Public Sans',sans-serif;padding:0 10px}
 .premios span small{font-weight:600;opacity:.85}
+.tipoBingo{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:16px;padding:5px}
+.tipoBingo a,.tipoBingo b{min-height:44px;border-radius:12px;font-weight:700;font-size:15px;display:grid;place-items:center;text-decoration:none;color:var(--soft)}
+.tipoBingo b{background:var(--ok);color:var(--deep)}
+.enjuego .tipoBingo{display:none}
 </style>
 <script>if(/[?&]app=1/.test(location.search))document.documentElement.classList.add("enapp")</script>
 <style>.enapp .topbar,.enapp .promo{display:none!important}</style>
@@ -191,6 +195,7 @@ td small{display:block;color:var(--soft);font-size:12px}
 <h1>Bingo<span>¡Terno! ¡Línea! ¡Cartón lleno! Bolillero con voz</span></h1>
 <div class="row"><button class="ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><button class="ico" id="snd" aria-label="Sonido">🔊</button><a class="ico" href="/puntos?juego=bingo" title="Tabla de puntos" aria-label="Tabla de puntos" style="text-decoration:none">🏆</a></div>
 </header>
+<div class="tipoBingo"><b>🔢 Números</b><a id="aLetras" href="/bingo-letras">🔤 Letras</a></div>
 <div class="tabs" role="tablist" style="grid-template-columns:1fr 1fr 1fr"><button id="tClase" class="on">🏫 Clase</button><button id="tCompu">🤖 Compu</button><button id="tOnline">📲 En línea</button></div>
 
 <!-- ============ CLASE: BOLILLERO ============ -->
@@ -539,6 +544,7 @@ $('autoMarcaJ').onchange=()=>{autoMarcarJ();pintaJ()};
 window.addEventListener('beforeunload',()=>{try{O.canal&&O.canal.untrack()}catch{}});
 
 /* ---------- pestañas ---------- */
+if(/[?&]app=1/.test(location.search))$('aLetras').href='/bingo-letras?app=1';
 function tab(m){['clase','compu','online'].forEach(x=>$(x).hidden=x!=m);$('tClase').classList.toggle('on',m=='clase');$('tCompu').classList.toggle('on',m=='compu');$('tOnline').classList.toggle('on',m=='online');if(m!='online')store.set('bg-tab',m)}
 $('tClase').onclick=()=>tab('clase');$('tCompu').onclick=()=>tab('compu');$('tOnline').onclick=()=>tab('online');
 {const q=new URLSearchParams(location.search),sala=(q.get('sala')||'').toUpperCase().replace(/[^A-Z]/g,'');

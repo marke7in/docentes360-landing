@@ -25,6 +25,10 @@
       "destination": "/oca.html"
     },
     {
+      "source": "/bingo-letras",
+      "destination": "/bingo-letras.html"
+    },
+    {
       "source": "/bingo-docente",
       "destination": "/bingo-docente.html"
     },
