@@ -420,12 +420,12 @@ function estado(l,marc){if(esBingo(l)){const L=letrasDe(l);if(L.every(x=>marc.ha
  for(let f=0;f<t;f++){let fi=true,co=true;for(let j=0;j<t;j++){fi=fi&&m[f*t+j];co=co&&m[j*t+f]}if(fi||co)return'linea'}return null}
 /* motivos de los cartones (para chicos) */
 const TEMAS={
- animales:{n:'🐶 Animales',e:['🐶','🐱','🐰','🦊','🐼','🐸'],bg:'#FFF3D6',bo:'#F4A259',c:['#FFE0B2','#FFD6E0','#D9F2D0','#D6EAFF'],t:'#5A3A1A'},
- espacio:{n:'🚀 Espacio',e:['🚀','🪐','⭐','🌙','👽','☄️'],bg:'#1E2A5A',bo:'#8C7CFF',c:['#3B4A8C','#4E3B8C','#2F6A8C','#5A3B7A'],t:'#FFFFFF'},
- dinos:{n:'🦖 Dinos',e:['🦖','🦕','🌋','🌿','🥚','🦴'],bg:'#EAF7D9',bo:'#5BAA4A',c:['#CFEBB5','#F7E3A1','#BFE6D9','#F5CBA7'],t:'#2E4A1F'},
- mar:{n:'🐠 Mar',e:['🐠','🐙','🐳','🦀','🐚','🌊'],bg:'#E1F5FE',bo:'#29A0D8',c:['#B3E5FC','#C8F2EA','#FFE3C2','#D9D2FF'],t:'#0B3C5D'},
- arcoiris:{n:'🌈 Arcoíris',e:['🌈','☀️','🦄','🌸','⭐','🍭'],bg:'#FFFFFF',bo:'#FF7AA8',c:['#FFC4C4','#FFE3A3','#C9F2B8','#BFE3FF','#E2C9FF'],t:'#4A2A4A'},
- futbol:{n:'⚽ Fútbol',e:['⚽','🥅','🏆','👟','🧤','🎽'],bg:'#E8F7EC',bo:'#2E8B57',c:['#FFFFFF','#D4F0DC','#FFFFFF','#BFE6CB'],t:'#1B4D2E'}
+ animales:{l:'#5A3A1A',n:'🐶 Animales',e:['🐶','🐱','🐰','🦊','🐼','🐸'],bg:'#FFF3D6',bo:'#F4A259',c:['#FFE0B2','#FFD6E0','#D9F2D0','#D6EAFF'],t:'#5A3A1A'},
+ espacio:{l:'#1E2A5A',n:'🚀 Espacio',e:['🚀','🪐','⭐','🌙','👽','☄️'],bg:'#1E2A5A',bo:'#8C7CFF',c:['#3B4A8C','#4E3B8C','#2F6A8C','#5A3B7A'],t:'#FFFFFF'},
+ dinos:{l:'#2E4A1F',n:'🦖 Dinos',e:['🦖','🦕','🌋','🌿','🥚','🦴'],bg:'#EAF7D9',bo:'#5BAA4A',c:['#CFEBB5','#F7E3A1','#BFE6D9','#F5CBA7'],t:'#2E4A1F'},
+ mar:{l:'#0B3C5D',n:'🐠 Mar',e:['🐠','🐙','🐳','🦀','🐚','🌊'],bg:'#E1F5FE',bo:'#29A0D8',c:['#B3E5FC','#C8F2EA','#FFE3C2','#D9D2FF'],t:'#0B3C5D'},
+ arcoiris:{l:'#4A2A4A',n:'🌈 Arcoíris',e:['🌈','☀️','🦄','🌸','⭐','🍭'],bg:'#FFFFFF',bo:'#FF7AA8',c:['#FFC4C4','#FFE3A3','#C9F2B8','#BFE3FF','#E2C9FF'],t:'#4A2A4A'},
+ futbol:{l:'#1B4D2E',n:'⚽ Fútbol',e:['⚽','🥅','🏆','👟','🧤','🎽'],bg:'#E8F7EC',bo:'#2E8B57',c:['#FFFFFF','#D4F0DC','#FFFFFF','#BFE6CB'],t:'#1B4D2E'}
 };
 let TEMA=store.get('bl-tema','animales');if(!TEMAS[TEMA])TEMA='animales';
 function chipsTema(){return Object.entries(TEMAS).map(([k,v])=>`<button class="chip${k==TEMA?' on':''}" data-tema="${k}">${v.n}</button>`).join('')}
@@ -434,7 +434,7 @@ function ponerTema(k){if(!TEMAS[k])return;TEMA=k;store.set('bl-tema',k);document
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tema]');if(b)ponerTema(b.dataset.tema)});
 function htmlCarton(l,i,marc,clic,titulo,extra){const B=esBingo(l),e=marc&&extra!='grande'?estado(l,marc):null,t=B?9:Math.round(Math.sqrt(l.length)),T=TEMAS[TEMA],sem=(i*7+letrasDe(l).join('').charCodeAt(0))%T.e.length;
  const st=[0,1,2,3].map(k=>T.e[(sem+k)%T.e.length]);
- return `<div class="cL ${B?'gb':'g'+t}${extra?' '+extra:''}${e?' '+(e=='lleno'?'lleno':'linea'):''}" style="background:${T.bg};border:4px solid ${T.bo};color:${T.t}"><span class="st s1">${st[0]}</span><span class="st s2">${st[1]}</span><div class="cab" style="color:${T.t}"><span>${st[2]} Bingo de letras</span><span>${titulo||'N.º '+(i+1)}</span></div><div class="g" style="grid-template-columns:repeat(${t},1fr)">${l.map((x,k)=>x?`<i style="background:${T.c[k%T.c.length]};color:${T.t}"${marc&&marc.has(x)?' class="m"':''}${clic?` data-c="${i}" data-l="${x}"`:''}>${ver(x)}</i>`:`<i class="vacio" style="background:${T.bo}22"></i>`).join('')}</div><div class="pie">${st[3]} ${st[0]} ${st[1]}</div>${e?`<div class="pr">${e=='lleno'?'🏆 ¡Cartón lleno!':'⭐ ¡Línea!'}</div>`:''}</div>`}
+ return `<div class="cL ${B?'gb':'g'+t}${extra?' '+extra:''}${e?' '+(e=='lleno'?'lleno':'linea'):''}" style="background:${T.bg};border:4px solid ${T.bo};color:${T.t}"><span class="st s1">${st[0]}</span><span class="st s2">${st[1]}</span><div class="cab" style="color:${T.t}"><span>${st[2]} Bingo de letras</span><span>${titulo||'N.º '+(i+1)}</span></div><div class="g" style="grid-template-columns:repeat(${t},1fr)">${l.map((x,k)=>x?`<i style="background:#FFFFFF;color:${T.l};border:2px solid ${T.bo}"${marc&&marc.has(x)?' class="m"':''}${clic?` data-c="${i}" data-l="${x}"`:''}>${ver(x)}</i>`:`<i class="vacio" style="background:${T.bo}22"></i>`).join('')}</div><div class="pie">${st[3]} ${st[0]} ${st[1]}</div>${e?`<div class="pr">${e=='lleno'?'🏆 ¡Cartón lleno!':'⭐ ¡Línea!'}</div>`:''}</div>`}
 
 /* opciones */
 function pintaOpc(){
