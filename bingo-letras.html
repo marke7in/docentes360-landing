@@ -401,7 +401,7 @@ function pintaVoces(){document.querySelectorAll('.vozSel').forEach(sel=>{sel.inn
 document.addEventListener('change',e=>{if(!e.target.classList.contains('vozSel'))return;vozES=VOCES.find(v=>v.name==e.target.value)||vozES;store.set('bl-vozn',vozES?vozES.name:'');pintaVoces();decir(canto('M'))});
 // frases para cantar, bien de acá
 const FRASES=['¡Ahí va la {n}… {n} de {p}!','¡Salió la {n}! ¡{n} de {p}!','¡Atenti! La {n}, de {p}.','¡Y ahora… la {n}, de {p}!','¡Ojo al cartón! La {n}, de {p}.','¡Cantamos la {n}, de {p}!'];
-function canto(l){return pick(FRASES).replaceAll('{n}',NOM[l]).replaceAll('{p}',EJ[l][0])}
+function canto(l){return `${NOM[l]}, de ${EJ[l][0]}`}
 function decir(t){if(!sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vozES?vozES.lang:'es-AR';if(vozES)u.voice=vozES;u.rate=.95;u.pitch=1.05;speechSynthesis.speak(u)}catch{}}
 
 /* cartones: salen siempre iguales para la misma partida (semilla), así se pueden revisar */
