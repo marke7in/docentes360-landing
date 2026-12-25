@@ -498,7 +498,7 @@ async function leaveRoom(){const c=nr;nr=null;opp=null;me=0;code='';if(c){try{aw
 $('mk').addEventListener('click',()=>{const abc='abcdefghjkmnpqrstuvwxyz23456789';let c='';for(let i=0;i<4;i++)c+=abc[Math.random()*abc.length|0];enter(c,1)});
 $('jn').addEventListener('click',()=>{const c=$('cd').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length!=4){$('onote').textContent='El código tiene 4 letras o números.';return}enter(c,2)});
 $('cd').addEventListener('keydown',e=>{if(e.key=='Enter')$('jn').click()});
-$('qrShare').addEventListener('click',()=>{const t=`¡Juguemos al Ta Te Ti Infinit! ❌⭕ Sala ${code.toUpperCase()}: ${linkSala()}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')});
+$('qrShare').addEventListener('click',()=>{const t=`¡Juguemos al Ta Te Ti Infinit! ❌⭕ Sala ${code.toUpperCase()}: ${linkSala()}`;D360P.compartir(t)});
 $('lv').addEventListener('click',async()=>{await leaveRoom();newLevel();start(true);renderOnline()});
 
 $('board').addEventListener('click',e=>{const b=e.target.closest('.c');if(!b||(vsAI&&turn==2))return;if(online&&(!nr||!opp||turn!=me))return;play(+b.dataset.i)});

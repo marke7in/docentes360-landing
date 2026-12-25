@@ -42,15 +42,15 @@ h1{margin:0;font:700 clamp(28px,7vw,40px)/1.1 Fraunces,Georgia,serif}h1 span{dis
 <main>
 <h1>🏆 Tabla de puntos<span>Las partidas que jugaste en este dispositivo</span></h1>
 <div class="chips noimp" id="filtros"></div>
-<div class="card"><h2 id="rkTit">Ranking</h2><div id="ranking"></div><p class="nota" id="rkNota"></p></div>
+<div class="card"><h2 id="rkTit">Ranking</h2><div id="ranking"></div><p class="nota" id="rkNota"></p><button class="btn noimp" id="compRk" style="margin-top:10px">📤 Compartir ranking</button></div>
 <div class="card"><h2>Historial de partidas</h2><div id="hist"></div></div>
 <div class="row noimp" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="csv">⬇️ Descargar (Excel)</button><button class="btn alt" id="imp">🖨️ Imprimir</button><button class="btn alt" id="borrarTodo">🗑️ Borrar todo</button></div>
 <p class="nota noimp">Los puntos se guardan solo en este celu o compu. Si borrás los datos del navegador, se pierden: descargalos antes.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const JUEGOS={oca:'🦢 Oca',tutifruti:'🍓 Tutti Frutti',globos:'🎈 Globos',bingo:'🎱 Bingo',tateti:'❌ Ta Te Ti'};
-const COMO={oca:'casilla en la que terminó',bingo:'terno 1 · línea 2 · cartón lleno 3',tateti:'campeón 3 · subcampeón 2 · semifinal 1',globos:'globos salvados',tutifruti:'puntos de la partida'};
+const JUEGOS={oca:'🦢 Oca',tutifruti:'🍓 Tutti Frutti',globos:'🎈 Globos',bingo:'🎱 Bingo','bingo-letras':'🔤 Bingo de letras',tateti:'❌ Ta Te Ti'};
+const COMO={'bingo-letras':'línea 2 · cartón lleno 3',oca:'casilla en la que terminó',bingo:'terno 1 · línea 2 · cartón lleno 3',tateti:'campeón 3 · subcampeón 2 · semifinal 1',globos:'globos salvados',tutifruti:'puntos de la partida'};
 let filtro='todos',confirmar=false;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 function pinta(){const todos=D360P.todos().slice().reverse();const L=filtro=='todos'?todos:todos.filter(x=>x.juego==filtro);
@@ -63,10 +63,17 @@ function pinta(){const todos=D360P.todos().slice().reverse();const L=filtro=='to
  $('rkNota').textContent=filtro=='todos'?'Suma los puntos de todos los juegos (la Oca cuenta partidas ganadas).':filtro=='oca'?'En la Oca cuenta las partidas ganadas.':'Puntos: '+COMO[filtro]+'.';
  $('hist').innerHTML=L.length?L.map(p=>{const d=new Date(p.fecha);return`<div class="pt"><div class="cab"><span>${JUEGOS[p.juego]||p.juego}${p.modo?' · '+esc(p.modo):''}</span><span>${d.toLocaleDateString('es-AR')} ${d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}</span></div>
   <div class="js">${p.jugadores.slice().sort((a,b)=>b.pts-a.pts).map(j=>`<span class="${p.ganador&&norm(p.ganador)==norm(j.n)?'g':''}">${p.ganador&&norm(p.ganador)==norm(j.n)?'🏆 ':''}${esc(j.n)}: ${j.pts}</span>`).join('')}</div>
-  ${p.detalle?`<div class="nota" style="margin-top:4px">${esc(p.detalle)}</div>`:''}<button class="del noimp" data-d="${p.id}">borrar</button></div>`}).join(''):'<p class="vacio">Sin partidas.</p>';
+  ${p.detalle?`<div class="nota" style="margin-top:4px">${esc(p.detalle)}</div>`:''}<button class="del noimp" data-c="${p.id}" style="margin-right:6px">📤 compartir</button><button class="del noimp" data-d="${p.id}">borrar</button></div>`}).join(''):'<p class="vacio">Sin partidas.</p>';
  $('borrarTodo').textContent=confirmar?'⚠️ Tocá de nuevo para borrar todo':'🗑️ Borrar todo'}
 $('filtros').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filtro=b.dataset.f;pinta()}};
-$('hist').onclick=e=>{const b=e.target.closest('[data-d]');if(b){D360P.borrar(b.dataset.d);pinta()}};
+$('hist').onclick=e=>{const c=e.target.closest('[data-c]');if(c){const p=D360P.todos().find(x=>x.id==c.dataset.c);if(p)D360P.compartir(textoPartida(p));return}
+ const b=e.target.closest('[data-d]');if(b){D360P.borrar(b.dataset.d);pinta()}};
+function textoPartida(p){const js=p.jugadores.slice().sort((a,b)=>b.pts-a.pts).map(j=>`${p.ganador&&norm(p.ganador)==norm(j.n)?'🏆 ':'• '}${j.n}: ${j.pts}`).join('\n');
+ return `${JUEGOS[p.juego]||p.juego}${p.modo?' ('+p.modo+')':''}\n${js}${p.detalle?'\n'+p.detalle:''}\n\n¡Jugá gratis en https://docentes360.com.ar/${p.juego} 🎲`}
+$('compRk').onclick=()=>{const todos=D360P.todos();const L=filtro=='todos'?todos:todos.filter(x=>x.juego==filtro);const R={};
+ for(const p of L){for(const j of p.jugadores){const k=norm(j.n);if(!k)continue;R[k]=R[k]||{n:j.n,pts:0,pg:0};if(p.juego!='oca')R[k].pts+=j.pts;if(p.ganador&&norm(p.ganador)==k)R[k].pg++}}
+ const rk=Object.values(R).sort((a,b)=>(filtro=='oca'?b.pg-a.pg:b.pts-a.pts)||b.pg-a.pg).slice(0,10);if(!rk.length)return;const med=['🥇','🥈','🥉'];
+ D360P.compartir(`🏆 ${filtro=='todos'?'Ranking de juegos':'Ranking · '+JUEGOS[filtro]}\n${rk.map((r,i)=>`${med[i]||(i+1)+'.'} ${r.n}: ${filtro=='oca'?r.pg+' ganadas':r.pts+' pts'}`).join('\n')}\n\n¡Jugá gratis en https://docentes360.com.ar/#juegos 🎲`)};
 $('borrarTodo').onclick=()=>{if(!confirmar){confirmar=true;pinta();setTimeout(()=>{confirmar=false;pinta()},4000);return}D360P.limpiar();confirmar=false;pinta()};
 $('imp').onclick=()=>window.print();
 $('csv').onclick=()=>{const L=D360P.todos();const filas=[['Fecha','Juego','Modo','Jugador','Puntos','Ganador','Detalle']];

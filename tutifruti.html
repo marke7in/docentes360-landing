@@ -372,7 +372,7 @@ function final(){window.D360P&&D360P.guardar({juego:'tutifruti',modo:'vs compu �
  $('finTxt').textContent=`Vos ${V.pv} · Compu ${V.pc} (nivel ${dif}).`;ver('vFin');if(w)sWin();else tone(330,.3)}
 $('vEmpezar').onclick=nuevaPartida;$('vOtra').onclick=()=>ver('vInicio');
 $('vShare').onclick=()=>{const t=`Jugué al Tutti Frutti contra la compu (nivel ${dif}) y saqué ${V.pv} puntos 🍓 ¿Me ganás? https://docentes360.com.ar/tutifruti`;
- if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+ D360P.compartir(t)};
 
 /* =============== EN LÍNEA =============== */
 const SUPA_URL='https://tgfjjgffehkjgrlgfqnl.supabase.co';
@@ -418,7 +418,7 @@ function linkSala(){return BASE_URL+'?sala='+O.sala}
 async function dibujarQR(){const box=$('oQR');box.classList.add('qrimg');box.innerHTML='<div style="display:grid;place-items:center;height:100%;color:#1F332B;font-weight:700">Cargando QR…</div>';
  try{await cargarLib('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js','qrcode');const q=qrcode(0,'M');q.addData(linkSala());q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}
  catch{box.innerHTML=`<div style="display:grid;place-items:center;height:100%;color:#1F332B;font-weight:700;text-align:center;padding:10px">Entrá a<br>docentes360.com.ar/tutifruti<br>y poné el código</div>`}}
-$('oCompartir').onclick=()=>{const t=`¡Vení a jugar al Tutti Frutti! 🍓 Sala ${O.sala}: ${linkSala()}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+$('oCompartir').onclick=()=>{const t=`¡Vení a jugar al Tutti Frutti! 🍓 Sala ${O.sala}: ${linkSala()}`;D360P.compartir(t)};
 const RONDAS=[3,5,8];
 function pintaLobby(){const js=Object.entries(O.jug);
  $('oJugTit').textContent=`Jugadores (${js.length})`;

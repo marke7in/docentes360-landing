@@ -634,7 +634,7 @@ function linkSala(){return BASE_URL+'?sala='+O.sala}
 async function dibujarQR(){const box=$('oQR');box.innerHTML='<div style="display:grid;place-items:center;height:100%;color:#1F332B;font-weight:700">Cargando QR…</div>';
  try{await cargarLib('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js','qrcode');const q=qrcode(0,'M');q.addData(linkSala());q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}
  catch{box.innerHTML='<div style="display:grid;place-items:center;height:100%;color:#1F332B;font-weight:700;text-align:center;padding:10px">Entrá a<br>docentes360.com.ar/bingo-letras<br>y poné el código</div>'}}
-$('oCompartir').onclick=()=>{const t=`¡Vení a jugar al Bingo de letras! 🔤 Sala ${O.sala}: ${linkSala()}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+$('oCompartir').onclick=()=>{const t=`¡Vení a jugar al Bingo de letras! 🔤 Sala ${O.sala}: ${linkSala()}`;D360P.compartir(t)};
 function pintaJugadores(){const js=Object.values(O.jug).filter(v=>!v.host);$('oJugTit').textContent=`Jugadores (${js.length})`;$('oJugadores').innerHTML=js.map(v=>`<span class="chip">${esc(v.nombre||'?')}</span>`).join('')||'<span class="nota">Todavía no entró nadie</span>'}
 function pintaHost(){const e=O.est,u=e.sal[e.sal.length-1],S=new Set(e.sal);
  if(!O.girando)$('letraO').textContent=u?letraBola(u):'🔤';$('dibuO').textContent=u?EJ[u][1]:'';$('cantoO').innerHTML=u?`¡<b>${u}</b> de ${EJ[u][0]}!`:'';

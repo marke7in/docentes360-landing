@@ -6,7 +6,19 @@
  function toast(t){try{const d=document.createElement('a');d.href='/puntos';d.textContent=t;
   d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;background:#1F332B;color:#F2EFE6;border:2px solid #E8B94A;border-radius:14px;padding:10px 16px;font:700 15px "Public Sans",system-ui,sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.4);text-decoration:none;max-width:92vw;text-align:center';
   document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}catch(e){}}
+ function aviso(t){try{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;background:#1F332B;color:#F2EFE6;border:2px solid #E8B94A;border-radius:14px;padding:10px 16px;font:700 15px "Public Sans",system-ui,sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.4);max-width:92vw;text-align:center';document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}catch(e){}}
+ // ¿se puede usar el "compartir" del celu? Dentro de la app (marco) a veces no está permitido.
+ function puedeCompartir(){if(!navigator.share)return false;try{const fp=document.permissionsPolicy||document.featurePolicy;if(fp&&fp.allowsFeature&&!fp.allowsFeature('web-share'))return false}catch(e){}return true}
+ async function copiar(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e2){return false}}}
  window.D360P={
+  // Compartir un texto: menú del celu si se puede; si no, WhatsApp; y siempre queda copiado.
+  async compartir(t){
+   if(puedeCompartir()){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}
+   const copiado=await copiar(t);let w=null;
+   try{w=window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}catch(e){}
+   if(!w)aviso(copiado?'📋 Copiado. Pegalo en WhatsApp o donde quieras.':'No se pudo compartir desde acá 😕');
+   else if(copiado)aviso('📋 También quedó copiado');
+  },
   // rec: {juego, modo, jugadores:[{n, pts}], detalle?}
   guardar(rec,silencio){if(!rec||!rec.jugadores||!rec.jugadores.length)return;const a=leer();
    const clave=rec.clave||'';if(clave&&a.some(x=>x.clave===clave))return;

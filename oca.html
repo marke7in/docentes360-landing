@@ -470,7 +470,7 @@ async function ganar(k){terminado=true;R.ganador=k;const p=P[k];window.D360P&&D3
  decir(`🏆 ¡${p.emo} <b>${esc(p.n)}</b> llegó al Jardín de la Oca!`,1);await sleep(900);
  abrirModal(`<div style="font-size:64px">🏆</div><h3>¡Ganó ${p.emo} ${esc(p.n)}!</h3><p>Llegó al Jardín de la Oca 🦢🌻</p><div class="ops" style="margin-bottom:14px">${orden.map((q,i)=>`<div style="display:flex;gap:10px;align-items:center;justify-content:center;font-weight:700;font-size:17px">${med[i]} ${q.emo} ${esc(q.n)} <span style="color:#7A6A50">· casilla ${q.pos}</span></div>`).join('')}</div><div class="row" style="justify-content:center"><button class="btn" id="otra">🎲 Jugar otra vez</button>${modo=='compu'&&!p.cpu?'<button class="btn alt" id="comp">📲 Compartir</button>':''}<button class="btn alt" id="cfg">⚙️ Cambiar jugadores</button></div>`);
  $('otra').onclick=()=>{cerrarModal();empezar()};$('cfg').onclick=()=>$('salir').click();
- if($('comp'))$('comp').onclick=()=>{const t=`¡Le gané a la compu en el Juego de la Oca! 🦢🏆 ¿Te animás? https://docentes360.com.ar/oca`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}}
+ if($('comp'))$('comp').onclick=()=>{const t=`¡Le gané a la compu en el Juego de la Oca! 🦢🏆 ¿Te animás? https://docentes360.com.ar/oca`;D360P.compartir(t)}}
 
 /* =============== EN LÍNEA =============== */
 const SUPA_URL='https://tgfjjgffehkjgrlgfqnl.supabase.co';
@@ -505,7 +505,7 @@ $('onSalirLobby').onclick=()=>salirSala();
 const linkSala=()=>'https://docentes360.com.ar/oca?sala='+R.sala;
 async function dibujarQR(){const box=$('onQR');box.innerHTML='';try{await cargarLib('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js','qrcode');const q=qrcode(0,'M');q.addData(linkSala());q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});const sv=box.querySelector('svg');if(sv){sv.style.width='100%';sv.style.height='100%';sv.style.display='block'}}
  catch{box.innerHTML='<div style="display:grid;place-items:center;height:100%;color:#1F332B;font-weight:700;text-align:center">docentes360.com.ar/oca<br>código '+R.sala+'</div>'}}
-$('onCompartir').onclick=()=>{const t=`¡Vení a jugar a la Oca! 🦢 Sala ${R.sala}: ${linkSala()}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+$('onCompartir').onclick=()=>{const t=`¡Vení a jugar a la Oca! 🦢 Sala ${R.sala}: ${linkSala()}`;D360P.compartir(t)};
 function jugadoresOrdenados(){return Object.entries(R.jug).sort((a,b)=>(b[1].host?1:0)-(a[1].host?1:0)||(a[1].t||0)-(b[1].t||0)).slice(0,8)}
 function pintaLobbyOnline(){if(!R.canal)return;const js=jugadoresOrdenados();$('onJugTit').textContent=`Jugadores (${js.length})`;
  $('onJugadores').innerHTML=js.map(([k,v],i)=>`<span class="chip${k==R.id?' on':''}">${TOKS[i%8][0]} ${v.host?'👑 ':''}${esc(v.nombre||'?')}</span>`).join('');

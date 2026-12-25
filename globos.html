@@ -329,7 +329,7 @@ function finJuego(){if(J.modo=='compu'){empezar();return}
 $('sig').onclick=()=>{if(J.reinicio){empezar();return}if(!J.cola.length&&J.modo=='clase'){finJuego();return}nueva()};
 $('salir').onclick=()=>{if(R.host&&J&&J.online){J.online=false;mandar({t:'est',juego:false,partida:R.partida})}if(R.cliente){salirSala()}tab(modo)};
 $('share').onclick=()=>{const t=`Jugué a Globos 🎈 y salvé ${J.racha||store.get('gl-rec',{})[dif]||0} palabras seguidas en nivel ${dif}. ¿Me ganás? https://docentes360.com.ar/globos`;
- if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+ D360P.compartir(t)};
 
 /* =============== EN LÍNEA =============== */
 const SUPA_URL='https://tgfjjgffehkjgrlgfqnl.supabase.co';
@@ -366,7 +366,7 @@ $('onSalir').onclick=()=>salirSala();
 const linkSala=()=>'https://docentes360.com.ar/globos?sala='+R.sala;
 async function dibujarQR(){const box=$('onQR');box.innerHTML='';try{await cargarLib('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js','qrcode');const q=qrcode(0,'M');q.addData(linkSala());q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});const sv=box.querySelector('svg');if(sv){sv.style.width='100%';sv.style.height='100%';sv.style.display='block'}}
  catch{box.innerHTML='<div style="display:grid;place-items:center;height:100%;color:#1F332B;font-weight:700;text-align:center">docentes360.com.ar/globos<br>código '+R.sala+'</div>'}}
-$('onCompartir').onclick=()=>{const t=`¡Vení a jugar a Globos! 🎈 Sala ${R.sala}: ${linkSala()}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+$('onCompartir').onclick=()=>{const t=`¡Vení a jugar a Globos! 🎈 Sala ${R.sala}: ${linkSala()}`;D360P.compartir(t)};
 function jugadoresOrdenados(){return Object.entries(R.jug).sort((a,b)=>(b[1].host?1:0)-(a[1].host?1:0)||(a[1].t||0)-(b[1].t||0)).slice(0,10)}
 function pintaLobbyOnline(){if(!R.canal)return;const js=jugadoresOrdenados();$('onJugTit').textContent=`Jugadores (${js.length})`;
  $('onJugadores').innerHTML=js.map(([k,v])=>`<span class="chip${k==R.id?' on':''}">${v.host?'👑 ':''}${esc(v.nombre||'?')}</span>`).join('');
